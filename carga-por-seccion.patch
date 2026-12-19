@@ -1,0 +1,560 @@
+diff -ruN a/.env.example b/.env.example
+--- a/.env.example	2026-12-18 20:57:57.032402244 -0300
++++ b/.env.example	2026-12-18 20:57:56.000000000 -0300
+@@ -26,6 +26,17 @@
+ # API key opcional (empieza con sfr_)
+ # SEFARIA_API_KEY=
+ 
++# ---------- Sefaria: carga por sección (sefaria:bulk) ----------
++# Idiomas: he = hebreo/arameo original, en = inglés
++SEFARIA_EXPORT_LANGS=he,en
++# Versiones preferidas en orden, separadas por ';'. Vacío = las que trae el código
++# (Torat Emet 357, Kulp, William Davidson, Guggenheimer, códice de Viena…).
++# Si un libro no tiene ninguna de la lista, se usa la versión más común de su sección.
++# SEFARIA_EXPORT_PREFER=
++# Avanzado: otro índice o un espejo del bucket
++# SEFARIA_EXPORT_INDEX=https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
++# SEFARIA_EXPORT_BASE_URL=
++
+ # ---------- Ubicación para Hebcal (velas, havdalá, zmanim) ----------
+ LOCATION_GEONAMEID=3871336
+ LOCATION_CITY=Santiago
+diff -ruN a/README.md b/README.md
+--- a/README.md	2026-12-18 20:57:57.032032068 -0300
++++ b/README.md	2026-12-18 20:57:56.000000000 -0300
+@@ -53,6 +53,31 @@
+ Tiempos aproximados: Hebcal, 1 año ≈ 2 s. Sefaria, la Torá completa son 187 capítulos ≈ 1–2 min;
+ el calendario de Sefaria es una llamada por día (365 días ≈ 2–3 min).
+ 
++### Carga por sección: Torá oral y el resto de la biblioteca
++
++Para volúmenes grandes no se usa la API (Sefaria pide no hacerlo), sino su **exportación oficial**: un archivo
++completo por libro y versión, con un índice que se actualiza cada mes. Se carga el original en hebreo/arameo y
++la traducción al inglés; los comentarios (Rashí, Tosafot, Bartenura…) quedan fuera salvo `--with-commentary`.
++
++```bash
++docker compose run --rm ingest sefaria:sections                      # secciones disponibles
++docker compose run --rm ingest sefaria:bulk Mishnah --dry-run        # qué se cargaría, sin descargar
++docker compose run -d --name torah-bulk ingest sefaria:bulk Mishnah  # carga en segundo plano
++docker logs -f torah-bulk
++```
++
++Orden sugerido: `Mishnah`, `Talmud/Bavli`, `Talmud/Yerushalmi`, `Tosefta`, `Midrash`, `Halakhah`.
++
++- Cada libro se guarda completo o no se guarda (una transacción por libro).
++- `sefaria_import` registra cada libro e idioma (`done`, `failed`, `missing`). Repetir el comando salta lo cargado
++  y reintenta lo que falló. `--force` recarga todo; `--only "Título;Título"` carga solo esos libros.
++- En el Talmud, `address[1]` es la cara de la hoja: 3 = 2a, 4 = 2b; `ref` ya viene como `Berakhot 2a:1`.
++- En textos con secciones con nombre (Introducción…), la sección va en la columna `node`.
++- Consultas 14 a 17 de `db/queries.sql`: avance, fallas y ejemplos de Mishná y Talmud.
++
++**Base existente:** antes de la primera carga por sección, aplica la migración una sola vez:
++`docker compose exec -T db psql -U torah -d torah < db/migrations/002_carga_por_seccion.sql`
++
+ ### Atajos con npm (opcional)
+ 
+ Si tienes Node instalado, `package.json` trae atajos para lo mismo: `npm run db:up`, `npm run ingest:build`,
+diff -ruN a/db/migrations/002_carga_por_seccion.sql b/db/migrations/002_carga_por_seccion.sql
+--- a/db/migrations/002_carga_por_seccion.sql	1969-12-31 21:00:00.000000000 -0300
++++ b/db/migrations/002_carga_por_seccion.sql	2026-12-18 20:55:32.000000000 -0300
+@@ -0,0 +1,38 @@
++-- =====================================================================
++-- Migración 002 · Carga por sección desde la exportación de Sefaria
++-- Aplicar UNA vez sobre una base existente:
++--   docker compose exec -T db psql -U torah -d torah < db/migrations/002_carga_por_seccion.sql
++-- (Una base nueva ya la trae incluida en db/schema.sql.)
++-- =====================================================================
++BEGIN;
++SET search_path TO torah, public;
++
++-- 1. Segmentos de textos con secciones con nombre (Introducción, Hiljot…).
++--    '' = texto simple (Torá, Mishná, Talmud). Las filas existentes quedan con ''.
++ALTER TABLE sefaria_segment ADD COLUMN IF NOT EXISTS node text NOT NULL DEFAULT '';
++ALTER TABLE sefaria_segment DROP CONSTRAINT IF EXISTS sefaria_segment_pkey;
++ALTER TABLE sefaria_segment ADD PRIMARY KEY (version_id, node, address);
++
++-- 2. Origen de cada versión: 'api' (descarga por capítulo) o 'export' (archivo completo).
++ALTER TABLE sefaria_version ADD COLUMN IF NOT EXISTS origin text NOT NULL DEFAULT 'api';
++
++-- 3. Control de la carga por sección: un registro por libro e idioma.
++CREATE TABLE IF NOT EXISTS sefaria_import (
++    title          text NOT NULL,
++    language       text NOT NULL,                -- 'he' | 'en'
++    section        text NOT NULL,                -- sección pedida, p.ej. 'Talmud/Bavli'
++    categories     text[] NOT NULL,
++    version_title  text,                         -- versión elegida (NULL si no hay en ese idioma)
++    json_url       text,
++    status         text NOT NULL DEFAULT 'pending'
++                   CHECK (status IN ('pending','done','failed','missing')),
++    segments       integer,
++    bytes          bigint,
++    attempts       integer NOT NULL DEFAULT 0,
++    error          text,
++    updated_at     timestamptz NOT NULL DEFAULT now(),
++    PRIMARY KEY (title, language)
++);
++CREATE INDEX IF NOT EXISTS sefaria_import_status ON sefaria_import (section, status);
++
++COMMIT;
+diff -ruN a/db/queries.sql b/db/queries.sql
+--- a/db/queries.sql	2026-12-18 20:57:57.032450307 -0300
++++ b/db/queries.sql	2026-12-18 20:57:56.000000000 -0300
+@@ -113,3 +113,25 @@
+                      (SELECT max(cal_date) FROM sefaria_calendar_item), interval '1 day') AS d
+ WHERE NOT EXISTS (SELECT 1 FROM sefaria_calendar_item i WHERE i.cal_date = d::date)
+ ORDER BY 1;
++
++-- 14. Avance de la carga por sección (sefaria:bulk)
++SELECT section, language, status, count(*) AS libros, sum(segments) AS segmentos,
++       pg_size_pretty(sum(bytes)) AS descargado
++FROM sefaria_import GROUP BY 1, 2, 3 ORDER BY 1, 2, 3;
++
++-- 15. Libros que fallaron o no tienen versión en un idioma
++SELECT section, title, language, status, attempts, left(error, 80) AS error
++FROM sefaria_import WHERE status <> 'done' ORDER BY section, title, language;
++
++-- 16. Un daf del Talmud Bavli en paralelo (arameo / inglés)
++SELECT s.ref, v.language, s.content
++FROM sefaria_segment s JOIN sefaria_version v ON v.id = s.version_id
++WHERE v.book_title = 'Berakhot' AND s.address[1] = 3     -- 3 = 2a, 4 = 2b, 5 = 3a…
++ORDER BY s.address, v.language DESC
++LIMIT 20;
++
++-- 17. Una mishná en paralelo (hebreo / inglés)
++SELECT s.ref, v.language, s.content
++FROM sefaria_segment s JOIN sefaria_version v ON v.id = s.version_id
++WHERE v.book_title = 'Mishnah Berakhot' AND s.address[1] = 1
++ORDER BY s.address, v.language DESC;
+diff -ruN a/db/schema.sql b/db/schema.sql
+--- a/db/schema.sql	2026-12-18 20:57:57.032491964 -0300
++++ b/db/schema.sql	2026-12-18 20:55:41.000000000 -0300
+@@ -70,6 +70,7 @@
+     version_source    text,
+     version_notes     text,
+     priority          numeric,
++    origin            text NOT NULL DEFAULT 'api',   -- 'api' (por capítulo) | 'export' (archivo completo)
+     raw               jsonb,
+     updated_at        timestamptz NOT NULL DEFAULT now(),
+     UNIQUE (book_title, language, version_title)
+@@ -79,14 +80,34 @@
+ --    Se guarda un registro por segmento para poder consultar rangos y aliyot.
+ CREATE TABLE sefaria_segment (
+     version_id   bigint   NOT NULL REFERENCES sefaria_version(id) ON DELETE CASCADE,
+-    ref          text     NOT NULL,              -- 'Genesis 1:1'
++    node         text     NOT NULL DEFAULT '',   -- sección con nombre en textos complejos ('Introduction'…); '' en textos simples
++    ref          text     NOT NULL,              -- 'Genesis 1:1', 'Berakhot 2a:3'
+     he_ref       text,
+-    address      integer[] NOT NULL,             -- [1,1] -> capítulo 1, versículo 1 (orden natural)
+-    content      text,                           -- texto (HTML o text_only según return_format)
+-    PRIMARY KEY (version_id, address)
++    address      integer[] NOT NULL,             -- [1,1] -> capítulo 1, versículo 1 (orden natural; en Talmud [3,1] = 2a:1)
++    content      text,                           -- texto limpio
++    PRIMARY KEY (version_id, node, address)
+ );
+ CREATE INDEX sefaria_segment_ref ON sefaria_segment (ref);
+ 
++-- 3b. Control de la carga por sección desde la exportación (comando sefaria:bulk)
++CREATE TABLE sefaria_import (
++    title          text NOT NULL,
++    language       text NOT NULL,                -- 'he' | 'en'
++    section        text NOT NULL,                -- sección pedida, p.ej. 'Talmud/Bavli'
++    categories     text[] NOT NULL,
++    version_title  text,                         -- versión elegida (NULL si no hay en ese idioma)
++    json_url       text,
++    status         text NOT NULL DEFAULT 'pending'
++                   CHECK (status IN ('pending','done','failed','missing')),
++    segments       integer,
++    bytes          bigint,
++    attempts       integer NOT NULL DEFAULT 0,
++    error          text,
++    updated_at     timestamptz NOT NULL DEFAULT now(),
++    PRIMARY KEY (title, language)
++);
++CREATE INDEX sefaria_import_status ON sefaria_import (section, status);
++
+ -- 4. Conexiones entre textos: comentarios, midrash, etc.  (GET /api/links/{tref})
+ CREATE TABLE sefaria_link (
+     id                text PRIMARY KEY,          -- _id de Sefaria
+diff -ruN a/src/cli.ts b/src/cli.ts
+--- a/src/cli.ts	2026-12-18 20:57:57.031867070 -0300
++++ b/src/cli.ts	2026-12-18 20:56:38.000000000 -0300
+@@ -12,6 +12,11 @@
+  *   parashot                               Maestro de las 54 parashot
+  *   all [--from F --to F]                  Todo lo anterior (Torá completa + calendarios del rango)
+  *
++ * Carga por sección desde la exportación oficial de Sefaria (recomendado para volúmenes grandes):
++ *   sefaria:sections                       Lista las secciones y cuántos libros tiene cada una
++ *   sefaria:bulk <sección> [--dry-run] [--force] [--with-commentary] [--only "Título"]
++ *                                          p.ej.  sefaria:bulk Mishnah   ·   sefaria:bulk "Talmud/Bavli"
++ *
+  * Fechas en formato YYYY-MM-DD. Si no se indican: desde hoy hasta 365 días después.
+  */
+ import { closeDb } from './db.js';
+@@ -19,16 +24,22 @@
+ import { ingestSefariaIndex } from './sefaria/index.js';
+ import { ingestBooks, ingestLinks, TORAH_BOOKS } from './sefaria/texts.js';
+ import { ingestSefariaCalendar } from './sefaria/calendar.js';
++import { ingestSection, listSections } from './sefaria/bulk.js';
+ import { ingestHebcalEvents, ingestHebrewDates, ingestZmanim, ingestLeyning, seedParashot } from './hebcal/index.js';
+ import { isoDate } from './util/dates.js';
+ import { recordFailure, reportFailures } from './failures.js';
+ 
++const FLAGS = new Set(['dry-run', 'force', 'with-commentary']);
++
+ function parseArgs(argv: string[]) {
+   const pos: string[] = [];
+   const opt: Record<string, string> = {};
+   for (let i = 0; i < argv.length; i++) {
+     const a = argv[i];
+-    if (a.startsWith('--')) opt[a.slice(2)] = argv[++i] ?? '';
++    if (a.startsWith('--')) {
++      const key = a.slice(2);
++      opt[key] = FLAGS.has(key) ? '' : (argv[++i] ?? '');
++    }
+     else pos.push(a);
+   }
+   return { pos, opt };
+@@ -74,6 +85,18 @@
+     case 'hebcal':
+       await runHebcal(from, to);
+       break;
++    case 'sefaria:sections':
++      await listSections();
++      break;
++    case 'sefaria:bulk':
++      if (!pos[0]) throw new Error('Falta la sección, p.ej.: sefaria:bulk Mishnah   (ver sefaria:sections)');
++      await ingestSection(pos.join(' '), {
++        dryRun: 'dry-run' in opt,
++        force: 'force' in opt,
++        withCommentary: 'with-commentary' in opt,
++        only: opt.only ? opt.only.split(';').map((s) => s.trim()) : undefined,
++      });
++      break;
+     case 'parashot':
+       await seedParashot();
+       break;
+@@ -89,7 +112,7 @@
+     case 'help':
+     case '--help':
+       console.log(
+-        'Uso: docker compose run --rm ingest <sefaria:index | sefaria:texts | sefaria:links | sefaria:calendar | hebcal | parashot | all> [opciones]',
++        'Uso: docker compose run --rm ingest <sefaria:index | sefaria:texts | sefaria:links | sefaria:calendar | sefaria:sections | sefaria:bulk | hebcal | parashot | all> [opciones]',
+       );
+       return;
+     default:
+diff -ruN a/src/config.ts b/src/config.ts
+--- a/src/config.ts	2026-12-18 20:57:57.031826187 -0300
++++ b/src/config.ts	2026-12-18 20:56:38.000000000 -0300
+@@ -43,6 +43,27 @@
+     diaspora: env('SEFARIA_DIASPORA', '1') === '1',
+     custom: env('SEFARIA_CUSTOM', 'sephardi')!, // ashkenazi | sephardi | edot hamizrach
+   },
++  /** Carga por sección desde la exportación oficial de Sefaria (comando sefaria:bulk). */
++  export: {
++    indexUrl: env('SEFARIA_EXPORT_INDEX', 'https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json')!,
++    /** Vacío = usar las URL del índice (storage.googleapis.com/sefaria-export). */
++    baseUrl: env('SEFARIA_EXPORT_BASE_URL'),
++    /** Idiomas a cargar: he = hebreo/arameo original, en = inglés. */
++    languages: env('SEFARIA_EXPORT_LANGS', 'he,en')!.split(',').map((s) => s.trim()).filter((s): s is 'he' | 'en' => s === 'he' || s === 'en'),
++    /** Versiones preferidas, en orden; separadas por ';'. Si un libro no tiene ninguna, se usa la más común de la sección. */
++    prefer: splitVersions(env('SEFARIA_EXPORT_PREFER', [
++      // Mishná: edición con niqud + traducción completa de los 63 tratados
++      'Torat Emet 357', 'Mishnah Yomit by Dr. Joshua Kulp',
++      // Talmud Bavli: William Davidson (Steinsaltz) vocalizado + inglés; Vilna y Soncino para tratados menores
++      'William Davidson Edition - Vocalized Aramaic', 'William Davidson Edition - English',
++      'Talmud Bavli, Vilna 1883 ed.', 'The Minor Tractates of the Talmud, trans. A. Cohen, London Soncino Press, 1965',
++      // Talmud Yerushalmi: Guggenheimer en ambos idiomas (misma división en segmentos)
++      'The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015',
++      'The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015',
++      // Tosefta: códice de Viena (Lieberman)
++      'The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001',
++    ].join(';'))!),
++  },
+   location: {
+     geonameid: Number(env('LOCATION_GEONAMEID', '3871336')),
+     city: env('LOCATION_CITY', 'Santiago')!,
+diff -ruN a/src/sefaria/bulk.ts b/src/sefaria/bulk.ts
+--- a/src/sefaria/bulk.ts	1969-12-31 21:00:00.000000000 -0300
++++ b/src/sefaria/bulk.ts	2026-12-18 20:56:24.000000000 -0300
+@@ -0,0 +1,269 @@
++/**
++ * Carga por sección desde la exportación oficial de Sefaria (Sefaria-Export).
++ *
++ * Sefaria pide no descargar la biblioteca a través de la API: para cargas masivas publica un archivo JSON
++ * por libro y versión en un bucket público, con un índice (books.json) que se regenera cada mes.
++ *
++ *   1. Se lee books.json y se filtran los libros de la sección (p.ej. 'Talmud/Bavli'), sin comentarios.
++ *   2. Por cada libro e idioma (hebreo/arameo e inglés) se elige UNA versión (ver chooseVersion).
++ *   3. Se descarga el archivo completo y se guarda en una transacción por libro.
++ *   4. torah.sefaria_import registra cada libro: done / failed / missing. Volver a ejecutar el comando
++ *      salta lo ya cargado y reintenta solo lo que falló.
++ */
++import type pg from 'pg';
++import { config } from '../config.js';
++import { pool, tx, json } from '../db.js';
++import { log } from '../log.js';
++import { recordFailure } from '../failures.js';
++import { cleanText } from '../util/html.js';
++
++type BookEntry = { title: string; language: 'Hebrew' | 'English'; versionTitle: string; categories: string[]; json_url: string };
++type BooksIndex = { generated_at: string; base_url: string; books: BookEntry[] };
++type ExportFile = {
++  title: string;
++  heTitle?: string;
++  language?: string;
++  versionTitle?: string;
++  versionSource?: string;
++  license?: string;
++  actualLanguage?: string;
++  sectionNames?: string[];
++  categories?: string[];
++  versions?: [string, string][];
++  text: unknown;
++  [k: string]: unknown;
++};
++
++const LANG: Record<string, 'Hebrew' | 'English'> = { he: 'Hebrew', en: 'English' };
++/** Traducción a otro idioma guardada en la carpeta English/Hebrew, p.ej. 'Sefaria Community Translation [es]'. */
++const OTHER_LANG_SUFFIX = /\[([A-Za-z-]{2,4})\]\s*$/;
++/** Categorías de comentarios (Rashí, Tosafot, Bartenura…), excluidos salvo --with-commentary. */
++const COMMENTARY = /Rishonim|Acharonim|Commentary|Guides/;
++const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
++
++async function fetchWithRetry(url: string, timeoutMs = 300_000): Promise<string> {
++  for (let attempt = 1; ; attempt++) {
++    try {
++      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
++      if (res.ok) return await res.text();
++      if (res.status === 404) throw Object.assign(new Error(`HTTP 404 ${url}`), { notFound: true });
++      if ((res.status === 429 || res.status >= 500) && attempt < 5) throw new Error(`HTTP ${res.status}`);
++      throw Object.assign(new Error(`HTTP ${res.status} ${url}`), { fatal: true });
++    } catch (e: any) {
++      if (e.notFound || e.fatal || attempt >= 5) throw e;
++      log.warn(`descarga: ${e.message} — reintento ${attempt}/4`);
++      await sleep(1000 * 2 ** attempt);
++    }
++  }
++}
++
++let cachedIndex: BooksIndex | undefined;
++async function loadIndex(): Promise<BooksIndex> {
++  if (cachedIndex) return cachedIndex;
++  log.info(`leyendo índice ${config.export.indexUrl}`);
++  cachedIndex = JSON.parse(await fetchWithRetry(config.export.indexUrl)) as BooksIndex;
++  log.info(`índice del ${cachedIndex.generated_at}: ${cachedIndex.books.length} archivos`);
++  return cachedIndex;
++}
++
++/** URL real de descarga; SEFARIA_EXPORT_BASE_URL permite usar un espejo o un servidor de prueba. */
++function downloadUrl(index: BooksIndex, url: string) {
++  return config.export.baseUrl && url.startsWith(index.base_url) ? config.export.baseUrl + url.slice(index.base_url.length) : url;
++}
++
++/**
++ * Elige una versión por libro e idioma:
++ *   1. la primera de la lista de preferencia (SEFARIA_PREFER) que exista para ese libro;
++ *   2. si no, la versión más frecuente en la sección (suele ser la edición sistemática y completa).
++ * Nunca usa 'merged' (mezcla versiones y, en la carpeta English, incluso otros idiomas) ni traducciones
++ * a otros idiomas marcadas con sufijo [es], [fr], …
++ */
++function chooseVersion(candidates: BookEntry[], frequency: Map<string, number>): BookEntry | undefined {
++  const usable = candidates.filter((b) => b.versionTitle !== 'merged' && !OTHER_LANG_SUFFIX.test(b.versionTitle));
++  for (const pref of config.export.prefer) {
++    const hit = usable.find((b) => b.versionTitle === pref);
++    if (hit) return hit;
++  }
++  return usable.sort((a, b) => (frequency.get(b.versionTitle) ?? 0) - (frequency.get(a.versionTitle) ?? 0))[0];
++}
++
++type Plan = { title: string; categories: string[]; lang: 'he' | 'en'; entry?: BookEntry };
++
++export async function planSection(section: string, opts: { withCommentary?: boolean; only?: string[] } = {}): Promise<Plan[]> {
++  const index = await loadIndex();
++  const prefix = section.split('/').map((s) => s.trim()).filter(Boolean);
++  const inSection = index.books.filter(
++    (b) =>
++      prefix.every((p, i) => b.categories[i] === p) &&
++      (opts.withCommentary || !b.categories.slice(prefix.length).some((c) => COMMENTARY.test(c))) &&
++      (!opts.only?.length || opts.only.includes(b.title)),
++  );
++  if (!inSection.length) throw new Error(`La sección "${section}" no tiene libros. Usa sefaria:sections para ver los nombres.`);
++
++  const plans: Plan[] = [];
++  for (const lang of config.export.languages) {
++    const folder = LANG[lang];
++    const ofLang = inSection.filter((b) => b.language === folder);
++    const frequency = new Map<string, number>();
++    for (const b of ofLang) frequency.set(b.versionTitle, (frequency.get(b.versionTitle) ?? 0) + 1);
++    const titles = [...new Map(inSection.map((b) => [b.title, b.categories])).entries()];
++    for (const [title, categories] of titles) {
++      plans.push({ title, categories, lang, entry: chooseVersion(ofLang.filter((b) => b.title === title), frequency) });
++    }
++  }
++  return plans;
++}
++
++/** Recorre el texto (arreglos anidados o, en textos complejos, objetos por sección) → segmentos. */
++function* walk(text: unknown, node: string[], address: number[]): Generator<[string, number[], string]> {
++  if (typeof text === 'string') {
++    if (text.trim()) yield [node.join(', '), address, text];
++  } else if (Array.isArray(text)) {
++    for (let i = 0; i < text.length; i++) yield* walk(text[i], node, [...address, i + 1]);
++  } else if (text && typeof text === 'object') {
++    for (const [key, value] of Object.entries(text)) yield* walk(value, key ? [...node, key] : node, address);
++  }
++}
++
++/** Posición → etiqueta de referencia. En el Talmud la primera sección es la cara de la hoja: 3 → 2a, 4 → 2b. */
++function refLabel(title: string, node: string, address: number[], sectionNames?: string[]) {
++  const parts = address.map(String);
++  if (sectionNames?.[0] === 'Daf' && address.length) {
++    const i = address[0];
++    parts[0] = `${Math.ceil(i / 2)}${i % 2 === 1 ? 'a' : 'b'}`;
++  }
++  return `${title}${node ? `, ${node}` : ''} ${parts.join(':')}`;
++}
++
++async function loadBook(c: pg.PoolClient, p: Plan, file: ExportFile): Promise<number> {
++  const entry = p.entry!;
++  await c.query(
++    `INSERT INTO torah.sefaria_book (title, he_title, categories, primary_category, section_names, updated_at)
++     VALUES ($1,$2,$3,$4,$5, now())
++     ON CONFLICT (title) DO UPDATE SET
++       he_title = COALESCE(EXCLUDED.he_title, torah.sefaria_book.he_title),
++       categories = EXCLUDED.categories,
++       primary_category = COALESCE(torah.sefaria_book.primary_category, EXCLUDED.primary_category),
++       section_names = COALESCE(EXCLUDED.section_names, torah.sefaria_book.section_names), updated_at = now()`,
++    [p.title, file.heTitle ?? null, p.categories, p.categories[0], file.sectionNames ?? null],
++  );
++  const { text, ...meta } = file;
++  const v = await c.query(
++    `INSERT INTO torah.sefaria_version
++       (book_title, version_title, language, actual_language, direction, is_source, license, version_source, origin, raw, updated_at)
++     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'export',$9, now())
++     ON CONFLICT (book_title, language, version_title) DO UPDATE SET
++       actual_language = EXCLUDED.actual_language, license = COALESCE(EXCLUDED.license, torah.sefaria_version.license),
++       version_source = EXCLUDED.version_source, origin = 'export', raw = EXCLUDED.raw, updated_at = now()
++     RETURNING id`,
++    [p.title, entry.versionTitle, p.lang, file.actualLanguage ?? p.lang, p.lang === 'he' ? 'rtl' : 'ltr', p.lang === 'he',
++     file.license ?? null, file.versionSource ?? null, json(meta)],
++  );
++  const versionId: number = v.rows[0].id;
++  await c.query(`DELETE FROM torah.sefaria_segment WHERE version_id = $1`, [versionId]);
++
++  // Inserción por lotes con unnest: miles de segmentos por libro en pocas consultas.
++  let batch: { node: string[]; ref: string[]; addr: string[]; content: string[] } = { node: [], ref: [], addr: [], content: [] };
++  let total = 0;
++  const flush = async () => {
++    if (!batch.ref.length) return;
++    await c.query(
++      `INSERT INTO torah.sefaria_segment (version_id, node, ref, address, content)
++       SELECT $1, n, r, a::int[], t FROM unnest($2::text[], $3::text[], $4::text[], $5::text[]) AS u(n, r, a, t)`,
++      [versionId, batch.node, batch.ref, batch.addr, batch.content],
++    );
++    total += batch.ref.length;
++    batch = { node: [], ref: [], addr: [], content: [] };
++  };
++  for (const [node, address, content] of walk(text, [], [])) {
++    const addr = address.length ? address : [1];
++    batch.node.push(node);
++    batch.ref.push(refLabel(p.title, node, addr, file.sectionNames));
++    batch.addr.push(`{${addr.join(',')}}`);
++    batch.content.push(cleanText(content));
++    if (batch.ref.length >= 2000) await flush();
++  }
++  await flush();
++  return total;
++}
++
++async function setStatus(p: Plan, section: string, fields: Record<string, unknown>) {
++  await pool.query(
++    `INSERT INTO torah.sefaria_import (title, language, section, categories, version_title, json_url, status, segments, bytes, attempts, error, updated_at)
++     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11, now())
++     ON CONFLICT (title, language) DO UPDATE SET
++       section = EXCLUDED.section, categories = EXCLUDED.categories, version_title = EXCLUDED.version_title,
++       json_url = EXCLUDED.json_url, status = EXCLUDED.status, segments = EXCLUDED.segments, bytes = EXCLUDED.bytes,
++       attempts = torah.sefaria_import.attempts + EXCLUDED.attempts, error = EXCLUDED.error, updated_at = now()`,
++    [p.title, p.lang, section, p.categories, p.entry?.versionTitle ?? null, p.entry?.json_url ?? null,
++     fields.status, fields.segments ?? null, fields.bytes ?? null, fields.attempts ?? 0, fields.error ?? null],
++  );
++}
++
++export async function ingestSection(
++  section: string,
++  opts: { dryRun?: boolean; force?: boolean; withCommentary?: boolean; only?: string[] } = {},
++) {
++  const plans = await planSection(section, opts);
++  const titles = new Set(plans.map((p) => p.title)).size;
++  log.info(`${section}: ${titles} libros × ${config.export.languages.join('+')} = ${plans.length} cargas`);
++
++  if (opts.dryRun) {
++    for (const p of plans) console.log(`  ${p.lang}  ${p.title.padEnd(40)} ${p.entry?.versionTitle ?? '— sin versión en este idioma'}`);
++    const byVersion = new Map<string, number>();
++    for (const p of plans) byVersion.set(`${p.lang}  ${p.entry?.versionTitle ?? '(ninguna)'}`, (byVersion.get(`${p.lang}  ${p.entry?.versionTitle ?? '(ninguna)'}`) ?? 0) + 1);
++    console.log('\nResumen de versiones elegidas:');
++    for (const [k, n] of [...byVersion].sort((a, b) => b[1] - a[1])) console.log(`  ${String(n).padStart(4)}  ${k}`);
++    return;
++  }
++
++  const done = new Set(
++    (await pool.query(`SELECT title || '|' || language AS k, version_title FROM torah.sefaria_import WHERE status = 'done'`)).rows
++      .map((r) => `${r.k}|${r.version_title}`),
++  );
++  const index = await loadIndex();
++  let loaded = 0, skipped = 0, missing = 0, i = 0;
++  for (const p of plans) {
++    i++;
++    const tag = `[${i}/${plans.length}] ${p.lang} ${p.title}`;
++    if (!p.entry) {
++      await setStatus(p, section, { status: 'missing' });
++      missing++;
++      continue;
++    }
++    if (!opts.force && done.has(`${p.title}|${p.lang}|${p.entry.versionTitle}`)) {
++      skipped++;
++      continue;
++    }
++    try {
++      const body = await fetchWithRetry(downloadUrl(index, p.entry.json_url));
++      const file = JSON.parse(body) as ExportFile;
++      if (file.text === undefined) throw new Error('el archivo no trae el campo "text"');
++      const n = await tx((c) => loadBook(c, p, file));
++      if (n === 0) throw new Error('el archivo no trae ningún segmento con texto');
++      await setStatus(p, section, { status: 'done', segments: n, bytes: body.length, attempts: 1 });
++      log.info(`${tag}: ${n} segmentos (${p.entry.versionTitle})`);
++      loaded++;
++    } catch (e) {
++      await setStatus(p, section, { status: 'failed', attempts: 1, error: (e as Error).message.slice(0, 500) });
++      recordFailure(`sefaria:bulk ${section} → ${p.lang} ${p.title}`, e);
++    }
++  }
++  log.info(`${section}: ${loaded} cargados, ${skipped} ya estaban, ${missing} sin versión en ese idioma`);
++}
++
++/** Lista las secciones disponibles (dos primeros niveles de categorías) con su cantidad de libros. */
++export async function listSections() {
++  const index = await loadIndex();
++  const count = new Map<string, Set<string>>();
++  for (const b of index.books) {
++    if (b.categories.some((c) => COMMENTARY.test(c))) continue;
++    for (const depth of [1, 2]) {
++      if (b.categories.length < depth) continue;
++      const key = b.categories.slice(0, depth).join('/');
++      if (!count.has(key)) count.set(key, new Set());
++      count.get(key)!.add(b.title);
++    }
++  }
++  for (const [k, s] of [...count].sort()) console.log(`${k.includes('/') ? '    ' : ''}${k.padEnd(50)} ${String(s.size).padStart(5)} libros`);
++}
+diff -ruN a/src/sefaria/texts.ts b/src/sefaria/texts.ts
+--- a/src/sefaria/texts.ts	2026-12-18 20:57:57.031600086 -0300
++++ b/src/sefaria/texts.ts	2026-12-18 20:55:41.000000000 -0300
+@@ -116,7 +116,7 @@
+         await c.query(
+           `INSERT INTO torah.sefaria_segment (version_id, ref, address, content)
+            VALUES ($1,$2,$3,$4)
+-           ON CONFLICT (version_id, address) DO UPDATE SET ref = EXCLUDED.ref, content = EXCLUDED.content`,
++           ON CONFLICT (version_id, node, address) DO UPDATE SET ref = EXCLUDED.ref, content = EXCLUDED.content`,
+           [versionId, `${t.indexTitle} ${address.join(':')}`, address, cleanText(content)],
+         );
+         segments++;

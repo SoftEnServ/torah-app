@@ -1,0 +1,75 @@
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-f91263e91f13 Creating 
+ Container torah-app-ingest-run-f91263e91f13 Created 
+04:29:20 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:29:20 índice del 2026-12-02T06:04:40Z: 19875 archivos
+Chasidut                                              96 libros
+    Chasidut/Breslov                                       9 libros
+    Chasidut/Chabad                                        8 libros
+    Chasidut/Early Works                                  10 libros
+    Chasidut/Izhbitz                                       5 libros
+    Chasidut/Other Chasidut Works                         40 libros
+    Chasidut/Piaseczno Rebbe                               6 libros
+    Chasidut/R' Tzadok HaKohen                            18 libros
+Halakhah                                             162 libros
+    Halakhah/Mishneh Torah                                88 libros
+    Halakhah/Modern                                       43 libros
+    Halakhah/Shulchan Arukh HaRav                          5 libros
+    Halakhah/Shulchan Arukh                                6 libros
+    Halakhah/Sifrei Mitzvot                               11 libros
+    Halakhah/Tur                                           1 libros
+Jewish Thought                                        81 libros
+    Jewish Thought/Modern                                 72 libros
+Kabbalah                                              65 libros
+    Kabbalah/Arizal and Chaim Vital                       11 libros
+    Kabbalah/Baal HaSulam                                  8 libros
+    Kabbalah/Other Kabbalah Works                         19 libros
+    Kabbalah/Ramak                                         2 libros
+    Kabbalah/Ramchal                                       4 libros
+    Kabbalah/Sefer Yetzirah                                2 libros
+    Kabbalah/Zohar                                        12 libros
+Liturgy                                               49 libros
+    Liturgy/Haggadah                                       2 libros
+    Liturgy/High Holidays                                 17 libros
+    Liturgy/Other Liturgy Works                           16 libros
+    Liturgy/Piyutim                                        6 libros
+    Liturgy/Siddur                                         8 libros
+Midrash                                               55 libros
+    Midrash/Aggadah                                       45 libros
+    Midrash/Halakhah                                       8 libros
+    Midrash/Modern Texts                                   2 libros
+Mishnah                                               63 libros
+    Mishnah/Seder Kodashim                                11 libros
+    Mishnah/Seder Moed                                    12 libros
+    Mishnah/Seder Nashim                                   7 libros
+    Mishnah/Seder Nezikin                                 10 libros
+    Mishnah/Seder Tahorot                                 12 libros
+    Mishnah/Seder Zeraim                                  11 libros
+Musar                                                  4 libros
+    Musar/Modern                                           3 libros
+Reference                                             15 libros
+    Reference/Dictionary                                   3 libros
+    Reference/Encyclopedic Works                           9 libros
+    Reference/Grammar                                      3 libros
+Responsa                                              24 libros
+    Responsa/Geonim                                        6 libros
+    Responsa/Modern                                       16 libros
+Second Temple                                         52 libros
+    Second Temple/Apocrypha                               15 libros
+    Second Temple/Josephus                                 3 libros
+    Second Temple/Philo                                   33 libros
+Talmud                                                91 libros
+    Talmud/Bavli                                          52 libros
+    Talmud/Yerushalmi                                     39 libros
+Tanakh                                                84 libros
+    Tanakh/Prophets                                       21 libros
+    Tanakh/Targum                                         45 libros
+    Tanakh/Torah                                           5 libros
+    Tanakh/Writings                                       13 libros
+Tosefta                                               94 libros
+    Tosefta/Lieberman Edition                             33 libros
+    Tosefta/Vilna Edition                                 61 libros
+04:29:20 sin fallas: todo lo pedido quedó guardado
+04:29:20 listo en 0.3 s

@@ -1,0 +1,56 @@
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-0f76ea0514a0 Creating 
+ Container torah-app-ingest-run-0f76ea0514a0 Created 
+04:24:35 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:24:35 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:24:59 Tanakh/Prophets: 21 libros × he+en = 42 cargas
+  he  Amos                                     Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Ezekiel                                  Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Habakkuk                                 Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Haggai                                   Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Hosea                                    Miqra according to the Masorah  [empate: la más grande de 4]
+  he  I Kings                                  Miqra according to the Masorah  [empate: la más grande de 4]
+  he  I Samuel                                 Miqra according to the Masorah  [empate: la más grande de 4]
+  he  II Kings                                 Miqra according to the Masorah  [empate: la más grande de 4]
+  he  II Samuel                                Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Isaiah                                   Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Jeremiah                                 Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Joel                                     Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Jonah                                    Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Joshua                                   Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Judges                                   Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Malachi                                  Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Micah                                    Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Nahum                                    Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Obadiah                                  Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Zechariah                                Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Zephaniah                                Miqra according to the Masorah  [empate: la más grande de 4]
+  en  Amos                                     THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Ezekiel                                  THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Habakkuk                                 THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Haggai                                   THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Hosea                                    THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  I Kings                                  THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  I Samuel                                 THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  II Kings                                 THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  II Samuel                                THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Isaiah                                   THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Jeremiah                                 THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Joel                                     THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Jonah                                    THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Joshua                                   THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Judges                                   THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Malachi                                  THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Micah                                    THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Nahum                                    THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Obadiah                                  THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Zechariah                                THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+  en  Zephaniah                                THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 4]
+
+Resumen de versiones elegidas:
+    21  he  Miqra according to the Masorah
+    21  en  THE JPS TANAKH Gender-Sensitive Edition
+04:24:59 sin fallas: todo lo pedido quedó guardado
+04:24:59 listo en 24.4 s

@@ -1,0 +1,41 @@
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-292a1ee7ca77 Creating 
+ Container torah-app-ingest-run-292a1ee7ca77 Created 
+04:25:00 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:25:00 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:25:18 Tanakh/Writings: 13 libros × he+en = 26 cargas
+  he  Daniel                                   Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Ecclesiastes                             Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Esther                                   Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Ezra                                     Miqra according to the Masorah  [empate: la más grande de 4]
+  he  I Chronicles                             Miqra according to the Masorah  [empate: la más grande de 4]
+  he  II Chronicles                            Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Job                                      Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Lamentations                             Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Nehemiah                                 Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Proverbs                                 Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Psalms                                   Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Ruth                                     Miqra according to the Masorah  [empate: la más grande de 4]
+  he  Song of Songs                            Miqra according to the Masorah  [empate: la más grande de 4]
+  en  Daniel                                   The Rashi Ketuvim by Rabbi Shraga Silverstein  [empate: la más grande de 5]
+  en  Ecclesiastes                             THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 5]
+  en  Esther                                   The Rashi Ketuvim by Rabbi Shraga Silverstein  [empate: la más grande de 5]
+  en  Ezra                                     The Rashi Ketuvim by Rabbi Shraga Silverstein  [empate: la más grande de 5]
+  en  I Chronicles                             The Rashi Ketuvim by Rabbi Shraga Silverstein  [empate: la más grande de 5]
+  en  II Chronicles                            THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 5]
+  en  Job                                      THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 5]
+  en  Lamentations                             THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 5]
+  en  Nehemiah                                 The Rashi Ketuvim by Rabbi Shraga Silverstein  [empate: la más grande de 5]
+  en  Proverbs                                 THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 5]
+  en  Psalms                                   THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 5]
+  en  Ruth                                     THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 5]
+  en  Song of Songs                            THE JPS TANAKH Gender-Sensitive Edition  [empate: la más grande de 5]
+
+Resumen de versiones elegidas:
+    13  he  Miqra according to the Masorah
+     8  en  THE JPS TANAKH Gender-Sensitive Edition
+     5  en  The Rashi Ketuvim by Rabbi Shraga Silverstein
+04:25:18 sin fallas: todo lo pedido quedó guardado
+04:25:18 listo en 18.0 s

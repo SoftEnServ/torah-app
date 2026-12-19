@@ -1,0 +1,20 @@
+diff -ruN a/src/sefaria/texts.ts b/src/sefaria/texts.ts
+--- a/src/sefaria/texts.ts	2026-12-18 19:30:23.082730271 -0300
++++ b/src/sefaria/texts.ts	2026-12-18 19:30:23.084320093 -0300
+@@ -95,6 +95,16 @@
+     return_format: config.sefaria.returnFormat,
+   }, 'v3/texts');
+   if (t.warnings?.length) log.warn(`${ref}: ${JSON.stringify(t.warnings).slice(0, 300)}`);
++  const returned = t.versions?.length ?? 0;
++  if (returned < config.sefaria.versions.length) {
++    // Sefaria respondió 200 pero sin alguna de las versiones pedidas (nombre mal escrito o inexistente).
++    recordFailure(
++      `sefaria:texts ${ref}`,
++      new Error(`se pidieron ${config.sefaria.versions.length} versiones y llegaron ${returned}: ` +
++        `${config.sefaria.versions.join(' ; ')}`),
++    );
++    if (returned === 0) return 0;
++  }
+ 
+   let segments = 0;
+   await tx(async (c) => {

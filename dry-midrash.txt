@@ -1,0 +1,172 @@
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-35409646f745 Creating 
+ Container torah-app-ingest-run-35409646f745 Created 
+04:03:54 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:03:54 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:04:02 Midrash: 55 libros × he+en = 110 cargas
+  he  Aggadat Bereshit                         Krakow, 1903  [única]
+  he  Bamidbar Rabbah                          Midrash Rabbah -- TE  [la más común]
+  he  Bereshit Rabbah                          Midrash Rabbah -- TE  [la más común]
+  he  Bereshit Rabbati                         Jerusalem, 1940  [única]
+  he  Buber footnotes on Midrash Mishlei       מדרש משלי - בובר  [única]
+  he  Devarim Rabbah                           Midrash Rabbah -- TE  [la más común]
+  he  Eikhah Rabbah                            Midrash Rabbah -- TE  [la más común]
+  he  Ein Yaakov                               Daat  [empate: edición completa (100% de merged)]
+  he  Ein Yaakov (Glick Edition)               En Jacob, translated by SH Glick, 1916  [única]
+  he  Esther Rabbah                            Midrash Rabbah -- TE  [la más común]
+  he  Footnotes on Mekhilta DeRabbi Shimon Ben Yochai Mechilta de-Rabbi Simon b. Jochai, Dr. D. Hoffman, Frankfurt 1905  [la más común]
+  he  Kohelet Rabbah                           Midrash Rabbah -- TE  [la más común]
+  he  Learning to Read Midrash                 Learning to Read Midrash, Hebrew edition; Trans. by Eliezer Kamon, Maggid Books, 2024  [única]
+  he  Legends of the Jews                      — sin versión en este idioma  [sin versión]
+  he  Mekhilta DeRabbi Shimon Ben Yochai       Mechilta de-Rabbi Simon b. Jochai, Dr. D. Hoffman, Frankfurt 1905  [la más común]
+  he  Mekhilta DeRabbi Yishmael                Beeri Edition, Koren, Jerusalem, 2019  [única]
+  he  Midrash Aggadah                          Midrash Aggadah, ed. Buber, Vienna, 1894.  [la más común]
+  he  Midrash Lekach Tov                       Midrash Lekach Tov on Torah, Vilna 1884  [única]
+  he  Midrash Lekach Tov on Ecclesiastes       Tobia ben Elieser's Commentar zu Koheleth, Berlin 1904  [única]
+  he  Midrash Lekach Tov on Esther             Sifre DeAgadeta, Vilna 1886  [única]
+  he  Midrash Lekach Tov on Lamentations       The Commentary of R. Tobia ben Elieser on Echah. London, 1908  [única]
+  he  Midrash Lekach Tov on Ruth               Perush Lekach Tov. Pesikta Zutrata on Ruth, Mainz 1887  [única]
+  he  Midrash Lekach Tov on Song of Songs      The Commentary of R. Tobia ben Elieser on Canticles. London, 1908  [única]
+  he  Midrash Mishlei                          מדרש משלי - שלמה באבער  [empate: edición completa (100% de merged)]
+  he  Midrash Sekhel Tov                       Sechel Tob, Berlin 1900-1901  [única]
+  he  Midrash Shmuel                           Krakow, 1893  [única]
+  he  Midrash Tanchuma                         Midrash Tanchuma -- Torat Emet  [empate: edición completa (100% de merged)]
+  he  Midrash Tanchuma Buber                   Midrash Tanhuma haKadum veHaYashan, S. Buber, 1885  [única]
+  he  Midrash Tannaim on Deuteronomy           Berlin, 1908  [única]
+  he  Midrash Tehillim                         OYW  [la más común]
+  he  Midrash Yelamdenu, Selections from Yalkut Talmud Torah Yalkut Talmud Torah. Cincinnati, 1940  [única]
+  he  Mishnat Rabbi Eliezer                    New York, 1934  [única]
+  he  Notes and Corrections on Midrash Aggadah Midrash Aggadah, ed. Buber, Vienna, 1894.  [la más común]
+  he  Otzar Midrashim                          Otzar Midrashim, New York, 1915  [empate: edición completa (99% de merged)]
+  he  Pesikta DeRav Kahana                     Pesikta de Rav Kahana according to an Oxford manuscript, Dov Mandelbaum ed., N.Y. 1987  [única]
+  he  Pesikta Rabbati                          OYW  [la más común]
+  he  Pirkei DeRabbi Eliezer                   Pirke DeRabbi Eliezer, Sefaria Vocalized Edition  [empate: edición completa (100% de merged)]
+  he  Ruth Rabbah                              Midrash Rabbah -- TE  [la más común]
+  he  Ruth Rabbah (Lerner)                     Midrash Ruth Rabbah, edited by Prof. Meron Bialik Lerner, 1971  [única]
+  he  Seder Olam Rabbah                        Seder Olam, Warsaw 1904  [única]
+  he  Seder Olam Zutta                         Seder Olam Zuta, Rabbi M. Grossberg. London, 1910  [empate: edición completa (100% de merged)]
+  he  Sefer HaYashar (midrash)                 Sefer HaYashar, Livorno 1870  [única]
+  he  Shemot Rabbah                            Midrash Rabbah -- TE  [la más común]
+  he  Shir HaShirim Rabbah                     Midrash Rabbah -- TE  [la más común]
+  he  Sifra                                    Venice 1545  [única]
+  he  Sifrei Aggadah on Esther                 Vilna, 1886  [única]
+  he  Sifrei Bamidbar                          Wikisource  [empate: edición completa (100% de merged)]
+  he  Sifrei Devarim                           Sefaria Vocalized Edition  [empate: edición completa (100% de merged)]
+  he  Sifrei Zuta                              Leipzig, 1917  [única]
+  he  Sifrei Zuta; Midrashah shel Lod          New York, 1968  [única]
+  he  Tanna DeBei Eliyahu Rabbah               OYW segmentation according to Warsaw 1880  [única]
+  he  Tanna DeBei Eliyahu Zuta                 Tanna deBei Eliyahu Zuta  [única]
+  he  Vayikra Rabbah                           Midrash Rabbah -- TE  [la más común]
+  he  Yalkut Shimoni on Nach                   Yalkut Shimoni on Nach  [única]
+  he  Yalkut Shimoni on Torah                  Torat Emet  [única]
+  en  Aggadat Bereshit                         Sefaria Community Translation  [la más común]
+  en  Bamidbar Rabbah                          The Sefaria Midrash Rabbah, 2022  [preferida]
+  en  Bereshit Rabbah                          The Sefaria Midrash Rabbah, 2022  [preferida]
+  en  Bereshit Rabbati                         Sefaria Community Translation  [la más común]
+  en  Buber footnotes on Midrash Mishlei       — sin versión en este idioma  [sin versión]
+  en  Devarim Rabbah                           The Sefaria Midrash Rabbah, 2022  [preferida]
+  en  Eikhah Rabbah                            The Sefaria Midrash Rabbah, 2022  [preferida]
+  en  Ein Yaakov                               Sefaria Community Translation  [la más común]
+  en  Ein Yaakov (Glick Edition)               En Jacob, translated by SH Glick, 1916  [única]
+  en  Esther Rabbah                            The Sefaria Midrash Rabbah, 2022  [preferida]
+  en  Footnotes on Mekhilta DeRabbi Shimon Ben Yochai — sin versión en este idioma  [sin versión]
+  en  Kohelet Rabbah                           The Sefaria Midrash Rabbah, 2022  [preferida]
+  en  Learning to Read Midrash                 — sin versión en este idioma  [sin versión]
+  en  Legends of the Jews                      Sefaria Community Translation  [la más común]
+  en  Mekhilta DeRabbi Shimon Ben Yochai       Sefaria Community Translation  [la más común]
+  en  Mekhilta DeRabbi Yishmael                Sefaria Community Translation  [la más común]
+  en  Midrash Aggadah                          Sefaria Community Translation  [la más común]
+  en  Midrash Lekach Tov                       Sefaria Community Translation  [la más común]
+  en  Midrash Lekach Tov on Ecclesiastes       — sin versión en este idioma  [sin versión]
+  en  Midrash Lekach Tov on Esther             Sefaria Community Translation  [la más común]
+  en  Midrash Lekach Tov on Lamentations       Google Translate  [la más común]
+  en  Midrash Lekach Tov on Ruth               — sin versión en este idioma  [sin versión]
+  en  Midrash Lekach Tov on Song of Songs      Sefaria Community Translation  [la más común]
+  en  Midrash Mishlei                          Sefaria Community Translation  [la más común]
+  en  Midrash Sekhel Tov                       Sefaria Community Translation  [la más común]
+  en  Midrash Shmuel                           — sin versión en este idioma  [sin versión]
+  en  Midrash Tanchuma                         Sefaria Community Translation  [la más común]
+  en  Midrash Tanchuma Buber                   Midrash Tanhuma, S. Buber Recension; trans. by John T. Townsend, 1989.  [única]
+  en  Midrash Tannaim on Deuteronomy           Sefaria Community Translation  [la más común]
+  en  Midrash Tehillim                         Sefaria Community Translation  [la más común]
+  en  Midrash Yelamdenu, Selections from Yalkut Talmud Torah — sin versión en este idioma  [sin versión]
+  en  Mishnat Rabbi Eliezer                    Sefaria Community Translation  [la más común]
+  en  Notes and Corrections on Midrash Aggadah — sin versión en este idioma  [sin versión]
+  en  Otzar Midrashim                          Sefaria Community Translation  [la más común]
+  en  Pesikta DeRav Kahana                     Sefaria Community Translation  [la más común]
+  en  Pesikta Rabbati                          Sefaria Community Translation  [la más común]
+  en  Pirkei DeRabbi Eliezer                   Sefaria Community Translation  [la más común]
+  en  Ruth Rabbah                              The Sefaria Midrash Rabbah, 2022  [preferida]
+  en  Ruth Rabbah (Lerner)                     Sefaria Community Translation  [la más común]
+  en  Seder Olam Rabbah                        Sefaria Community Translation  [la más común]
+  en  Seder Olam Zutta                         Sefaria Community Translation  [la más común]
+  en  Sefer HaYashar (midrash)                 Sefer ha-Yashar,  trans. Edward B.M. Browne, New York, 1876  [empate: edición completa (100% de merged)]
+  en  Shemot Rabbah                            The Sefaria Midrash Rabbah, 2022  [preferida]
+  en  Shir HaShirim Rabbah                     The Sefaria Midrash Rabbah, 2022  [preferida]
+  en  Sifra                                    Sefaria Community Translation  [la más común]
+  en  Sifrei Aggadah on Esther                 — sin versión en este idioma  [sin versión]
+  en  Sifrei Bamidbar                          Sefaria Community Translation  [la más común]
+  en  Sifrei Devarim                           Sefaria Community Translation  [la más común]
+  en  Sifrei Zuta                              — sin versión en este idioma  [sin versión]
+  en  Sifrei Zuta; Midrashah shel Lod          Sefaria Community Translation  [la más común]
+  en  Tanna DeBei Eliyahu Rabbah               Sefaria Community Translation  [la más común]
+  en  Tanna DeBei Eliyahu Zuta                 Sefaria Community Translation  [la más común]
+  en  Vayikra Rabbah                           The Sefaria Midrash Rabbah, 2022  [preferida]
+  en  Yalkut Shimoni on Nach                   Sefaria Community Translation  [la más común]
+  en  Yalkut Shimoni on Torah                  Sefaria Community Translation  [la más común]
+
+Resumen de versiones elegidas:
+    31  en  Sefaria Community Translation
+    10  he  Midrash Rabbah -- TE
+    10  en  The Sefaria Midrash Rabbah, 2022
+    10  en  (ninguna)
+     2  he  Mechilta de-Rabbi Simon b. Jochai, Dr. D. Hoffman, Frankfurt 1905
+     2  he  Midrash Aggadah, ed. Buber, Vienna, 1894.
+     2  he  OYW
+     1  he  Krakow, 1903
+     1  he  Jerusalem, 1940
+     1  he  מדרש משלי - בובר
+     1  he  Daat
+     1  he  En Jacob, translated by SH Glick, 1916
+     1  he  Learning to Read Midrash, Hebrew edition; Trans. by Eliezer Kamon, Maggid Books, 2024
+     1  he  (ninguna)
+     1  he  Beeri Edition, Koren, Jerusalem, 2019
+     1  he  Midrash Lekach Tov on Torah, Vilna 1884
+     1  he  Tobia ben Elieser's Commentar zu Koheleth, Berlin 1904
+     1  he  Sifre DeAgadeta, Vilna 1886
+     1  he  The Commentary of R. Tobia ben Elieser on Echah. London, 1908
+     1  he  Perush Lekach Tov. Pesikta Zutrata on Ruth, Mainz 1887
+     1  he  The Commentary of R. Tobia ben Elieser on Canticles. London, 1908
+     1  he  מדרש משלי - שלמה באבער
+     1  he  Sechel Tob, Berlin 1900-1901
+     1  he  Krakow, 1893
+     1  he  Midrash Tanchuma -- Torat Emet
+     1  he  Midrash Tanhuma haKadum veHaYashan, S. Buber, 1885
+     1  he  Berlin, 1908
+     1  he  Yalkut Talmud Torah. Cincinnati, 1940
+     1  he  New York, 1934
+     1  he  Otzar Midrashim, New York, 1915
+     1  he  Pesikta de Rav Kahana according to an Oxford manuscript, Dov Mandelbaum ed., N.Y. 1987
+     1  he  Pirke DeRabbi Eliezer, Sefaria Vocalized Edition
+     1  he  Midrash Ruth Rabbah, edited by Prof. Meron Bialik Lerner, 1971
+     1  he  Seder Olam, Warsaw 1904
+     1  he  Seder Olam Zuta, Rabbi M. Grossberg. London, 1910
+     1  he  Sefer HaYashar, Livorno 1870
+     1  he  Venice 1545
+     1  he  Vilna, 1886
+     1  he  Wikisource
+     1  he  Sefaria Vocalized Edition
+     1  he  Leipzig, 1917
+     1  he  New York, 1968
+     1  he  OYW segmentation according to Warsaw 1880
+     1  he  Tanna deBei Eliyahu Zuta
+     1  he  Yalkut Shimoni on Nach
+     1  he  Torat Emet
+     1  en  En Jacob, translated by SH Glick, 1916
+     1  en  Google Translate
+     1  en  Midrash Tanhuma, S. Buber Recension; trans. by John T. Townsend, 1989.
+     1  en  Sefer ha-Yashar,  trans. Edward B.M. Browne, New York, 1876
+04:04:02 sin fallas: todo lo pedido quedó guardado
+04:04:02 listo en 7.9 s

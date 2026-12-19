@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:19          # última versión mayor (soporte hasta nov-2031). Alternativa más rodada: postgres:18
+    container_name: torah-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: torah
+      POSTGRES_USER: torah
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}
+      TZ: America/Santiago
+    ports:
+      # Solo para conectarse desde tu equipo (psql, DBeaver...). La ingesta usa la red interna.
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Datos fuera del proyecto, en el repositorio común de bases de datos.
+      # Queda en: ${DB_REPO_DIR}/torah-app/19/docker  (layout de la imagen postgres 18+)
+      - type: bind
+        source: ${DB_REPO_DIR:?define DB_REPO_DIR en .env (carpeta común de bases de datos)}/torah-app
+        target: /var/lib/postgresql
+        bind:
+          create_host_path: true
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U torah -d torah"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Ingesta: se ejecuta a pedido y termina.  Ej.: docker compose run --rm ingest all
+  ingest:
+    build: .
+    image: torah-app-ingest
+    profiles: ["tools"]          # no arranca con "docker compose up"
+    env_file: .env
+    environment:
+      # Dentro de la red de Docker la base se llama "db" y escucha en 5432,
+      # sin importar el puerto publicado en tu equipo.
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: torah
+      POSTGRES_DB: torah
+      DATABASE_URL: ""
+      TZ: America/Santiago
+    depends_on:
+      db:
+        condition: service_healthy

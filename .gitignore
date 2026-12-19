@@ -1,0 +1,42 @@
+# --- Secretos y configuración local ---
+.env
+.env.*
+!.env.example
+
+# --- Datos de PostgreSQL (por si alguna vez se monta dentro del proyecto) ---
+pgdata/
+data/
+*.dump
+*.backup
+*.sql.gz
+
+# --- Caché de respuestas de APIs descargadas localmente ---
+cache/
+raw/
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node ---
+node_modules/
+dist/
+build/
+.npm/
+
+# --- Editores y sistema operativo ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

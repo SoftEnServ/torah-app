@@ -1,0 +1,295 @@
+-- =====================================================================
+-- TORAH-APP · Esquema inicial PostgreSQL (objetivo: PostgreSQL 19)
+-- Fuentes: Sefaria API (www.sefaria.org/api) y Hebcal API (www.hebcal.com)
+--
+-- Criterio de diseño:
+--   1. Capa "raw": se guarda cada respuesta JSON tal cual (api_response),
+--      así se puede reprocesar sin volver a llamar a las APIs.
+--   2. Capa normalizada: tablas con columnas tipadas para lo que la app
+--      consulta a diario (textos, parashot, calendario, zmanim).
+--   3. Cada tabla normalizada conserva un "raw jsonb" con el objeto
+--      original, para no perder campos que hoy no usamos.
+-- =====================================================================
+
+CREATE SCHEMA IF NOT EXISTS torah;
+SET search_path TO torah, public;
+
+-- ---------------------------------------------------------------------
+-- 0. Capa raw: caché/auditoría de todas las llamadas a las APIs
+-- ---------------------------------------------------------------------
+CREATE TABLE api_response (
+    id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    source        text        NOT NULL CHECK (source IN ('sefaria', 'hebcal')),
+    endpoint      text        NOT NULL,          -- p.ej. 'v3/texts', 'calendars', 'hebcal', 'zmanim'
+    url           text        NOT NULL,          -- URL completa llamada
+    http_status   smallint    NOT NULL,
+    body          jsonb,                         -- respuesta completa
+    fetched_at    timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX api_response_lookup ON api_response (source, endpoint, fetched_at DESC);
+CREATE INDEX api_response_url    ON api_response (url);
+
+-- =====================================================================
+-- SEFARIA
+-- =====================================================================
+
+-- 1. Catálogo de libros  (GET /api/index  +  GET /api/v2/raw/index/{title})
+CREATE TABLE sefaria_book (
+    title             text PRIMARY KEY,          -- 'Genesis', 'Berakhot', 'Rashi on Genesis'
+    he_title          text,
+    categories        text[]      NOT NULL DEFAULT '{}',  -- de general a específico
+    primary_category  text,                      -- 'Tanakh', 'Talmud', 'Commentary'...
+    corpus            text,
+    sort_order        integer,
+    en_short_desc     text,
+    he_short_desc     text,
+    section_names     text[],                    -- ['Chapter','Verse']
+    address_types     text[],                    -- ['Integer','Integer']
+    text_depth        smallint,
+    lengths           integer[],                 -- de schema.lengths / shape
+    authors           jsonb,                     -- [{en,he,slug}]
+    comp_date         jsonb,
+    raw_index         jsonb,                     -- RawIndexJSON completo
+    updated_at        timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX sefaria_book_categories ON sefaria_book USING gin (categories);
+
+-- 2. Versiones/ediciones de cada libro  (versions[] de /api/v3/texts, /api/texts/versions)
+CREATE TABLE sefaria_version (
+    id                bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    book_title        text NOT NULL REFERENCES sefaria_book(title) ON UPDATE CASCADE,
+    version_title     text NOT NULL,
+    version_title_he  text,
+    short_version_title text,
+    language          text NOT NULL,             -- 'he' | 'en' (campo legado)
+    actual_language   text,                      -- 'he','en','es','arc'...
+    direction         text CHECK (direction IN ('ltr','rtl')),
+    is_source         boolean,
+    is_primary        boolean,
+    license           text,                      -- ¡respetar licencia por versión!
+    version_source    text,
+    version_notes     text,
+    priority          numeric,
+    origin            text NOT NULL DEFAULT 'api',   -- 'api' (por capítulo) | 'export' (archivo completo)
+    raw               jsonb,
+    updated_at        timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (book_title, language, version_title)
+);
+
+-- 3. Texto por segmento (versículo / línea)  (versions[].text de /api/v3/texts/{tref})
+--    Se guarda un registro por segmento para poder consultar rangos y aliyot.
+CREATE TABLE sefaria_segment (
+    version_id   bigint   NOT NULL REFERENCES sefaria_version(id) ON DELETE CASCADE,
+    node         text     NOT NULL DEFAULT '',   -- sección con nombre en textos complejos ('Introduction'…); '' en textos simples
+    ref          text     NOT NULL,              -- 'Genesis 1:1', 'Berakhot 2a:3'
+    he_ref       text,
+    address      integer[] NOT NULL,             -- [1,1] -> capítulo 1, versículo 1 (orden natural; en Talmud [3,1] = 2a:1)
+    content      text,                           -- texto limpio
+    PRIMARY KEY (version_id, node, address)
+);
+CREATE INDEX sefaria_segment_ref ON sefaria_segment (ref);
+
+-- 3b. Control de la carga por sección desde la exportación (comando sefaria:bulk)
+CREATE TABLE sefaria_import (
+    title          text NOT NULL,
+    language       text NOT NULL,                -- 'he' | 'en'
+    section        text NOT NULL,                -- sección pedida, p.ej. 'Talmud/Bavli'
+    categories     text[] NOT NULL,
+    planned_version text,                        -- versión que eligió el plan
+    version_title  text,                         -- versión realmente cargada (otra si la planificada venía vacía)
+    json_url       text,
+    status         text NOT NULL DEFAULT 'pending'
+                   CHECK (status IN ('pending','done','failed','missing')),
+    segments       integer,
+    bytes          bigint,
+    attempts       integer NOT NULL DEFAULT 0,
+    error          text,
+    updated_at     timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (title, language)
+);
+CREATE INDEX sefaria_import_status ON sefaria_import (section, status);
+
+-- 4. Conexiones entre textos: comentarios, midrash, etc.  (GET /api/links/{tref})
+CREATE TABLE sefaria_link (
+    id                text PRIMARY KEY,          -- _id de Sefaria
+    anchor_ref        text NOT NULL,             -- ref consultado ('Genesis 1:1')
+    ref               text NOT NULL,             -- ref conectado ('Rashi on Genesis 1:1:1')
+    source_ref        text,
+    source_he_ref     text,
+    index_title       text,
+    collective_title  jsonb,                     -- {en,he}
+    category          text,                      -- 'Commentary','Midrash','Talmud'...
+    link_type         text,                      -- campo 'type'
+    comp_date         jsonb,
+    commentary_num    numeric,
+    raw               jsonb,
+    updated_at        timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX sefaria_link_anchor   ON sefaria_link (anchor_ref);
+CREATE INDEX sefaria_link_category ON sefaria_link (category);
+
+-- 5. Maestro de parashot  (sembrado desde Sefaria /api/calendars/next-read y Hebcal leyning)
+CREATE TABLE parasha (
+    num          smallint PRIMARY KEY,           -- 1..54 (parshaNum de Hebcal)
+    name_en      text NOT NULL UNIQUE,           -- 'Bereshit' (transliteración Hebcal)
+    name_he      text,
+    sefaria_name text,                           -- 'Bereshit' / 'Lech Lecha' (nombre en Sefaria)
+    book         text,                           -- 'Genesis'
+    full_ref     text,                           -- 'Genesis 1:1-6:8'
+    aliyot       text[],                         -- de /api/sheets/{parasha}/get_aliyot
+    description  jsonb                           -- {en,he}
+);
+
+-- 6. Calendario de estudio diario de Sefaria  (GET /api/calendars)
+CREATE TABLE sefaria_calendar_item (
+    id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    cal_date      date    NOT NULL,
+    diaspora      boolean NOT NULL,
+    custom        text    NOT NULL DEFAULT '',   -- ashkenazi | sephardi | edot hamizrach
+    title_en      text    NOT NULL,              -- 'Parashat Hashavua', 'Daf Yomi', 'Haftarah'...
+    title_he      text,
+    display_en    text,
+    display_he    text,
+    ref           text,
+    he_ref        text,
+    url           text,
+    category      text,
+    sort_order    integer,
+    aliyot        text[],                        -- extraDetails.aliyot (solo parashá)
+    description   jsonb,
+    raw           jsonb,
+    UNIQUE (cal_date, diaspora, custom, title_en, ref)
+);
+CREATE INDEX sefaria_calendar_date ON sefaria_calendar_item (cal_date);
+
+-- 7. Léxico  (GET /api/words/{word}) — opcional, caché de búsquedas
+CREATE TABLE sefaria_lexicon_entry (
+    id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    headword        text NOT NULL,
+    parent_lexicon  text NOT NULL,               -- 'BDB Dictionary', 'Jastrow', 'Klein'...
+    strong_number   text,
+    content         jsonb,                       -- senses, morphology
+    raw             jsonb,
+    UNIQUE (parent_lexicon, headword, strong_number)
+);
+
+-- =====================================================================
+-- HEBCAL
+-- =====================================================================
+
+-- 8. Ubicaciones (objeto 'location' de /hebcal, /shabbat, /zmanim)
+CREATE TABLE hebcal_location (
+    geonameid    integer PRIMARY KEY,            -- p.ej. 3871336 = Santiago de Chile
+    title        text,
+    city         text,
+    asciiname    text,
+    tzid         text NOT NULL,                  -- 'America/Santiago'
+    latitude     numeric(9,6),
+    longitude    numeric(9,6),
+    cc           char(2),
+    country      text,
+    admin1       text,
+    is_israel    boolean NOT NULL DEFAULT false,
+    candle_minutes smallint DEFAULT 18,          -- parámetro b
+    havdalah_minutes smallint                    -- parámetro m (NULL = M=on, tzeit 8.5°)
+);
+
+-- 9. Eventos del calendario judío  (GET /hebcal y GET /shabbat → items[])
+CREATE TABLE hebcal_event (
+    id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    geonameid    integer REFERENCES hebcal_location(geonameid),  -- NULL si no depende de lugar
+    is_israel    boolean NOT NULL DEFAULT false,
+    event_date   date    NOT NULL,               -- parte fecha de 'date'
+    event_time   timestamptz,                    -- solo para items con hora (velas, havdalá, ayunos)
+    category     text    NOT NULL,               -- candles | havdalah | parashat | holiday | roshchodesh | omer | dafyomi | zmanim...
+    subcat       text,                           -- major | minor | fast | modern | shabbat
+    title        text    NOT NULL,               -- 'Candle lighting: 19:58'
+    title_orig   text,                           -- título sin traducir (clave estable)
+    hebrew       text,
+    hdate        text,                           -- '15 Kislev 5787'
+    memo         text,
+    link         text,
+    yomtov       boolean NOT NULL DEFAULT false,
+    leyning      jsonb,                          -- {1..7, torah, haftarah, maftir, triennial}
+    raw          jsonb
+);
+-- Evita duplicados al re-sincronizar (NULLS NOT DISTINCT: PG15+)
+CREATE UNIQUE INDEX hebcal_event_uq
+    ON hebcal_event (geonameid, is_israel, event_date, category, coalesce(title_orig, title))
+    NULLS NOT DISTINCT;
+CREATE INDEX hebcal_event_date ON hebcal_event (event_date);
+
+-- 10. Conversión de fechas  (GET /converter?cfg=json&g2h=1)
+CREATE TABLE hebcal_hebrew_date (
+    gdate         date    NOT NULL,
+    after_sunset  boolean NOT NULL DEFAULT false,
+    hy            smallint NOT NULL,             -- 5787
+    hm            text     NOT NULL,             -- 'Kislev'
+    hd            smallint NOT NULL,
+    hebrew        text,                          -- 'כ״ז בְּכִסְלֵו תשפ״ז'
+    he_date_parts jsonb,                         -- {y,m,d}
+    events        text[],
+    PRIMARY KEY (gdate, after_sunset)
+);
+CREATE INDEX hebcal_hebrew_date_h ON hebcal_hebrew_date (hy, hm, hd);
+
+-- 11. Zmanim (horarios halájicos)  (GET /zmanim?cfg=json)
+--     Una fila por (lugar, fecha); los ~30 horarios en jsonb + columnas clave.
+CREATE TABLE hebcal_zmanim (
+    geonameid        integer NOT NULL REFERENCES hebcal_location(geonameid),
+    zdate            date    NOT NULL,
+    alot_hashachar   timestamptz,
+    sunrise          timestamptz,
+    sof_zman_shma    timestamptz,
+    sof_zman_tfilla  timestamptz,
+    chatzot          timestamptz,
+    mincha_gedola    timestamptz,
+    plag_hamincha    timestamptz,
+    sunset           timestamptz,
+    tzeit_85deg      timestamptz,
+    times            jsonb   NOT NULL,           -- objeto 'times' completo
+    PRIMARY KEY (geonameid, zdate)
+);
+
+-- 12. Lectura de la Torá  (GET /leyning?cfg=json)
+CREATE TABLE hebcal_leyning (
+    id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    read_date    date    NOT NULL,
+    is_israel    boolean NOT NULL DEFAULT false,
+    name_en      text    NOT NULL,               -- name.en
+    name_he      text,                           -- name.he
+    parsha_num   smallint REFERENCES parasha(num),
+    summary      text,                           -- 'Genesis 1:1-6:8'
+    fullkriyah   jsonb,                          -- {"1":{k,b,e,v},...,"M":{...}}
+    weekday      jsonb,                          -- lunes/jueves
+    haftara      text,
+    triennial    jsonb,
+    tri_year     smallint,
+    raw          jsonb,
+    UNIQUE (read_date, is_israel, name_en)
+);
+
+-- 13. Yahrzeit / cumpleaños hebreos  (POST /yahrzeit) — datos del usuario
+CREATE TABLE user_anniversary (
+    id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    person_name   text NOT NULL,
+    kind          text NOT NULL CHECK (kind IN ('Yahrzeit','Birthday','Anniversary')),
+    gdate         date NOT NULL,
+    after_sunset  boolean NOT NULL DEFAULT false,
+    created_at    timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE user_anniversary_occurrence (
+    anniversary_id bigint NOT NULL REFERENCES user_anniversary(id) ON DELETE CASCADE,
+    occ_date       date   NOT NULL,
+    hdate          text,
+    title          text,
+    PRIMARY KEY (anniversary_id, occ_date)
+);
+
+-- =====================================================================
+-- Vista de ejemplo: "qué pasa hoy" para una ciudad
+-- =====================================================================
+CREATE VIEW v_hoy AS
+SELECT e.geonameid, e.event_date, e.event_time, e.category, e.title, e.hebrew, e.hdate
+FROM hebcal_event e
+WHERE e.event_date = current_date;

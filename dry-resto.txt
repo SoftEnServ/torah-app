@@ -1,0 +1,2397 @@
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-fb09754a6b58 Creating 
+ Container torah-app-ingest-run-fb09754a6b58 Created 
+04:31:33 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:31:33 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:31:45 Halakhah: 224 libros × he+en = 448 cargas
+  he  Abudarham                                Abudarham. Lisbon, 1489.  [empate: edición completa (100% de merged)]
+  he  Ahavat Chesed                            Ahavat Chesed -- Torat Emet  [única]
+  he  Arukh HaShulchan                         merged  [merged: 8 versiones parciales (la mayor es 35%)]
+  he  Arukh HaShulchan HeAtid                  Arukh HaShulchan HeAtid, Zeraim, Tel Aviv 1938  [única]
+  he  Avodat HaKodesh                          Gerlitz edition, published by Oraita  [la más común]
+  he  Ba'alei HaNefesh                         Vilna, 1911  [única]
+  he  Bedikat HaSakin                          Teshuvot HaGeonim, Coronel 1871  [única]
+  he  Ben Ish Hai                              merged  [merged: 2 versiones parciales (la mayor es 65%)]
+  he  Care of the Critically Ill               merged  [merged: 3 versiones parciales (la mayor es 88%)]
+  he  Chafetz Chaim                            Chofetz Chaim  [única]
+  he  Chayyei Adam                             Chayei Adam, Vilna, 1844  [empate: edición completa (100% de merged)]
+  he  Chokhmat Adam                            Hokhmat Adam, Vilna, 1844  [empate: edición completa (100% de merged)]
+  he  Contemporary Halakhic Problems, Vol I    — sin versión en este idioma  [sin versión]
+  he  Contemporary Halakhic Problems, Vol II   — sin versión en este idioma  [sin versión]
+  he  Contemporary Halakhic Problems, Vol III  — sin versión en este idioma  [sin versión]
+  he  Contemporary Halakhic Problems, Vol IV   — sin versión en este idioma  [sin versión]
+  he  Contemporary Halakhic Problems, Vol V    — sin versión en este idioma  [sin versión]
+  he  Contemporary Halakhic Problems, Vol VI   — sin versión en este idioma  [sin versión]
+  he  Derekh Pikudekha                         Lemberg, 1914  [única]
+  he  Dina DeGarmei                            Chiddushei HaRamban, Jerusalem 1928-29  [única]
+  he  Ein HaTekhelet                           Ein HaTekhelet, B'nei Brak, 1999  [única]
+  he  From Sinai to Ethiopia                   — sin versión en este idioma  [sin versión]
+  he  Geder Olam                               Warsaw, 1892  [única]
+  he  Gevurat Anashim                          Gevurat Anashim, Warsaw, 1879  [única]
+  he  Ginzei Mitzrayim, Hilkhot Sefer Torah    Oxford, 1897  [única]
+  he  Gray Matter I                            — sin versión en este idioma  [sin versión]
+  he  Gray Matter II                           — sin versión en este idioma  [sin versión]
+  he  Gray Matter III                          — sin versión en este idioma  [sin versión]
+  he  Gray Matter IV                           — sin versión en este idioma  [sin versión]
+  he  HaAgur                                   Piotrkow, 1884  [única]
+  he  HaHalakhah; Kochah VeTafkidah            Mossad Harav kook; Jerusalem, 2006  [única]
+  he  Halakhot Gedolot                         Halakhot Gedolot, Warsaw 1874  [única]
+  he  Hilkhot Niddah of the Ramban             Ba'alei HaNefesh, Vilna, 1911  [la más común]
+  he  Hilkhot Talmud Torah                     Vocalized Edition - Kehot Publication Society  [la más común]
+  he  Issur V'Heter L'Rabbeinu Yerucham        Wikitext -- Issur V'Heter L'Rabbeinu Yerucham  [única]
+  he  Issur VeHeter HaArokh                    Vilna, 1891  [única]
+  he  Issur VeHeter LeRashi                    Isur ve-heter le-Rashi, Berlin 1936  [única]
+  he  Jewish Legal Writings by Women           Edited by Micah D. Halpern and Chana Safrai. Jerusalem, Urim Publications 1998 Hebrew Section  [única]
+  he  Kaf Achat                                Avodat HaKodesh, Pressburg, 1859  [la más común]
+  he  Keset HaSofer                            Keset Hasofer, Ungvar 1871  [empate: edición completa (102% de merged)]
+  he  Kesher Gudal                             Avodat HaKodesh, Pressburg, 1859  [la más común]
+  he  Kitzur Sefer Haredim of Rabbi Elazar Azcari קיצור ספר חרדים רבי אלעזר אזכרי  [única]
+  he  Kitzur Shulchan Arukh                    Wikisource Kitzur Shulchan Aruch - Menukad  [preferida]
+  he  Kol Bo                                   Kol Bo 1547 Venice Unknown Publisher  [única]
+  he  Kuntres Acharon on Shulchan Arukh HaRav  Kehot Publication Society  [la más común]
+  he  Leket Yosher                             Berlin, 1903  [única]
+  he  Likkutei HaPardes                        Munkács, 1897  [única]
+  he  Maaseh Rav                               Wikisource  [la más común]
+  he  Machzor Vitry                            Machzor Vitry, Berlin, 1893-97  [única]
+  he  Mateh Efrayim                            Mateh Efrayim, Warsaw, 1906  [única]
+  he  Minchat Chinukh                          Minchat Chinuch, Piotrkew, 1902  [única]
+  he  Mishneh Torah, Admission into the Sanctuary Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Agents and Partners       Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Appraisals and Devoted Property Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Blessings                 Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Borrowing and Deposit     Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Circumcision              Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Creditor and Debtor       Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Daily Offerings and Additional Offerings Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Damages to Property       Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Defilement by Leprosy     Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Defilement by a Corpse    Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Defilement of Foods       Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Diverse Species           Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Divorce                   Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Eruvin                    Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Fasts                     Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Festival Offering         Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Firstlings                Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Forbidden Foods           Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Forbidden Intercourse     Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Foreign Worship and Customs of the Nations Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Foundations of the Torah  Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Fringes                   Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Gifts to the Poor         Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Heave Offerings           Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Hiring                    Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Human Dispositions        Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Immersion Pools           Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Inheritances              Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Kings and Wars            Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Leavened and Unleavened Bread Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Levirate Marriage and Release Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Marriage                  Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Mourning                  Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Murderer and the Preservation of Life Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Nazariteship              Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Negative Mitzvot          Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Neighbors                 Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Oaths                     Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Offerings for Those with Incomplete Atonement Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Offerings for Unintentional Transgressions Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, One Who Injures a Person or Property Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Other Sources of Defilement Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Overview of Mishneh Torah Contents Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Ownerless Property and Gifts Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Paschal Offering          Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Plaintiff and Defendant   Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Positive Mitzvot          Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Prayer and the Priestly Blessing Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Reading the Shema         Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Rebels                    Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Red Heifer                Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Repentance                Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Rest on a Holiday         Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Rest on the Tenth of Tishrei Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Ritual Slaughter          Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Robbery and Lost Property Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Sabbath                   Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Sabbatical Year and the Jubilee Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Sacrifices Rendered Unfit Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Sacrificial Procedure     Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Sales                     Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Sanctification of the New Month Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Scroll of Esther and Hanukkah Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Second Tithes and Fourth Year's Fruit Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Service on the Day of Atonement Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Sheqel Dues               Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Shofar, Sukkah and Lulav  Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Slaves                    Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Substitution              Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Testimony                 Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, The Chosen Temple         Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, The Order of Prayer       Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Theft                     Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Things Forbidden on the Altar Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Those Who Defile Bed or Seat Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Tithes                    Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Torah Study               Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Transmission of the Oral Law Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Trespass                  Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Vessels                   Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Virgin Maiden             Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Vows                      Wikisource Mishneh Torah  [la más común]
+  he  Mishneh Torah, Woman Suspected of Infidelity Wikisource Mishneh Torah  [la más común]
+  he  Moreh BeEtzba                            Moreh BeEtzba, Livorno, 1842  [única]
+  he  Nehar Misrayim                           הלכות ציצית   [única]
+  he  Od Yosef Chai; Halakhot                  Jerusalem, 1910  [única]
+  he  Ohr Zarua                                Ohr Zarua, Zhytomyr, 1862  [única]
+  he  Peninei Halakhah, Berakhot               Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Days of Awe            Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Emunah Umitzvoteha     Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Family                 Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Family Purity          Peninei Halakhah, Yeshivat Har Bracha - 2020  [única]
+  he  Peninei Halakhah, Festivals              Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Giyur                  Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Kashrut                Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Likkutim I             Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Likkutim II            Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Pesach                 Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Prayer                 Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Shabbat                Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Shemitah and Yovel     Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Simchat Habayit U'Virkhato Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Sukkot                 Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, The Nation and the Land Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Women's Prayer         Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peninei Halakhah, Zemanim                Peninei Halakhah, Yeshivat Har Bracha  [la más común]
+  he  Peri Megadim on Orach Chayim             Warsaw, 1877  [única]
+  he  Piskei Challah                           Gerlitz edition, published by Oraita  [la más común]
+  he  Piskei HaSiddur                          Vocalized Edition - Kehot Publication Society  [la más común]
+  he  Piskei Recanati                          Piotrków, 1894  [única]
+  he  Ptil Tekhelet                            Ptil Tekhelet, B'nei Brak, 1999  [única]
+  he  Rabbinic Authority I                     — sin versión en este idioma  [sin versión]
+  he  Rabbinic Authority II                    — sin versión en este idioma  [sin versión]
+  he  Rabbinic Authority III                   — sin versión en este idioma  [sin versión]
+  he  Rabbinic Authority IV                    — sin versión en este idioma  [sin versión]
+  he  Rabbinic Authority V                     — sin versión en este idioma  [sin versión]
+  he  Sansan LeYair                            Avodat HaKodesh, Pressburg, 1859  [la más común]
+  he  Seder Birkat HaNehenin                   Vocalized Edition - Kehot Publication Society  [la más común]
+  he  Seder HaYom                              Warsaw, 1876  [única]
+  he  Seder Troyes                             Frankfurt am Main, 1905  [única]
+  he  Sefer Charedim                           Bardejov, 1925  [única]
+  he  Sefer Chasidim                           Sefer Chassidim, Zhitomir, 1857  [empate: edición completa (100% de merged)]
+  he  Sefer HaChinukh                          Sefaria Vocalized Edition  [empate: edición completa (100% de merged)]
+  he  Sefer HaItim                             Mekitzei Nirdamim, Krakow, 1903  [única]
+  he  Sefer HaMachkim                          Kraków, 1909  [única]
+  he  Sefer HaMakhria                          Livorno, 1779  [única]
+  he  Sefer HaMitzvot                          Sefer HaMitzvot, Warsaw 1883  [única]
+  he  Sefer HaMitzvot HaKatzar                 Sefer HaMitzvot HaKatzar, Sefad 2004  [única]
+  he  Sefer HaOrah                             Lviv, 1905  [única]
+  he  Sefer HaParnas                           Sefer ha-Parnas, Vilna, 1891  [única]
+  he  Sefer HaTerumah                          Warsaw, 1897  [única]
+  he  Sefer Hamitzvot of Rasag                 Sefer Hamitzvot L'Rasag, Warsaw, 1914. Vocalized Edition  [empate: edición completa (100% de merged)]
+  he  Sefer Mitzvot Gadol                      Munkatch, 1901  [única]
+  he  Sefer Mitzvot Katan                      Sefer Mitzvot Katan, Kopys, 1820  [única]
+  he  Sefer Puah                               Jerusalem, 2014-2024  [empate: edición completa (100% de merged)]
+  he  Sefer Yereim                             Sefer Yereim HaShalem, Vilna, 1892-1901  [única]
+  he  Sela HaMachlakot on Ba'alei HaNefesh     Ba'alei HaNefesh, Vilna, 1911  [la más común]
+  he  Sha'ar HaMayim HaAroch                   Gerlitz edition, published by Oraita  [la más común]
+  he  Sha'ar HaMayim HaKatzar                  Gerlitz edition, published by Oraita  [la más común]
+  he  Sha'arei Ephraim                         Iršava, 1932  [única]
+  he  Shabbat HaAretz                          Jerusalem, 1937  [empate: edición completa (93% de merged)]
+  he  Shaleach Teshalach                       Jerusalem, 2011  [única]
+  he  She Is Life; Halakha and Women at Life's Crossroads She Is Life Halakha and Women at Life's Crossroads; Maggid Books, 2025  [única]
+  he  Sheiltot d'Rav Achai Gaon                Sheiltot d'Rav Achai Gaon; Vilna, 1861  [única]
+  he  Shev Shmateta                            Shev Shmatta  [única]
+  he  Shibbolei HaLeket                        Buber Edition, Vilna, 1886  [única]
+  he  Shomer Yisrael                           Avodat HaKodesh, Pressburg, 1859  [la más común]
+  he  Shulchan Arukh HaRav                     Vocalized Edition - Kehot Publication Society  [la más común]
+  he  Shulchan Arukh, Choshen Mishpat          Torat Emet 363  [la más común]
+  he  Shulchan Arukh, Even HaEzer              Torat Emet 357  [preferida]
+  he  Shulchan Arukh, Introduction             Venice, 1565  [única]
+  he  Shulchan Arukh, Orach Chayim             Torat Emet 363  [la más común]
+  he  Shulchan Arukh, Yoreh De'ah              Torat Emet 357  [preferida]
+  he  Shulchan Shel Arba                       Shulchan Shel Arba, Warsaw 1878  [única]
+  he  Siddur Rashi                             Buber Edition, Berlin, 1912  [única]
+  he  Simlah Chadashah                         Warsaw, 1891  [única]
+  he  Ta'amei HaMinhagim                       Lemberg, 1928  [única]
+  he  Tashbetz Katan                           Warsaw, 1902  [única]
+  he  Tenai BeNissuin Uveget                   Mossad Harav Kook; Jerusalem, 2008  [única]
+  he  The Sabbath Epistle                      Iggeret haShabbat, KTAV Publishing House, 2009  [única]
+  he  Torat HaAdam                             Mossad Harav Kook, Jerusalem 1963  [única]
+  he  Torat HaBayit HaAroch                    Gerlitz edition, published by Oraita  [la más común]
+  he  Torat HaBayit HaKatzar                   Gerlitz edition, published by Oraita  [la más común]
+  he  Torat HaHiggayon BaHalakhah              Mossad Harav Kook; Jerusalem, 1986  [única]
+  he  Treasures Hidden in the Sand             Sefunei Tmunei Chol, B'nei Brak, 1999  [única]
+  he  Tur                                      merged  [merged: 9 versiones parciales (la mayor es 54%)]
+  he  Tziporen Shamir                          Avodat HaKodesh, Pressburg, 1859  [la más común]
+  he  Yosef BeSeder                            Avodat HaKodesh, Pressburg, 1859  [la más común]
+  en  Abudarham                                Sefaria Community Translation  [la más común]
+  en  Ahavat Chesed                            Sefaria Community Translation  [la más común]
+  en  Arukh HaShulchan                         Sefaria Community Translation  [la más común]
+  en  Arukh HaShulchan HeAtid                  — sin versión en este idioma  [sin versión]
+  en  Avodat HaKodesh                          — sin versión en este idioma  [sin versión]
+  en  Ba'alei HaNefesh                         Sefaria Community Translation  [la más común]
+  en  Bedikat HaSakin                          — sin versión en este idioma  [sin versión]
+  en  Ben Ish Hai                              Sefaria Community Translation  [la más común]
+  en  Care of the Critically Ill               Responsa of Rav Moshe Feinstein, trans. by Moshe David Tendler; Vol. 1 Care of the Critically Ill, Hoboken, NJ Ktav, 1996.  [empate: edición completa (99% de merged)]
+  en  Chafetz Chaim                            Sefaria Community Translation  [la más común]
+  en  Chayyei Adam                             Sefaria Community Translation  [la más común]
+  en  Chokhmat Adam                            Sefaria Community Translation  [la más común]
+  en  Contemporary Halakhic Problems, Vol I    Sefaria Community Translation  [la más común]
+  en  Contemporary Halakhic Problems, Vol II   Contemporary halakhic problems, by J. David Bleich, 1977-2005  [la más común]
+  en  Contemporary Halakhic Problems, Vol III  Contemporary halakhic problems; by J. David Bleich, 1977-2005  [la más común]
+  en  Contemporary Halakhic Problems, Vol IV   Contemporary halakhic problems; by J. David Bleich, 1977-2005  [la más común]
+  en  Contemporary Halakhic Problems, Vol V    Contemporary halakhic problems, by J. David Bleich, 1977-2005  [la más común]
+  en  Contemporary Halakhic Problems, Vol VI   Contemporary halakhic problems, by J. David Bleich, 1977-2005  [la más común]
+  en  Derekh Pikudekha                         — sin versión en este idioma  [sin versión]
+  en  Dina DeGarmei                            — sin versión en este idioma  [sin versión]
+  en  Ein HaTekhelet                           YU Torah miTzion Beit Midrash  [la más común]
+  en  From Sinai to Ethiopia                   From Sinai to Ethiopia, the halakhic and conceptual world of Ethiopian Jewry. Dr. Sharon Shalom. Trans. by Jessica Setbon. Jerusalem, Gefen, 2016  [única]
+  en  Geder Olam                               — sin versión en este idioma  [sin versión]
+  en  Gevurat Anashim                          — sin versión en este idioma  [sin versión]
+  en  Ginzei Mitzrayim, Hilkhot Sefer Torah    Oxford, 1897  [única]
+  en  Gray Matter I                            Gray Matter, by Chaim Jachter. Teaneck, N.J, 2000-2012  [la más común]
+  en  Gray Matter II                           Gray Matter, by Chaim Jachter. Teaneck, N.J, 2000-2012  [la más común]
+  en  Gray Matter III                          Gray Matter, by Chaim Jachter. Teaneck, N.J, 2000-2012  [la más común]
+  en  Gray Matter IV                           Gray Matter, by Chaim Jachter. Teaneck, N.J, 2000-2012  [la más común]
+  en  HaAgur                                   — sin versión en este idioma  [sin versión]
+  en  HaHalakhah; Kochah VeTafkidah            — sin versión en este idioma  [sin versión]
+  en  Halakhot Gedolot                         Sefaria Community Translation  [la más común]
+  en  Hilkhot Niddah of the Ramban             Sefaria Community Translation  [la más común]
+  en  Hilkhot Talmud Torah                     Sefaria Community Translation  [la más común]
+  en  Issur V'Heter L'Rabbeinu Yerucham        Sefaria Community Translation  [la más común]
+  en  Issur VeHeter HaArokh                    — sin versión en este idioma  [sin versión]
+  en  Issur VeHeter LeRashi                    Sefaria Community Translation  [la más común]
+  en  Jewish Legal Writings by Women           Edited by Micah D. Halpern and Chana Safrai. Jerusalem, Urim Publications 1998  [única]
+  en  Kaf Achat                                Sefaria Community Translation  [la más común]
+  en  Keset HaSofer                            Sefaria Community Translation  [la más común]
+  en  Kesher Gudal                             Sefaria Community Translation  [la más común]
+  en  Kitzur Sefer Haredim of Rabbi Elazar Azcari Sefaria Community Translation  [la más común]
+  en  Kitzur Shulchan Arukh                    Kitzur Shulchan Aruch, trans. Rabbi Avrohom Davis, Metsudah Pub., 1996  [preferida]
+  en  Kol Bo                                   Sefaria Community Translation  [la más común]
+  en  Kuntres Acharon on Shulchan Arukh HaRav  — sin versión en este idioma  [sin versión]
+  en  Leket Yosher                             — sin versión en este idioma  [sin versión]
+  en  Likkutei HaPardes                        Sefaria Community Translation  [la más común]
+  en  Maaseh Rav                               Sefaria Community Translation  [la más común]
+  en  Machzor Vitry                            Sefaria Community Translation  [la más común]
+  en  Mateh Efrayim                            Sefaria Community Translation  [la más común]
+  en  Minchat Chinukh                          Sefaria Community Translation  [la más común]
+  en  Mishneh Torah, Admission into the Sanctuary Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Agents and Partners       Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Appraisals and Devoted Property Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Blessings                 Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Borrowing and Deposit     Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Circumcision              Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Creditor and Debtor       Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Daily Offerings and Additional Offerings Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Damages to Property       Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Defilement by Leprosy     Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Defilement by a Corpse    Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Defilement of Foods       Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Diverse Species           Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Divorce                   Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Eruvin                    Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Fasts                     Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Festival Offering         Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Firstlings                Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Forbidden Foods           Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Forbidden Intercourse     Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Foreign Worship and Customs of the Nations Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Foundations of the Torah  Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Fringes                   Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Gifts to the Poor         Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Heave Offerings           Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Hiring                    Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Human Dispositions        Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Immersion Pools           Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Inheritances              Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Kings and Wars            Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Leavened and Unleavened Bread Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Levirate Marriage and Release Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Marriage                  Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Mourning                  Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Murderer and the Preservation of Life Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Nazariteship              Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Negative Mitzvot          Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Neighbors                 Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Oaths                     Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Offerings for Those with Incomplete Atonement Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Offerings for Unintentional Transgressions Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, One Who Injures a Person or Property Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Other Sources of Defilement Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Overview of Mishneh Torah Contents Sefaria Community Translation  [la más común]
+  en  Mishneh Torah, Ownerless Property and Gifts Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Paschal Offering          Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Plaintiff and Defendant   Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Positive Mitzvot          Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Prayer and the Priestly Blessing Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Reading the Shema         Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Rebels                    Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Red Heifer                Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Repentance                Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Rest on a Holiday         Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Rest on the Tenth of Tishrei Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Ritual Slaughter          Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Robbery and Lost Property Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Sabbath                   Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Sabbatical Year and the Jubilee Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Sacrifices Rendered Unfit Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Sacrificial Procedure     Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Sales                     Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Sanctification of the New Month Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Scroll of Esther and Hanukkah Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Second Tithes and Fourth Year's Fruit Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Service on the Day of Atonement Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Sheqel Dues               Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Shofar, Sukkah and Lulav  Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Slaves                    Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Substitution              Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Testimony                 Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, The Chosen Temple         Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, The Order of Prayer       Sefaria Community Translation  [la más común]
+  en  Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Theft                     Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Things Forbidden on the Altar Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Those Who Defile Bed or Seat Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Tithes                    Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Torah Study               Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Transmission of the Oral Law Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Trespass                  Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Vessels                   Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Virgin Maiden             Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Vows                      Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Mishneh Torah, Woman Suspected of Infidelity Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007  [preferida]
+  en  Moreh BeEtzba                            Sefaria Community Translation  [la más común]
+  en  Nehar Misrayim                           Sefaria Community Translation  [la más común]
+  en  Od Yosef Chai; Halakhot                  — sin versión en este idioma  [sin versión]
+  en  Ohr Zarua                                Sefaria Community Translation  [la más común]
+  en  Peninei Halakhah, Berakhot               Sefaria Community Translation  [la más común]
+  en  Peninei Halakhah, Days of Awe            Peninei Halakhah, English ed. Yeshivat Har Bracha  [la más común]
+  en  Peninei Halakhah, Emunah Umitzvoteha     — sin versión en este idioma  [sin versión]
+  en  Peninei Halakhah, Family                 Sefaria Community Translation  [la más común]
+  en  Peninei Halakhah, Family Purity          Sefaria Community Translation  [la más común]
+  en  Peninei Halakhah, Festivals              Peninei Halakhah, English ed. Yeshivat Har Bracha  [la más común]
+  en  Peninei Halakhah, Giyur                  — sin versión en este idioma  [sin versión]
+  en  Peninei Halakhah, Kashrut                Sefaria Community Translation  [la más común]
+  en  Peninei Halakhah, Likkutim I             Sefaria Community Translation  [la más común]
+  en  Peninei Halakhah, Likkutim II            — sin versión en este idioma  [sin versión]
+  en  Peninei Halakhah, Pesach                 Peninei Halakhah, English ed. Yeshivat Har Bracha  [la más común]
+  en  Peninei Halakhah, Prayer                 Peninei Halakhah, English ed. Yeshivat Har Bracha  [la más común]
+  en  Peninei Halakhah, Shabbat                Peninei Halakhah, English ed. Yeshivat Har Bracha  [la más común]
+  en  Peninei Halakhah, Shemitah and Yovel     Sefaria Community Translation  [la más común]
+  en  Peninei Halakhah, Simchat Habayit U'Virkhato Peninei Halakhah, English ed. Yeshivat Har Bracha  [la más común]
+  en  Peninei Halakhah, Sukkot                 Peninei Halakhah, English ed. Yeshivat Har Bracha  [la más común]
+  en  Peninei Halakhah, The Nation and the Land Sefaria Community Translation  [la más común]
+  en  Peninei Halakhah, Women's Prayer         Peninei Halakhah, English ed. Yeshivat Har Bracha  [la más común]
+  en  Peninei Halakhah, Zemanim                Peninei Halakhah, English ed. Yeshivat Har Bracha  [la más común]
+  en  Peri Megadim on Orach Chayim             — sin versión en este idioma  [sin versión]
+  en  Piskei Challah                           — sin versión en este idioma  [sin versión]
+  en  Piskei HaSiddur                          Sefaria Community Translation  [la más común]
+  en  Piskei Recanati                          — sin versión en este idioma  [sin versión]
+  en  Ptil Tekhelet                            Sefaria Community Translation  [la más común]
+  en  Rabbinic Authority I                     Rabbinic Authority The Vision and the Reality, Urim Publications. Jerusalem, 2013  [la más común]
+  en  Rabbinic Authority II                    Rabbinic Authority The Vision and the Reality, Urim Publications. Jerusalem, 2013  [la más común]
+  en  Rabbinic Authority III                   Rabbinic Authority The Vision and the Reality, Urim Publications. Jerusalem, 2013  [la más común]
+  en  Rabbinic Authority IV                    Rabbinic Authority The Vision and the Reality, Urim Publications. Jerusalem, 2013  [la más común]
+  en  Rabbinic Authority V                     Rabbinic Authority The Vision and the Reality, Urim Publications. Jerusalem, 2013  [la más común]
+  en  Sansan LeYair                            — sin versión en este idioma  [sin versión]
+  en  Seder Birkat HaNehenin                   — sin versión en este idioma  [sin versión]
+  en  Seder HaYom                              Sefaria Community Translation  [la más común]
+  en  Seder Troyes                             — sin versión en este idioma  [sin versión]
+  en  Sefer Charedim                           Sefaria Community Translation  [la más común]
+  en  Sefer Chasidim                           Sefaria Community Translation  [la más común]
+  en  Sefer HaChinukh                          Sefaria Community Translation  [la más común]
+  en  Sefer HaItim                             — sin versión en este idioma  [sin versión]
+  en  Sefer HaMachkim                          — sin versión en este idioma  [sin versión]
+  en  Sefer HaMakhria                          — sin versión en este idioma  [sin versión]
+  en  Sefer HaMitzvot                          Sefaria Community Translation  [la más común]
+  en  Sefer HaMitzvot HaKatzar                 Sefaria Community Translation  [la más común]
+  en  Sefer HaOrah                             — sin versión en este idioma  [sin versión]
+  en  Sefer HaParnas                           — sin versión en este idioma  [sin versión]
+  en  Sefer HaTerumah                          Sefaria Community Translation  [la más común]
+  en  Sefer Hamitzvot of Rasag                 Sefaria Community Translation  [la más común]
+  en  Sefer Mitzvot Gadol                      Sefaria Community Translation  [la más común]
+  en  Sefer Mitzvot Katan                      Sefaria Community Translation  [la más común]
+  en  Sefer Puah                               — sin versión en este idioma  [sin versión]
+  en  Sefer Yereim                             Sefaria Community Translation  [la más común]
+  en  Sela HaMachlakot on Ba'alei HaNefesh     — sin versión en este idioma  [sin versión]
+  en  Sha'ar HaMayim HaAroch                   — sin versión en este idioma  [sin versión]
+  en  Sha'ar HaMayim HaKatzar                  — sin versión en este idioma  [sin versión]
+  en  Sha'arei Ephraim                         — sin versión en este idioma  [sin versión]
+  en  Shabbat HaAretz                          Rav Kook's Introduction to Shabbat Ha'aretz, trans. by Julian Sinclair Hazon, NY 2014  [única]
+  en  Shaleach Teshalach                       — sin versión en este idioma  [sin versión]
+  en  She Is Life; Halakha and Women at Life's Crossroads — sin versión en este idioma  [sin versión]
+  en  Sheiltot d'Rav Achai Gaon                Sefaria Community Translation  [la más común]
+  en  Shev Shmateta                            Sefaria Community Translation  [la más común]
+  en  Shibbolei HaLeket                        — sin versión en este idioma  [sin versión]
+  en  Shomer Yisrael                           — sin versión en este idioma  [sin versión]
+  en  Shulchan Arukh HaRav                     Sefaria Community Translation  [la más común]
+  en  Shulchan Arukh, Choshen Mishpat          Sefaria Community Translation  [la más común]
+  en  Shulchan Arukh, Even HaEzer              Sefaria Community Translation  [la más común]
+  en  Shulchan Arukh, Introduction             Sefaria Community Translation  [la más común]
+  en  Shulchan Arukh, Orach Chayim             Sefaria Community Translation  [la más común]
+  en  Shulchan Arukh, Yoreh De'ah              Sefaria Community Translation  [la más común]
+  en  Shulchan Shel Arba                       Sefaria Community Translation  [la más común]
+  en  Siddur Rashi                             — sin versión en este idioma  [sin versión]
+  en  Simlah Chadashah                         Sefaria Community Translation  [la más común]
+  en  Ta'amei HaMinhagim                       Sefaria Community Translation  [la más común]
+  en  Tashbetz Katan                           — sin versión en este idioma  [sin versión]
+  en  Tenai BeNissuin Uveget                   — sin versión en este idioma  [sin versión]
+  en  The Sabbath Epistle                      The Sabbath epistle of Ibn Ezra, KTAV Publishing House, 2009  [única]
+  en  Torat HaAdam                             Inyan Hasakana, trans. Michael Weingarten, 2016  [única]
+  en  Torat HaBayit HaAroch                    — sin versión en este idioma  [sin versión]
+  en  Torat HaBayit HaKatzar                   Sefaria Community Translation  [la más común]
+  en  Torat HaHiggayon BaHalakhah              — sin versión en este idioma  [sin versión]
+  en  Treasures Hidden in the Sand             Treasures Hidden in the Sand, Trans. Menachem Kalish and David Herzberg  [única]
+  en  Tur                                      Sefaria Community Translation  [la más común]
+  en  Tziporen Shamir                          Sefaria Community Translation  [la más común]
+  en  Yosef BeSeder                            — sin versión en este idioma  [sin versión]
+
+Resumen de versiones elegidas:
+    88  he  Wikisource Mishneh Torah
+    86  en  Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007
+    63  en  Sefaria Community Translation
+    42  en  (ninguna)
+    18  he  Peninei Halakhah, Yeshivat Har Bracha
+    16  he  (ninguna)
+     9  en  Peninei Halakhah, English ed. Yeshivat Har Bracha
+     6  he  Gerlitz edition, published by Oraita
+     6  he  Avodat HaKodesh, Pressburg, 1859
+     5  en  Rabbinic Authority The Vision and the Reality, Urim Publications. Jerusalem, 2013
+     4  he  merged
+     4  he  Vocalized Edition - Kehot Publication Society
+     4  en  Gray Matter, by Chaim Jachter. Teaneck, N.J, 2000-2012
+     3  en  Contemporary halakhic problems, by J. David Bleich, 1977-2005
+     2  he  Ba'alei HaNefesh, Vilna, 1911
+     2  he  Torat Emet 363
+     2  he  Torat Emet 357
+     2  en  Contemporary halakhic problems; by J. David Bleich, 1977-2005
+     1  he  Abudarham. Lisbon, 1489.
+     1  he  Ahavat Chesed -- Torat Emet
+     1  he  Arukh HaShulchan HeAtid, Zeraim, Tel Aviv 1938
+     1  he  Vilna, 1911
+     1  he  Teshuvot HaGeonim, Coronel 1871
+     1  he  Chofetz Chaim
+     1  he  Chayei Adam, Vilna, 1844
+     1  he  Hokhmat Adam, Vilna, 1844
+     1  he  Lemberg, 1914
+     1  he  Chiddushei HaRamban, Jerusalem 1928-29
+     1  he  Ein HaTekhelet, B'nei Brak, 1999
+     1  he  Warsaw, 1892
+     1  he  Gevurat Anashim, Warsaw, 1879
+     1  he  Oxford, 1897
+     1  he  Piotrkow, 1884
+     1  he  Mossad Harav kook; Jerusalem, 2006
+     1  he  Halakhot Gedolot, Warsaw 1874
+     1  he  Wikitext -- Issur V'Heter L'Rabbeinu Yerucham
+     1  he  Vilna, 1891
+     1  he  Isur ve-heter le-Rashi, Berlin 1936
+     1  he  Edited by Micah D. Halpern and Chana Safrai. Jerusalem, Urim Publications 1998 Hebrew Section
+     1  he  Keset Hasofer, Ungvar 1871
+     1  he  קיצור ספר חרדים רבי אלעזר אזכרי
+     1  he  Wikisource Kitzur Shulchan Aruch - Menukad
+     1  he  Kol Bo 1547 Venice Unknown Publisher
+     1  he  Kehot Publication Society
+     1  he  Berlin, 1903
+     1  he  Munkács, 1897
+     1  he  Wikisource
+     1  he  Machzor Vitry, Berlin, 1893-97
+     1  he  Mateh Efrayim, Warsaw, 1906
+     1  he  Minchat Chinuch, Piotrkew, 1902
+     1  he  Moreh BeEtzba, Livorno, 1842
+     1  he  הלכות ציצית 
+     1  he  Jerusalem, 1910
+     1  he  Ohr Zarua, Zhytomyr, 1862
+     1  he  Peninei Halakhah, Yeshivat Har Bracha - 2020
+     1  he  Warsaw, 1877
+     1  he  Piotrków, 1894
+     1  he  Ptil Tekhelet, B'nei Brak, 1999
+     1  he  Warsaw, 1876
+     1  he  Frankfurt am Main, 1905
+     1  he  Bardejov, 1925
+     1  he  Sefer Chassidim, Zhitomir, 1857
+     1  he  Sefaria Vocalized Edition
+     1  he  Mekitzei Nirdamim, Krakow, 1903
+     1  he  Kraków, 1909
+     1  he  Livorno, 1779
+     1  he  Sefer HaMitzvot, Warsaw 1883
+     1  he  Sefer HaMitzvot HaKatzar, Sefad 2004
+     1  he  Lviv, 1905
+     1  he  Sefer ha-Parnas, Vilna, 1891
+     1  he  Warsaw, 1897
+     1  he  Sefer Hamitzvot L'Rasag, Warsaw, 1914. Vocalized Edition
+     1  he  Munkatch, 1901
+     1  he  Sefer Mitzvot Katan, Kopys, 1820
+     1  he  Jerusalem, 2014-2024
+     1  he  Sefer Yereim HaShalem, Vilna, 1892-1901
+     1  he  Iršava, 1932
+     1  he  Jerusalem, 1937
+     1  he  Jerusalem, 2011
+     1  he  She Is Life Halakha and Women at Life's Crossroads; Maggid Books, 2025
+     1  he  Sheiltot d'Rav Achai Gaon; Vilna, 1861
+     1  he  Shev Shmatta
+     1  he  Buber Edition, Vilna, 1886
+     1  he  Venice, 1565
+     1  he  Shulchan Shel Arba, Warsaw 1878
+     1  he  Buber Edition, Berlin, 1912
+     1  he  Warsaw, 1891
+     1  he  Lemberg, 1928
+     1  he  Warsaw, 1902
+     1  he  Mossad Harav Kook; Jerusalem, 2008
+     1  he  Iggeret haShabbat, KTAV Publishing House, 2009
+     1  he  Mossad Harav Kook, Jerusalem 1963
+     1  he  Mossad Harav Kook; Jerusalem, 1986
+     1  he  Sefunei Tmunei Chol, B'nei Brak, 1999
+     1  en  Responsa of Rav Moshe Feinstein, trans. by Moshe David Tendler; Vol. 1 Care of the Critically Ill, Hoboken, NJ Ktav, 1996.
+     1  en  YU Torah miTzion Beit Midrash
+     1  en  From Sinai to Ethiopia, the halakhic and conceptual world of Ethiopian Jewry. Dr. Sharon Shalom. Trans. by Jessica Setbon. Jerusalem, Gefen, 2016
+     1  en  Oxford, 1897
+     1  en  Edited by Micah D. Halpern and Chana Safrai. Jerusalem, Urim Publications 1998
+     1  en  Kitzur Shulchan Aruch, trans. Rabbi Avrohom Davis, Metsudah Pub., 1996
+     1  en  Rav Kook's Introduction to Shabbat Ha'aretz, trans. by Julian Sinclair Hazon, NY 2014
+     1  en  The Sabbath epistle of Ibn Ezra, KTAV Publishing House, 2009
+     1  en  Inyan Hasakana, trans. Michael Weingarten, 2016
+     1  en  Treasures Hidden in the Sand, Trans. Menachem Kalish and David Herzberg
+04:31:45 sin fallas: todo lo pedido quedó guardado
+04:31:45 listo en 12.5 s
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-2db0283ed290 Creating 
+ Container torah-app-ingest-run-2db0283ed290 Created 
+04:31:46 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:31:47 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:31:50 Tanakh/Targum: 45 libros × he+en = 90 cargas
+  he  Aramaic Targum to Ecclesiastes           Mikraot Gedolot  [la más común]
+  he  Aramaic Targum to Esther                 Mikraot Gedolot  [la más común]
+  he  Aramaic Targum to Job                    Mikraot Gedolot  [la más común]
+  he  Aramaic Targum to Lamentations           Mikraot Gedolot  [la más común]
+  he  Aramaic Targum to Proverbs               Mikraot Gedolot  [la más común]
+  he  Aramaic Targum to Psalms                 Mikraot Gedolot  [la más común]
+  he  Aramaic Targum to Ruth                   Mikraot Gedolot  [la más común]
+  he  Aramaic Targum to Song of Songs          Mikraot Gedolot  [la más común]
+  he  Onkelos Deuteronomy                      Sifsei Chachomim Chumash, Metsudah Publications, 2009  [empate: edición completa (100% de merged)]
+  he  Onkelos Exodus                           Sifsei Chachomim Chumash, Metsudah Publications, 2009  [empate: edición completa (100% de merged)]
+  he  Onkelos Genesis                          Sifsei Chachomim Chumash, Metsudah Publications, 2009  [empate: edición completa (100% de merged)]
+  he  Onkelos Leviticus                        Sifsei Chachomim Chumash, Metsudah Publications, 2009  [empate: edición completa (100% de merged)]
+  he  Onkelos Numbers                          Sifsei Chachomim Chumash, Metsudah Publications, 2009  [empate: edición completa (100% de merged)]
+  he  Tafsir Rasag                             Tafsir al-Torah bi-al-Arabiya, Paris, 1893  [empate: edición completa (100% de merged)]
+  he  Targum Jerusalem                         Targum Jerusalem on Torah  [única]
+  he  Targum Jonathan on Amos                  Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Deuteronomy           Targum Jonathan on Deuteronomy  [única]
+  he  Targum Jonathan on Exodus                Targum Jonathan on Exodus  [única]
+  he  Targum Jonathan on Ezekiel               Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Genesis               Targum Jonathan on Genesis  [única]
+  he  Targum Jonathan on Habakkuk              Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Haggai                Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Hosea                 Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on I Kings               Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on I Samuel              Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on II Kings              Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on II Samuel             Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Isaiah                Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Jeremiah              Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Joel                  Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Jonah                 Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Joshua                Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Judges                Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Leviticus             Targum Jonathan on Leviticus  [única]
+  he  Targum Jonathan on Malachi               Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Micah                 Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Nahum                 Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Numbers               Targum Jonathan on Numbers  [única]
+  he  Targum Jonathan on Obadiah               Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Zechariah             Mikraot Gedolot  [la más común]
+  he  Targum Jonathan on Zephaniah             Mikraot Gedolot  [la más común]
+  he  Targum Neofiti                           The Vatican Manuscript of the Targum Neofiti  [única]
+  he  Targum Sheni on Esther                   Berlin, 1898  [única]
+  he  Targum of I Chronicles                   Wikisource Aramaic Targum to Chronicles  [la más común]
+  he  Targum of II Chronicles                  Wikisource Aramaic Targum to Chronicles  [la más común]
+  en  Aramaic Targum to Ecclesiastes           Sefaria Community Translation  [la más común]
+  en  Aramaic Targum to Esther                 Sefaria Community Translation  [la más común]
+  en  Aramaic Targum to Job                    Sefaria Community Translation  [la más común]
+  en  Aramaic Targum to Lamentations           Translated by C. M. M. Brady  [única]
+  en  Aramaic Targum to Proverbs               Sefaria Community Translation  [la más común]
+  en  Aramaic Targum to Psalms                 Sefaria Community Translation  [la más común]
+  en  Aramaic Targum to Ruth                   Samson H. Levey, Hebrew Union College, 1934  [única]
+  en  Aramaic Targum to Song of Songs          English Translation by Jay Treat  [única]
+  en  Onkelos Deuteronomy                      Sefaria Community Translation  [la más común]
+  en  Onkelos Exodus                           Sefaria Community Translation  [la más común]
+  en  Onkelos Genesis                          Sefaria Community Translation  [la más común]
+  en  Onkelos Leviticus                        Sefaria Community Translation  [la más común]
+  en  Onkelos Numbers                          Sefaria Community Translation  [la más común]
+  en  Tafsir Rasag                             Sefaria Community Translation  [la más común]
+  en  Targum Jerusalem                         Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Amos                  — sin versión en este idioma  [sin versión]
+  en  Targum Jonathan on Deuteronomy           Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Exodus                Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Ezekiel               Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Genesis               Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Habakkuk              — sin versión en este idioma  [sin versión]
+  en  Targum Jonathan on Haggai                — sin versión en este idioma  [sin versión]
+  en  Targum Jonathan on Hosea                 — sin versión en este idioma  [sin versión]
+  en  Targum Jonathan on I Kings               Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on I Samuel              Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on II Kings              Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on II Samuel             Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Isaiah                Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Jeremiah              Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Joel                  — sin versión en este idioma  [sin versión]
+  en  Targum Jonathan on Jonah                 Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Joshua                Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Judges                Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Leviticus             Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009  [la más común]
+  en  Targum Jonathan on Malachi               Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Micah                 — sin versión en este idioma  [sin versión]
+  en  Targum Jonathan on Nahum                 F. J. Gurney, C. E. Crandall and O. O. Fletcher, A Translation of the Targum Jonathan of the Prophecy of Nahum, The Hebrew Student, Oct. 1882  [única]
+  en  Targum Jonathan on Numbers               Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Obadiah               Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Zechariah             Sefaria Community Translation  [la más común]
+  en  Targum Jonathan on Zephaniah             — sin versión en este idioma  [sin versión]
+  en  Targum Neofiti                           Sefaria Community Translation  [la más común]
+  en  Targum Sheni on Esther                   Sefaria Community Translation  [la más común]
+  en  Targum of I Chronicles                   Sefaria Community Translation  [la más común]
+  en  Targum of II Chronicles                  — sin versión en este idioma  [sin versión]
+
+Resumen de versiones elegidas:
+    32  en  Sefaria Community Translation
+    29  he  Mikraot Gedolot
+     8  en  (ninguna)
+     5  he  Sifsei Chachomim Chumash, Metsudah Publications, 2009
+     2  he  Wikisource Aramaic Targum to Chronicles
+     1  he  Tafsir al-Torah bi-al-Arabiya, Paris, 1893
+     1  he  Targum Jerusalem on Torah
+     1  he  Targum Jonathan on Deuteronomy
+     1  he  Targum Jonathan on Exodus
+     1  he  Targum Jonathan on Genesis
+     1  he  Targum Jonathan on Leviticus
+     1  he  Targum Jonathan on Numbers
+     1  he  The Vatican Manuscript of the Targum Neofiti
+     1  he  Berlin, 1898
+     1  en  Translated by C. M. M. Brady
+     1  en  Samson H. Levey, Hebrew Union College, 1934
+     1  en  English Translation by Jay Treat
+     1  en  Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009
+     1  en  F. J. Gurney, C. E. Crandall and O. O. Fletcher, A Translation of the Targum Jonathan of the Prophecy of Nahum, The Hebrew Student, Oct. 1882
+04:31:50 sin fallas: todo lo pedido quedó guardado
+04:31:50 listo en 3.9 s
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-5a5eb78fd5cb Creating 
+ Container torah-app-ingest-run-5a5eb78fd5cb Created 
+04:31:51 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:31:52 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:31:56 Liturgy: 49 libros × he+en = 98 cargas
+  he  Akdamut Milin                            According to the NLI Piyyut database  [única]
+  he  Azharot of Solomon ibn Gabirol           Vilna, 1879 -- vocalized  [única]
+  he  Birkat Hamazon                           Birkat Hamazon -- Ari  [empate: edición completa (103% de merged)]
+  he  Hadran                                   Wikipedia Hadran  [única]
+  he  Hadran for Tanakh                        Rav Yona Reiss's version  [única]
+  he  Hallel                                   Public Domain  [la más común]
+  he  Kabbalat Shabbat                         Siddur Sefas Yisroel- Kabbolas Shabbos  [única]
+  he  Keter Malkhut                            Mahberet miShire Kodesh, I. Davidson. JPS, Philadelphia, 1923  [empate: edición completa (107% de merged)]
+  he  Ketubah Text                             RCA Ketubah Text  [única]
+  he  Kinnot for Tisha B'Av (Ashkenaz)         Kinnot for Tisha B'Av -- Wikisource  [empate: edición completa (99% de merged)]
+  he  Lekha Dodi                               Wikisource  [la más común]
+  he  Leshon Chakhamim                         Bakhshi Edition, 2021  [única]
+  he  Ma'aneh Lashon Chabad                    Warsaw, 1869  [única]
+  he  Ma'avar Yabbok                           Vilna, 1860  [única]
+  he  Machzor Rosh Hashanah Ashkenaz           The Metsudah Machzor. Metsudah Publications, New York -- he paragraph ed.  [única]
+  he  Machzor Rosh Hashanah Ashkenaz Linear    The Metsudah Machzor. Metsudah Publications, New York -- he  [única]
+  he  Machzor Rosh Hashanah Edot HaMizrach     Machzor Edot HaMizrach for Rosh Hashanah  [única]
+  he  Machzor Rosh Hashanah Sefard             Machzor Rosh Hashanah  [única]
+  he  Machzor Yom Kippur Ashkenaz              The Metsudah Machzor. Metsudah Publications, New York - Heb paragraph ed.  [única]
+  he  Machzor Yom Kippur Ashkenaz Linear       The Metsudah Machzor. Metsudah Publications, New York  [única]
+  he  Machzor Yom Kippur Edot HaMizrach        Wikisource  [la más común]
+  he  Machzor Yom Kippur Sefard                Machzor Yom Kippur  [única]
+  he  Perek Shirah                             Torat Emet 357  [preferida]
+  he  Pesach Haggadah                          Pesach Haggadah  [la más común]
+  he  Pesach Haggadah Edot Hamizrah            Pesach Haggadah  [la más común]
+  he  Rabbi Sacks on Rosh HaShana Mahzor       — sin versión en este idioma  [sin versión]
+  he  Rabbi Sacks on Siddur                    — sin versión en este idioma  [sin versión]
+  he  Rabbi Sacks on Yom Kippur Mahzor         — sin versión en este idioma  [sin versión]
+  he  Seder Ma'amadot                          סדר מעמדות  [única]
+  he  Seder Tisha B'Av (Edot HaMizrach)        Seder Tisha B'Av - Kollel Ohr Haemet  [única]
+  he  Selichot Edot HaMizrach                  Selichot Edot HaMizrach - Torat Emet  [única]
+  he  Selichot Nusach Ashkenaz Lita            Selichot Nusach Lita -- Wikisource  [empate: edición completa (100% de merged)]
+  he  Selichot Nusach Lita Linear              The Metsudah Selichos Hebrew text, Metsudah Publications, 1986  [única]
+  he  Selichot Nusach Polin                    Selichot Nusach Polin -- Wikisource  [única]
+  he  Shabbat Siddur Sefard Linear             The Metsudah Siddur, Metsudah Publications, 1981 - HE  [la más común]
+  he  Shalom Aleichem                          Shalom Alechem  [única]
+  he  Shir HaKavod                             Davkawriter  [única]
+  he  Siddur Ashkenaz                          Torat Emet 357  [preferida]
+  he  Siddur Edot HaMizrach                    Torat Emet 357  [preferida]
+  he  Siddur Sefard                            Torat Emet 357  [preferida]
+  he  The Koren Rosh HaShana Mahzor; Ashkenaz  Hebrew Edition; Koren Publishers Jerusalem, 2019  [única]
+  he  The Koren Shalem Siddur; Ashkenaz        Hebrew Edition; Koren Publishers Jerusalem, 2017  [la más común]
+  he  The Koren Yom Kippur Mahzor; Ashkenaz    Hebrew Edition; Koren Publishers Jerusalem, 2017  [la más común]
+  he  Tikkun HaKlali                           Tikkun HaKlali - rabenubook.com  [única]
+  he  Unetaneh Tokef                           מבוססים על המחזור של קורן בהגהותיו ובביאוריו של דניאל גולדשמידט   [empate: edición completa (101% de merged)]
+  he  Weekday Siddur Chabad                    Wikisource  [la más común]
+  he  Weekday Siddur Sefard Linear             The Metsudah siddur a new linear siddur with English translation by Avrohom Davis, 1981  [la más común]
+  he  Yedid Nefesh                             The Metsudah Siddur, Metsudah Publications, 1981 - HE  [la más común]
+  he  Yizkor                                   Public Domain  [la más común]
+  en  Akdamut Milin                            Sefaria Community Translation  [la más común]
+  en  Azharot of Solomon ibn Gabirol           — sin versión en este idioma  [sin versión]
+  en  Birkat Hamazon                           The Standard Prayer Book, tr. by Simeon Singer, [1915]  [la más común]
+  en  Hadran                                   Sefaria Community Translation  [la más común]
+  en  Hadran for Tanakh                        — sin versión en este idioma  [sin versión]
+  en  Hallel                                   Sefaria Community Translation  [la más común]
+  en  Kabbalat Shabbat                         — sin versión en este idioma  [sin versión]
+  en  Keter Malkhut                            Selected Religious Poems of Solomon Ibn Gabirol, trans. Israel Zangwill. JPS, Philadelphia, 1923  [única]
+  en  Ketubah Text                             Sefaria Community Translation  [la más común]
+  en  Kinnot for Tisha B'Av (Ashkenaz)         Sefaria Community Translation  [la más común]
+  en  Lekha Dodi                               Sefaria Community Translation  [la más común]
+  en  Leshon Chakhamim                         Sefaria Community Translation  [la más común]
+  en  Ma'aneh Lashon Chabad                    Sefaria Community Translation  [la más común]
+  en  Ma'avar Yabbok                           Sefaria Community Translation  [la más común]
+  en  Machzor Rosh Hashanah Ashkenaz           The Metsudah Machzor. Metsudah Publications, New York -- en paragraph ed.  [única]
+  en  Machzor Rosh Hashanah Ashkenaz Linear    The Metsudah Machzor. Metsudah Publications, New York -- en  [única]
+  en  Machzor Rosh Hashanah Edot HaMizrach     — sin versión en este idioma  [sin versión]
+  en  Machzor Rosh Hashanah Sefard             Sefaria Community Translation  [la más común]
+  en  Machzor Yom Kippur Ashkenaz              Sefaria Community Translation  [la más común]
+  en  Machzor Yom Kippur Ashkenaz Linear       Sefaria Community Translation  [la más común]
+  en  Machzor Yom Kippur Edot HaMizrach        — sin versión en este idioma  [sin versión]
+  en  Machzor Yom Kippur Sefard                Sefaria Community Translation  [la más común]
+  en  Perek Shirah                             Sefaria Community Translation  [la más común]
+  en  Pesach Haggadah                          Sefaria Community Translation  [la más común]
+  en  Pesach Haggadah Edot Hamizrah            Sefaria Community Translation  [la más común]
+  en  Rabbi Sacks on Rosh HaShana Mahzor       English Edition; Koren Publishers Jerusalem, 2019  [la más común]
+  en  Rabbi Sacks on Siddur                    English Edition; Koren Publishers Jerusalem, 2017  [la más común]
+  en  Rabbi Sacks on Yom Kippur Mahzor         English Edition; Koren Publishers Jerusalem, 2017  [la más común]
+  en  Seder Ma'amadot                          Sefaria Community Translation  [la más común]
+  en  Seder Tisha B'Av (Edot HaMizrach)        Sefaria Community Translation  [la más común]
+  en  Selichot Edot HaMizrach                  Sefaria Edition 2020, Translated by Rabbi Francis Nataf  [única]
+  en  Selichot Nusach Ashkenaz Lita            The Metsudah Selichos translated and annotated by Rabbi Avrohom Davis, Metsudah Publications, 1986  [la más común]
+  en  Selichot Nusach Lita Linear              The Metsudah Selichos translated and annotated by Rabbi Avrohom Davis, Metsudah Publications, 1986  [la más común]
+  en  Selichot Nusach Polin                    The Metsudah Selichos translated and annotated by Rabbi Avrohom Davis, Metsudah Publications, 1986  [la más común]
+  en  Shabbat Siddur Sefard Linear             Sefaria Community Translation  [la más común]
+  en  Shalom Aleichem                          Sefaria Community Translation  [la más común]
+  en  Shir HaKavod                             Sefaria Community Translation  [la más común]
+  en  Siddur Ashkenaz                          Mishnah Yomit by Dr. Joshua Kulp  [preferida]
+  en  Siddur Edot HaMizrach                    Sefaria Community Translation  [la más común]
+  en  Siddur Sefard                            Sefaria Community Translation  [la más común]
+  en  The Koren Rosh HaShana Mahzor; Ashkenaz  English Edition; Koren Publishers Jerusalem, 2019  [la más común]
+  en  The Koren Shalem Siddur; Ashkenaz        English Edition; Koren Publishers Jerusalem, 2017  [la más común]
+  en  The Koren Yom Kippur Mahzor; Ashkenaz    English Edition; Koren Publishers Jerusalem, 2017  [la más común]
+  en  Tikkun HaKlali                           Sefaria Community Translation  [la más común]
+  en  Unetaneh Tokef                           Sefaria Community Translation  [la más común]
+  en  Weekday Siddur Chabad                    Sefaria Community Translation  [la más común]
+  en  Weekday Siddur Sefard Linear             — sin versión en este idioma  [sin versión]
+  en  Yedid Nefesh                             Sefaria Community Translation  [la más común]
+  en  Yizkor                                   Sefaria Community Translation  [la más común]
+
+Resumen de versiones elegidas:
+    28  en  Sefaria Community Translation
+     6  en  (ninguna)
+     4  he  Torat Emet 357
+     4  en  English Edition; Koren Publishers Jerusalem, 2017
+     3  he  Wikisource
+     3  he  (ninguna)
+     3  en  The Metsudah Selichos translated and annotated by Rabbi Avrohom Davis, Metsudah Publications, 1986
+     2  he  Public Domain
+     2  he  Pesach Haggadah
+     2  he  The Metsudah Siddur, Metsudah Publications, 1981 - HE
+     2  he  Hebrew Edition; Koren Publishers Jerusalem, 2017
+     2  en  English Edition; Koren Publishers Jerusalem, 2019
+     1  he  According to the NLI Piyyut database
+     1  he  Vilna, 1879 -- vocalized
+     1  he  Birkat Hamazon -- Ari
+     1  he  Wikipedia Hadran
+     1  he  Rav Yona Reiss's version
+     1  he  Siddur Sefas Yisroel- Kabbolas Shabbos
+     1  he  Mahberet miShire Kodesh, I. Davidson. JPS, Philadelphia, 1923
+     1  he  RCA Ketubah Text
+     1  he  Kinnot for Tisha B'Av -- Wikisource
+     1  he  Bakhshi Edition, 2021
+     1  he  Warsaw, 1869
+     1  he  Vilna, 1860
+     1  he  The Metsudah Machzor. Metsudah Publications, New York -- he paragraph ed.
+     1  he  The Metsudah Machzor. Metsudah Publications, New York -- he
+     1  he  Machzor Edot HaMizrach for Rosh Hashanah
+     1  he  Machzor Rosh Hashanah
+     1  he  The Metsudah Machzor. Metsudah Publications, New York - Heb paragraph ed.
+     1  he  The Metsudah Machzor. Metsudah Publications, New York
+     1  he  Machzor Yom Kippur
+     1  he  סדר מעמדות
+     1  he  Seder Tisha B'Av - Kollel Ohr Haemet
+     1  he  Selichot Edot HaMizrach - Torat Emet
+     1  he  Selichot Nusach Lita -- Wikisource
+     1  he  The Metsudah Selichos Hebrew text, Metsudah Publications, 1986
+     1  he  Selichot Nusach Polin -- Wikisource
+     1  he  Shalom Alechem
+     1  he  Davkawriter
+     1  he  Hebrew Edition; Koren Publishers Jerusalem, 2019
+     1  he  Tikkun HaKlali - rabenubook.com
+     1  he  מבוססים על המחזור של קורן בהגהותיו ובביאוריו של דניאל גולדשמידט 
+     1  he  The Metsudah siddur a new linear siddur with English translation by Avrohom Davis, 1981
+     1  en  The Standard Prayer Book, tr. by Simeon Singer, [1915]
+     1  en  Selected Religious Poems of Solomon Ibn Gabirol, trans. Israel Zangwill. JPS, Philadelphia, 1923
+     1  en  The Metsudah Machzor. Metsudah Publications, New York -- en paragraph ed.
+     1  en  The Metsudah Machzor. Metsudah Publications, New York -- en
+     1  en  Sefaria Edition 2020, Translated by Rabbi Francis Nataf
+     1  en  Mishnah Yomit by Dr. Joshua Kulp
+04:31:56 sin fallas: todo lo pedido quedó guardado
+04:31:56 listo en 4.8 s
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-bd4add38cfc5 Creating 
+ Container torah-app-ingest-run-bd4add38cfc5 Created 
+04:31:57 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:31:58 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:32:03 Musar: 42 libros × he+en = 84 cargas
+  he  Ahavat David                             Ahavat David, Livorno 1799  [única]
+  he  Ahavat Yisrael                           Piotrkow, 1928  [única]
+  he  Bechinat Olam                            Bechinat Olam, Vilna 1879  [única]
+  he  Cheshbon HaNefesh                        Warsaw, 1894  [única]
+  he  Chovat HaTalmidim                        Chovat HaTalmidim, Warsaw 1932  [única]
+  he  Davar BeItto                             Warsaw, 1895  [única]
+  he  Iggeret HaGra                            Iggeret HaGra -- Wikisource  [única]
+  he  Iggeret HaRamban                         HeWiki  [única]
+  he  Kad HaKemach                             Kad HaKemach, Warsaw 1872  [única]
+  he  Kav HaYashar                             Kav HaYashar, Metsudah Publications, 2007  [empate: edición completa (100% de merged)]
+  he  Kuntres Chovat HaShemirah                Poltava, 1918  [única]
+  he  Kuntres Sefat Tamim                      Warsaw, 1890  [única]
+  he  Letter from Ramban to his Son            Jewish Quaterly Review, 1892, Solomon Schechter  [única]
+  he  Ma'alot HaMiddot                         Warsaw, 1887  [única]
+  he  Ma'amar Mezakeh HaRabim                  Piotrków, 1924  [única]
+  he  Ma'amar Torat HaBayit                    Piotrkow, 1907  [única]
+  he  Ma'amar Tzipita LeYeshuah                Tzipita L'Yeshuah -- Torat Emet  [única]
+  he  Menorat HaMaor                           Menorat HaMaor, Alnakawa, H.G. Enelow ed. N.Y. 1929-1934  [única]
+  he  Mesillat Yesharim                        Sefaria Vocalized Edition  [la más común]
+  he  Mivchar HaPeninim                        Mivchar Hapeninim, London 1859  [única]
+  he  Ohr HaTzafun                             Wikisource  [única]
+  he  Ohr Yisrael                              Ohr Yisrael haMenukad, Jerusalem 1997  [empate: edición completa (100% de merged)]
+  he  Orchot Chaim L'HaRosh                    Orchot Chaim -- TE  [única]
+  he  Orchot Tzadikim                          Torat Emet 357  [preferida]
+  he  Pele Yoetz                               Torat Emet  [la más común]
+  he  Sefer HaChaim                            Berehove, 1921  [única]
+  he  Sefer HaYashar                           Torat Emet 357  [preferida]
+  he  Sefer HaYirah                            Sefer HaYirah, Vilna 1886  [única]
+  he  Sha'ar HaGemul of the Ramban             שער הגמול - רמב''ן  [única]
+  he  Sha'arei Teshuvah                        Torat Emet  [la más común]
+  he  Shekel HaKodesh                          Shekel Hakodesh, London 1919  [única]
+  he  Shemirat HaLashon                        Shemirat HaLashon -- Torat Emet 370  [única]
+  he  Shenei Luchot HaBerit                    merged  [merged: 3 versiones parciales (la mayor es 44%)]
+  he  Shevet Musar                             merged  [merged: 2 versiones parciales (la mayor es 55%)]
+  he  Sichot Avodat Levi                       Sichot Avodat Levi, Baltimore, 2018  [única]
+  he  The Improvement of the Moral Qualities   Tikkun Middot HaNefesh, Jerusalem 1996  [única]
+  he  Tomer Devorah                            Torat Emet  [la más común]
+  he  Ya'arot Devash I                         Yaarot Devash -- OYW  [única]
+  he  Ya'arot Devash II                        Józefów, 1866  [única]
+  he  Yesod HaTeshuvah                         Machzor Rosh Hashanah, Sefaria ed.  [única]
+  he  Yesod HaYirah                            Yesod hayirah, London 1919  [única]
+  he  Yesod VeShoresh HaAvodah                 Warsaw, 1875  [única]
+  en  Ahavat David                             — sin versión en este idioma  [sin versión]
+  en  Ahavat Yisrael                           — sin versión en este idioma  [sin versión]
+  en  Bechinat Olam                            Sefaria Community Translation  [la más común]
+  en  Cheshbon HaNefesh                        — sin versión en este idioma  [sin versión]
+  en  Chovat HaTalmidim                        Sefaria Community Translation  [la más común]
+  en  Davar BeItto                             Sefaria Community Translation  [la más común]
+  en  Iggeret HaGra                            Sefaria Community Translation  [la más común]
+  en  Iggeret HaRamban                         Sefaria Community Translation  [la más común]
+  en  Kad HaKemach                             Sefaria Community Translation  [la más común]
+  en  Kav HaYashar                             Kav HaYashar, trans. Metsudah Publications, 2007  [única]
+  en  Kuntres Chovat HaShemirah                — sin versión en este idioma  [sin versión]
+  en  Kuntres Sefat Tamim                      — sin versión en este idioma  [sin versión]
+  en  Letter from Ramban to his Son            Jewish Quaterly Review, 1892, Solomon Schechter  [única]
+  en  Ma'alot HaMiddot                         Sefaria Community Translation  [la más común]
+  en  Ma'amar Mezakeh HaRabim                  Maamer Mezake Es HaRabim. Trans. Meisels and Kutnowski, Ontario, 2019   [empate: edición completa (100% de merged)]
+  en  Ma'amar Torat HaBayit                    Sefaria Community Translation  [la más común]
+  en  Ma'amar Tzipita LeYeshuah                Sefaria Community Translation  [la más común]
+  en  Menorat HaMaor                           Sefaria Community Translation  [la más común]
+  en  Mesillat Yesharim                        Sefaria Community Translation  [la más común]
+  en  Mivchar HaPeninim                        Sefaria Community Translation  [la más común]
+  en  Ohr HaTzafun                             Sefaria Community Translation  [la más común]
+  en  Ohr Yisrael                              Sefaria Community Translation  [la más común]
+  en  Orchot Chaim L'HaRosh                    Sefaria Community Translation  [la más común]
+  en  Orchot Tzadikim                          Sefaria Community Translation  [la más común]
+  en  Pele Yoetz                               Sefaria Community Translation  [la más común]
+  en  Sefer HaChaim                            — sin versión en este idioma  [sin versión]
+  en  Sefer HaYashar                           Sefer Hayashar, trans. Seymour J. Cohen. 1973.  [única]
+  en  Sefer HaYirah                            Sefer ha-Yirah, trans. Rabbi Justin S. Kerber, 2007  [única]
+  en  Sha'ar HaGemul of the Ramban             Sefaria Community Translation  [la más común]
+  en  Sha'arei Teshuvah                        Sefaria Community Translation  [la más común]
+  en  Shekel HaKodesh                          Shekel Hakodesh, trans. Hermann Gollancz, London 1919  [única]
+  en  Shemirat HaLashon                        Sefaria Community Translation  [la más común]
+  en  Shenei Luchot HaBerit                    Sefaria Community Translation  [la más común]
+  en  Shevet Musar                             — sin versión en este idioma  [sin versión]
+  en  Sichot Avodat Levi                       Sefaria Community Translation  [la más común]
+  en  The Improvement of the Moral Qualities   The Improvement of the Moral Qualities, Stephen S. Wise, 1902  [única]
+  en  Tomer Devorah                            Tomer Devorah, translated by R. Francis Nataf, Sefaria 2019  [empate: la más grande de 4]
+  en  Ya'arot Devash I                         — sin versión en este idioma  [sin versión]
+  en  Ya'arot Devash II                        — sin versión en este idioma  [sin versión]
+  en  Yesod HaTeshuvah                         Sefaria Community Translation  [la más común]
+  en  Yesod HaYirah                            Yesod hayirah, trans. Hermann Gollancz, London 1919  [única]
+  en  Yesod VeShoresh HaAvodah                 Sefaria Community Translation  [la más común]
+
+Resumen de versiones elegidas:
+    24  en  Sefaria Community Translation
+     9  en  (ninguna)
+     3  he  Torat Emet
+     2  he  Torat Emet 357
+     2  he  merged
+     1  he  Ahavat David, Livorno 1799
+     1  he  Piotrkow, 1928
+     1  he  Bechinat Olam, Vilna 1879
+     1  he  Warsaw, 1894
+     1  he  Chovat HaTalmidim, Warsaw 1932
+     1  he  Warsaw, 1895
+     1  he  Iggeret HaGra -- Wikisource
+     1  he  HeWiki
+     1  he  Kad HaKemach, Warsaw 1872
+     1  he  Kav HaYashar, Metsudah Publications, 2007
+     1  he  Poltava, 1918
+     1  he  Warsaw, 1890
+     1  he  Jewish Quaterly Review, 1892, Solomon Schechter
+     1  he  Warsaw, 1887
+     1  he  Piotrków, 1924
+     1  he  Piotrkow, 1907
+     1  he  Tzipita L'Yeshuah -- Torat Emet
+     1  he  Menorat HaMaor, Alnakawa, H.G. Enelow ed. N.Y. 1929-1934
+     1  he  Sefaria Vocalized Edition
+     1  he  Mivchar Hapeninim, London 1859
+     1  he  Wikisource
+     1  he  Ohr Yisrael haMenukad, Jerusalem 1997
+     1  he  Orchot Chaim -- TE
+     1  he  Berehove, 1921
+     1  he  Sefer HaYirah, Vilna 1886
+     1  he  שער הגמול - רמב''ן
+     1  he  Shekel Hakodesh, London 1919
+     1  he  Shemirat HaLashon -- Torat Emet 370
+     1  he  Sichot Avodat Levi, Baltimore, 2018
+     1  he  Tikkun Middot HaNefesh, Jerusalem 1996
+     1  he  Yaarot Devash -- OYW
+     1  he  Józefów, 1866
+     1  he  Machzor Rosh Hashanah, Sefaria ed.
+     1  he  Yesod hayirah, London 1919
+     1  he  Warsaw, 1875
+     1  en  Kav HaYashar, trans. Metsudah Publications, 2007
+     1  en  Jewish Quaterly Review, 1892, Solomon Schechter
+     1  en  Maamer Mezake Es HaRabim. Trans. Meisels and Kutnowski, Ontario, 2019 
+     1  en  Sefer Hayashar, trans. Seymour J. Cohen. 1973.
+     1  en  Sefer ha-Yirah, trans. Rabbi Justin S. Kerber, 2007
+     1  en  Shekel Hakodesh, trans. Hermann Gollancz, London 1919
+     1  en  The Improvement of the Moral Qualities, Stephen S. Wise, 1902
+     1  en  Tomer Devorah, translated by R. Francis Nataf, Sefaria 2019
+     1  en  Yesod hayirah, trans. Hermann Gollancz, London 1919
+04:32:03 sin fallas: todo lo pedido quedó guardado
+04:32:03 listo en 5.4 s
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-1e7b772f0b06 Creating 
+ Container torah-app-ingest-run-1e7b772f0b06 Created 
+04:32:04 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:32:04 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:32:12 Jewish Thought: 132 libros × he+en = 264 cargas
+  he  A Jewish Critique of the Philosophy of Martin Buber — sin versión en este idioma  [sin versión]
+  he  Adam Min HaAdamah                        Adam min ha'adamah, Otniel 2008  [única]
+  he  Akeidat Yitzchak                         Akeidat Yitzchak, Pressburg 1849  [única]
+  he  Al Kapot HaMan'ul; Homilies for the Days of Awe Allon Shevut, 2011  [única]
+  he  Ali Be'er on Revealment and Concealment in Language Gilui v'Kisui Ba'lashon, Midrasha Oranim 2001  [la más común]
+  he  Arguments for the Sake of Heaven         — sin versión en este idioma  [sin versión]
+  he  Be'er HaGolah                            Be'er HaGolah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2002  [la más común]
+  he  Bein HaShitin on Halakhah and Aggadah    Masekhet Halacha veAggadah, Machon Shitim, 2010  [única]
+  he  Beit Elohim                              Warsaw, 1872  [única]
+  he  Between Yesterday and Tomorrow           — sin versión en este idioma  [sin versión]
+  he  Celebrating Life; Finding Happiness in Unexpected Places Celebrating Life, trans. by Tsur Ehrlich, Maggid Books, 2026  [única]
+  he  Ceremony and Celebration Family Edition, The Hagim — sin versión en este idioma  [sin versión]
+  he  Ceremony and Celebration; Introduction to the Holidays Moadim Lesicha, trans. by Tsur Ehrlich, Maggid Books, 2019  [única]
+  he  Commentaries on Revealment and Concealment in Language Gilui v'Kisui Ba'lashon, Midrasha Oranim 2001  [la más común]
+  he  Commentary on Selected Paragraphs of Arpilei Tohar — sin versión en este idioma  [sin versión]
+  he  Community of Faith                       — sin versión en este idioma  [sin versión]
+  he  Conversion "According to Halakhah"; What Is It — sin versión en este idioma  [sin versión]
+  he  Crisis and Covenant; Jewish Thought after the Holocaust — sin versión en este idioma  [sin versión]
+  he  Crisis and Faith                         — sin versión en este idioma  [sin versión]
+  he  Darkah shel Torah                        Darkhei Moshe, Jerusalem 1998-2000  [la más común]
+  he  Darkhei Moshe (Amiel)                    Darkhei Moshe, Jerusalem 1998-2000  [la más común]
+  he  Derashat Shabbat HaGadol                 Derashat Shabbat Hagadol, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2022  [la más común]
+  he  Derashot HaRan                           wikisource  [única]
+  he  Derekh Hashem                            Handwritten Manuscript EH 47 C 32. 1896  [única]
+  he  Derush Chiddushei HaLevanah              Chidushei HaLevana, The Cycles of the Renewal of the Moon, 2017  [única]
+  he  Derush al HaTorah                        Derush al HaTorah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2023  [la más común]
+  he  Dirshuni I                               Dirshuni, Israeli Women Writing Midrash. Tel Aviv, 2009  [única]
+  he  Dirshuni II                              Dirshuni, Israeli Women Writing Midrash. Tel Aviv, 2018  [única]
+  he  Drashot Maharal                          OYW  [la más común]
+  he  Duties of the Heart                      Sefaria Vocalized Edition  [empate: edición completa (98% de merged)]
+  he  Duties of the Heart (abridged)           — sin versión en este idioma  [sin versión]
+  he  Eight Chapters                           Wikisource  [la más común]
+  he  Em HaBanim Semecha                       Budapest, 1943  [única]
+  he  Essay on Fundamentals                    Maamar HaIkarim - Wikisource  [única]
+  he  Faith in the Future                      — sin versión en este idioma  [sin versión]
+  he  Footnotes on Orot                        Footnotes on Orot  [única]
+  he  For the Perplexed of the Generation      Harav Kook- leNevuchai Hazeman   [única]
+  he  Future Tense; A Vision for Jews and Judaism in the Global Culture Bilshon Atid, trans. by Tsur Ehrlich, Maggid Book, 2021  [única]
+  he  Gan Naul                                 Gan Na'ul, Rishon Letzion, 2016  [empate: edición completa (100% de merged)]
+  he  Gevurot Hashem                           OYW  [la más común]
+  he  Guide for the Perplexed                  Makbili Edition, Mif'al Mishneh Torah, 2024  [empate: la más grande de 3]
+  he  HaEmunot veHaDeot                        Emunot we-Deot; Leipzig, 1864.  [única]
+  he  HaMiddot leCheker haHalakhah             Jerusalem, 1939-1945  [única]
+  he  Halakhah and Aggadah                     Halacha and Aggadah, Shittim 2010  [única]
+  he  Hegyonei Uziel                           Jerusalem, 2009  [única]
+  he  Hegyonot El Ami                          Antwerp, 1933-1936  [única]
+  he  Horeb                                    Vilna, 1895  [única]
+  he  Imrei Binah                              Imrei Binah, Jerusalem 1908  [única]
+  he  In the Narrow Places; Daily Inspiration for the Three Weeks — sin versión en este idioma  [sin versión]
+  he  Jewish Women in Time and Torah           — sin versión en este idioma  [sin versión]
+  he  Judaism; Fossil or Ferment               — sin versión en este idioma  [sin versión]
+  he  Justice in the Jewish State according to the Torah Tel Aviv, 1936  [única]
+  he  Kol Dodi Dofek                           Kol Dodi Dofek, Reconstructed Hebrew from the English The Original is Copyrighted  [única]
+  he  Kol HaTor                                merged  [merged: 2 versiones parciales (la mayor es 75%)]
+  he  Kuzari                                   Sefer haKuzari - Project Ben-Yehuda  [empate: la más grande de 2]
+  he  LeNevukhei HaTekufah                     Merkaz Shapira, 2014  [única]
+  he  Leadership in the Wilderness; Authority and Anarchy in the Book of Numbers — sin versión en este idioma  [sin versión]
+  he  Letter to the Ten Lost Tribes of Israel  Igeret haSheluha meHakme veRabane haAskenazim, Amsterdam 1831  [única]
+  he  Ma'amar Hador                            Maamar Hador -- Wikisource  [única]
+  he  Ma'amar al Yishmael                      Ma'amar al Yishmael  [única]
+  he  Major Themes in Modern Philosophies of Judaism — sin versión en este idioma  [sin versión]
+  he  Man and God                              — sin versión en este idioma  [sin versión]
+  he  Matteh Dan                               Warsaw, 1865  [única]
+  he  Megillat Eifah                           Shevet Yehudah, Hanover, 1855  [única]
+  he  Midbar Shur                              Midbar Shur  [empate: edición completa (100% de merged)]
+  he  Middot HaRa'ayah                         Rav Kook public files  [la más común]
+  he  Midrash HaIttamari                       Warsaw, 1901  [única]
+  he  Minchat Kenaot                           Minhat Kenaot, Pressburg, 1838.  [única]
+  he  Morality; Restoring the Common Good in Divided Times Musariut, trans. by Tsur Ehrlich, Maggid Books, 2023  [única]
+  he  Moreh Nevukhei HaZeman                   Warsaw, 1894  [única]
+  he  Musar Avikha                             Jerusalem, 1946  [única]
+  he  Nefesh HaChayim                          Vilna, 1874  [única]
+  he  Ner Mitzvah                              Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012  [la más común]
+  he  Netivot Olam                             OYW  [la más común]
+  he  Netzach Yisrael                          Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997  [la más común]
+  he  Nineteen Letters                         Iggerot Tzfun, Vilna 1890  [única]
+  he  Nishmat Chayyim                          Warsaw, 1876  [única]
+  he  Not in God's Name; Confronting Religious Violence Lo beshem hael, trans. by Tsur Ehrlich, Maggid Book, 2016  [única]
+  he  Notes by Rabbi Yehoshua Hartman on Be'er HaGolah Be'er HaGolah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2002  [la más común]
+  he  Notes by Rabbi Yehoshua Hartman on Derashat Shabbat HaGadol Derashat Shabbat Hagadol, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2022  [la más común]
+  he  Notes by Rabbi Yehoshua Hartman on Derush al HaTorah Derush al HaTorah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2023  [la más común]
+  he  Notes by Rabbi Yehoshua Hartman on Gevurot Hashem merged  [merged: 2 versiones parciales (la mayor es 82%)]
+  he  Notes by Rabbi Yehoshua Hartman on Ner Mitzvah Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012  [la más común]
+  he  Notes by Rabbi Yehoshua Hartman on Netivot Olam merged  [merged: 2 versiones parciales (la mayor es 87%)]
+  he  Notes by Rabbi Yehoshua Hartman on Netzach Yisrael Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997  [la más común]
+  he  Notes by Rabbi Yehoshua Hartman on Ohr Chadash Ohr Chadash, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2014  [única]
+  he  Notes by Rabbi Yehoshua Hartman on Tiferet Yisrael Tiferet Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2010  [la más común]
+  he  Ohr Hashem                               Vienna, 1859  [única]
+  he  Olat Reiyah                              Rav Kook public files  [la más común]
+  he  On Resurrection of the Dead              — sin versión en este idioma  [sin versión]
+  he  One People? Tradition, Modernity, and Jewish Unity — sin versión en este idioma  [sin versión]
+  he  Orot                                     Wikisource  [la más común]
+  he  Orot HaKodesh                            Orot HaKodesh -- Wikitext  [única]
+  he  Orot HaTeshuvah                          Orot HaTeshuvah -- Wikisource  [única]
+  he  Orot HaTorah                             Orot HaTorah -- Wikisource  [única]
+  he  Panekha Avakesh                          Allon Shevut, 2008  [única]
+  he  Parashat Derakhim                        Jerusalem, 2005  [única]
+  he  Penei Sheviit Nekabelah                  Otniel, 2014  [única]
+  he  Pur Hu HaGoral; Homilies for Purim       Efrat, 2005  [única]
+  he  Radical Then, Radical Now                Jerusalem, Shalem Center, 2007  [única]
+  he  Return; Daily Inspiration for the Days of Awe — sin versión en este idioma  [sin versión]
+  he  Revealment and Concealment in Language   Gilui v'Kisui Ba'lashon, Midrasha Oranim 2001  [la más común]
+  he  Sefer HaHiggayon                         Jerusalem, 1948  [única]
+  he  Sefer HaIkkarim                          Sefer Ha-'ikkarim  [única]
+  he  Sefer HaMelitzah                         Jerusalem, 1949  [única]
+  he  Sefer Yesodei HaTorah                    Sefer Yesodei haTorah, Lemberg, 1880  [única]
+  he  Sermons Unto My People                   Derashot El Ami, Jerusalem 1936  [única]
+  he  Shemonah Kevatzim                        Rav Kook public files  [la más común]
+  he  Talks of Yeshayahu Leibowitz on the Parasha Jerusalem, 2000  [única]
+  he  Talmud Series; Shemitah                  Allon Shevut, 2015  [única]
+  he  Ten Paths to God                         Ten Paths to God, trans. by Rav Amnon Bazak, Maggid Books, 2024  [única]
+  he  The Dignity of Difference; How to Avoid the Clash of Civilizations Likhvod hashoni, trans. by Tsur Ehrlich, Maggid Book, 2018  [única]
+  he  The Great Partnership; God, Science, and the Search for Meaning HaShutafut HaGedolah, trans. by Tsur Ehrlich, Maggid Book, 2019  [única]
+  he  The Home We Build Together; Recreating Society Trans. by Bruria Ben Baruch, Maggid Books, 2024  [única]
+  he  The Jonathan Sacks Haggadah; Essays      — sin versión en este idioma  [sin versión]
+  he  The Scientific and the Religious World View — sin versión en este idioma  [sin versión]
+  he  The Third Beit HaMikdash                 Tzurat Beit HaMikdash, by Rabbi Yom Tov Lippman Heller, Moznaim Pub Corp. 2016  [única]
+  he  The Wars of the Lord                     Milhamot Hashem, Leipzig, 1866  [única]
+  he  Tiferet Yisrael                          Tiferet Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2010  [la más común]
+  he  To Heal a Fractured World; The Ethics of Responsibility Lerape olam shavur, trans. by Tsur Ehrlich, Maggid Book, 2010  [única]
+  he  Torat HaOlah                             Torat HaOlah, based on Prague, 1570 and Lemberg, 1858 editions   [única]
+  he  Towards Historic Judaism                 — sin versión en este idioma  [sin versión]
+  he  Tradition in an Untraditional Age        — sin versión en este idioma  [sin versión]
+  he  Treatise on Logic                        Milot Higayon, Warsaw, 1928  [única]
+  he  Unity in Judaism                         — sin versión en este idioma  [sin versión]
+  he  What is the Talmud                       Translated from the English by Avraham Berkovits, Jerusalem, 2013  [única]
+  he  Will We Have Jewish Grandchildren? Jewish Continuity and How to Achieve It — sin versión en este idioma  [sin versión]
+  he  With God in Hell                         — sin versión en este idioma  [sin versión]
+  he  Words of Peace and Truth                 Warsaw, 1886  [única]
+  he  Yesod Mora VeSod HaTorah                 Yesod Mora; Hokhmat Yisra'el, Jerusalem 1931  [única]
+  he  Zakhor VeShamor                          Alon Shevut, 2015  [única]
+  he  Zikaron leYom Rishon                     Efrat, 2007  [única]
+  en  A Jewish Critique of the Philosophy of Martin Buber New York Yeshiva University, 1962  [única]
+  en  Adam Min HaAdamah                        Sefaria Community Translation  [la más común]
+  en  Akeidat Yitzchak                         YU Torah miTzion Beit Midrash  [la más común]
+  en  Al Kapot HaMan'ul; Homilies for the Days of Awe — sin versión en este idioma  [sin versión]
+  en  Ali Be'er on Revealment and Concealment in Language — sin versión en este idioma  [sin versión]
+  en  Arguments for the Sake of Heaven         Arguments for the Sake of Heaven, Maggid Books, 2023  [única]
+  en  Be'er HaGolah                            Sefaria Community Translation  [la más común]
+  en  Bein HaShitin on Halakhah and Aggadah    — sin versión en este idioma  [sin versión]
+  en  Beit Elohim                              Sefaria Community Translation  [la más común]
+  en  Between Yesterday and Tomorrow           Oxford The East and West library, 1945  [única]
+  en  Celebrating Life; Finding Happiness in Unexpected Places — sin versión en este idioma  [sin versión]
+  en  Ceremony and Celebration Family Edition, The Hagim Sefaria Community Translation  [la más común]
+  en  Ceremony and Celebration; Introduction to the Holidays Maggid Books, 2017  [única]
+  en  Commentaries on Revealment and Concealment in Language — sin versión en este idioma  [sin versión]
+  en  Commentary on Selected Paragraphs of Arpilei Tohar Selected Paragraphs from Arfilei Tohar, comm. Pinchas Polonsky  [única]
+  en  Community of Faith                       Maggid Books, 2024  [la más común]
+  en  Conversion "According to Halakhah"; What Is It Conversion According to Halakhah - What Is It Judaism 23 Fall 1974 467-78  [única]
+  en  Crisis and Covenant; Jewish Thought after the Holocaust Crisis and Covenant, Maggid Books, 2023  [única]
+  en  Crisis and Faith                         New York Sanhedrin Press, c1976  [única]
+  en  Darkah shel Torah                        — sin versión en este idioma  [sin versión]
+  en  Darkhei Moshe (Amiel)                    — sin versión en este idioma  [sin versión]
+  en  Derashat Shabbat HaGadol                 — sin versión en este idioma  [sin versión]
+  en  Derashot HaRan                           Derashot HaRan, by Rabbi Shraga Silverstein  [única]
+  en  Derekh Hashem                            Sefaria Community Translation  [la más común]
+  en  Derush Chiddushei HaLevanah              The Cycles of the Renewal of the Moon. Trans. Eliyahu Touger, 2017  [única]
+  en  Derush al HaTorah                        — sin versión en este idioma  [sin versión]
+  en  Dirshuni I                               Sefaria Community Translation  [la más común]
+  en  Dirshuni II                              Sefaria Community Translation  [la más común]
+  en  Drashot Maharal                          Sefaria Community Translation  [la más común]
+  en  Duties of the Heart                      Sefaria Community Translation  [la más común]
+  en  Duties of the Heart (abridged)           Duties of the Heart, translated by Edwin Collins, 1909  [única]
+  en  Eight Chapters                           The Eight Chapters of Maimonides on Ethics, by Joseph I Gorfinkle  [única]
+  en  Em HaBanim Semecha                       — sin versión en este idioma  [sin versión]
+  en  Essay on Fundamentals                    Sefaria Community Translation  [la más común]
+  en  Faith in the Future                      Maggid Books, 2024  [la más común]
+  en  Footnotes on Orot                        — sin versión en este idioma  [sin versión]
+  en  For the Perplexed of the Generation      Sefaria Community Translation  [la más común]
+  en  Future Tense; A Vision for Jews and Judaism in the Global Culture — sin versión en este idioma  [sin versión]
+  en  Gan Naul                                 Sefaria Community Translation  [la más común]
+  en  Gevurot Hashem                           Sefaria Community Translation  [la más común]
+  en  Guide for the Perplexed                  Sefaria Community Translation  [la más común]
+  en  HaEmunot veHaDeot                        Sefaria Community Translation  [la más común]
+  en  HaMiddot leCheker haHalakhah             Sefaria Community Translation  [la más común]
+  en  Halakhah and Aggadah                     Sefaria Community Translation  [la más común]
+  en  Hegyonei Uziel                           Sefaria Community Translation  [la más común]
+  en  Hegyonot El Ami                          Sefaria Community Translation  [la más común]
+  en  Horeb                                    Sefaria Community Translation  [la más común]
+  en  Imrei Binah                              Sefaria Community Translation  [la más común]
+  en  In the Narrow Places; Daily Inspiration for the Three Weeks In the narrow places, Erica Brown. New Milford, CT. Maggid Books, 2011  [única]
+  en  Jewish Women in Time and Torah           Hoboken, N.J, Ktav Pub. House, 1990  [única]
+  en  Judaism; Fossil or Ferment               New York Philosophical Library, 1956  [única]
+  en  Justice in the Jewish State according to the Torah — sin versión en este idioma  [sin versión]
+  en  Kol Dodi Dofek                           Kol Dodi Dofek, Joseph B. Soloveitchik, translated by David Z. Gordon, 2006  [única]
+  en  Kol HaTor                                Sefaria Community Translation  [la más común]
+  en  Kuzari                                   Sefaria Community Translation  [la más común]
+  en  LeNevukhei HaTekufah                     Sefaria Community Translation  [la más común]
+  en  Leadership in the Wilderness; Authority and Anarchy in the Book of Numbers Jerusalem. Maggid Books, 2013  [única]
+  en  Letter to the Ten Lost Tribes of Israel  Sefaria Community Translation  [la más común]
+  en  Ma'amar Hador                            Sefaria Community Translation  [la más común]
+  en  Ma'amar al Yishmael                      Sefaria Community Translation  [la más común]
+  en  Major Themes in Modern Philosophies of Judaism Sefaria Community Translation  [la más común]
+  en  Man and God                              Detroit Wayne State University Press, 1969  [única]
+  en  Matteh Dan                               Sefaria Community Translation  [la más común]
+  en  Megillat Eifah                           — sin versión en este idioma  [sin versión]
+  en  Midbar Shur                              — sin versión en este idioma  [sin versión]
+  en  Middot HaRa'ayah                         — sin versión en este idioma  [sin versión]
+  en  Midrash HaIttamari                       — sin versión en este idioma  [sin versión]
+  en  Minchat Kenaot                           — sin versión en este idioma  [sin versión]
+  en  Morality; Restoring the Common Good in Divided Times — sin versión en este idioma  [sin versión]
+  en  Moreh Nevukhei HaZeman                   — sin versión en este idioma  [sin versión]
+  en  Musar Avikha                             Mussar Avicha; On Morals, Ethics, and Character Development. Trans. Joshua Gerstein, 2023  [única]
+  en  Nefesh HaChayim                          Sefaria Community Translation  [la más común]
+  en  Ner Mitzvah                              Sefaria Community Translation  [la más común]
+  en  Netivot Olam                             Sefaria Community Translation  [la más común]
+  en  Netzach Yisrael                          Sefaria Community Translation  [la más común]
+  en  Nineteen Letters                         Bernard Drachman translation, 1899  [única]
+  en  Nishmat Chayyim                          Sefaria Community Translation  [la más común]
+  en  Not in God's Name; Confronting Religious Violence — sin versión en este idioma  [sin versión]
+  en  Notes by Rabbi Yehoshua Hartman on Be'er HaGolah — sin versión en este idioma  [sin versión]
+  en  Notes by Rabbi Yehoshua Hartman on Derashat Shabbat HaGadol — sin versión en este idioma  [sin versión]
+  en  Notes by Rabbi Yehoshua Hartman on Derush al HaTorah — sin versión en este idioma  [sin versión]
+  en  Notes by Rabbi Yehoshua Hartman on Gevurot Hashem — sin versión en este idioma  [sin versión]
+  en  Notes by Rabbi Yehoshua Hartman on Ner Mitzvah — sin versión en este idioma  [sin versión]
+  en  Notes by Rabbi Yehoshua Hartman on Netivot Olam — sin versión en este idioma  [sin versión]
+  en  Notes by Rabbi Yehoshua Hartman on Netzach Yisrael Sefaria Community Translation  [la más común]
+  en  Notes by Rabbi Yehoshua Hartman on Ohr Chadash Sefaria Community Translation  [la más común]
+  en  Notes by Rabbi Yehoshua Hartman on Tiferet Yisrael — sin versión en este idioma  [sin versión]
+  en  Ohr Hashem                               Sefaria Community Translation  [la más común]
+  en  Olat Reiyah                              Sefaria Community Translation  [la más común]
+  en  On Resurrection of the Dead              Sefaria Community Translation  [la más común]
+  en  One People? Tradition, Modernity, and Jewish Unity Maggid Books, 2024  [la más común]
+  en  Orot                                     Sefaria Community Translation  [la más común]
+  en  Orot HaKodesh                            Sefaria Community Translation  [la más común]
+  en  Orot HaTeshuvah                          Sefaria Community Translation  [la más común]
+  en  Orot HaTorah                             Sefaria Community Translation  [la más común]
+  en  Panekha Avakesh                          Sefaria Community Translation  [la más común]
+  en  Parashat Derakhim                        Sefaria Community Translation  [la más común]
+  en  Penei Sheviit Nekabelah                  — sin versión en este idioma  [sin versión]
+  en  Pur Hu HaGoral; Homilies for Purim       Sefaria Community Translation  [la más común]
+  en  Radical Then, Radical Now                — sin versión en este idioma  [sin versión]
+  en  Return; Daily Inspiration for the Days of Awe Return, daily inspiration for the Days of Awe, Erica Brown. Jerusalem, Maggid Books, 2012  [empate: edición completa (100% de merged)]
+  en  Revealment and Concealment in Language   — sin versión en este idioma  [sin versión]
+  en  Sefer HaHiggayon                         Sefaria Community Translation  [la más común]
+  en  Sefer HaIkkarim                          Sefaria Community Translation  [la más común]
+  en  Sefer HaMelitzah                         — sin versión en este idioma  [sin versión]
+  en  Sefer Yesodei HaTorah                    Translated by R. Shraga Silverstein  [única]
+  en  Sermons Unto My People                   Sefaria Community Translation  [la más común]
+  en  Shemonah Kevatzim                        Sefaria Community Translation  [la más común]
+  en  Talks of Yeshayahu Leibowitz on the Parasha Sefaria Community Translation  [la más común]
+  en  Talmud Series; Shemitah                  Sefaria Community Translation  [la más común]
+  en  Ten Paths to God                         — sin versión en este idioma  [sin versión]
+  en  The Dignity of Difference; How to Avoid the Clash of Civilizations — sin versión en este idioma  [sin versión]
+  en  The Great Partnership; God, Science, and the Search for Meaning — sin versión en este idioma  [sin versión]
+  en  The Home We Build Together; Recreating Society — sin versión en este idioma  [sin versión]
+  en  The Jonathan Sacks Haggadah; Essays      Koren Publishers, Jerusalem, 2013  [única]
+  en  The Scientific and the Religious World View The Scientific and the Religious World View  [única]
+  en  The Third Beit HaMikdash                 The Third Beis HaMikdash, trans. by Rabbi Eliyahu Touger, Moznaim Pub Corp. 2016  [única]
+  en  The Wars of the Lord                     — sin versión en este idioma  [sin versión]
+  en  Tiferet Yisrael                          Sefaria Community Translation  [la más común]
+  en  To Heal a Fractured World; The Ethics of Responsibility — sin versión en este idioma  [sin versión]
+  en  Torat HaOlah                             Sefaria Community Translation  [la más común]
+  en  Towards Historic Judaism                 Oxford East and West Library, 1943  [única]
+  en  Tradition in an Untraditional Age        Tradition in an Untraditional Age, Maggid Books, 2023  [única]
+  en  Treatise on Logic                        Sefaria Community Translation  [la más común]
+  en  Unity in Judaism                         Jewish perspectives, Jewish communal Affairs Department, NY. 1986  [única]
+  en  What is the Talmud                       Translated from German by Ruth Morris, Jerusalem, 2013  [única]
+  en  Will We Have Jewish Grandchildren? Jewish Continuity and How to Achieve It Maggid Books, 2024  [la más común]
+  en  With God in Hell                         New York Sanhedrin Press, c1979  [única]
+  en  Words of Peace and Truth                 Divrei Shalom v'Emet, tanslated by M. Bohnen, 2020  [única]
+  en  Yesod Mora VeSod HaTorah                 Sefaria Community Translation  [la más común]
+  en  Zakhor VeShamor                          Sefaria Community Translation  [la más común]
+  en  Zikaron leYom Rishon                     Sefaria Community Translation  [la más común]
+
+Resumen de versiones elegidas:
+    58  en  Sefaria Community Translation
+    38  en  (ninguna)
+    27  he  (ninguna)
+     4  en  Maggid Books, 2024
+     3  he  Gilui v'Kisui Ba'lashon, Midrasha Oranim 2001
+     3  he  OYW
+     3  he  merged
+     3  he  Rav Kook public files
+     2  he  Be'er HaGolah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2002
+     2  he  Darkhei Moshe, Jerusalem 1998-2000
+     2  he  Derashat Shabbat Hagadol, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2022
+     2  he  Derush al HaTorah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2023
+     2  he  Wikisource
+     2  he  Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012
+     2  he  Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997
+     2  he  Tiferet Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2010
+     1  he  Adam min ha'adamah, Otniel 2008
+     1  he  Akeidat Yitzchak, Pressburg 1849
+     1  he  Allon Shevut, 2011
+     1  he  Masekhet Halacha veAggadah, Machon Shitim, 2010
+     1  he  Warsaw, 1872
+     1  he  Celebrating Life, trans. by Tsur Ehrlich, Maggid Books, 2026
+     1  he  Moadim Lesicha, trans. by Tsur Ehrlich, Maggid Books, 2019
+     1  he  wikisource
+     1  he  Handwritten Manuscript EH 47 C 32. 1896
+     1  he  Chidushei HaLevana, The Cycles of the Renewal of the Moon, 2017
+     1  he  Dirshuni, Israeli Women Writing Midrash. Tel Aviv, 2009
+     1  he  Dirshuni, Israeli Women Writing Midrash. Tel Aviv, 2018
+     1  he  Sefaria Vocalized Edition
+     1  he  Budapest, 1943
+     1  he  Maamar HaIkarim - Wikisource
+     1  he  Footnotes on Orot
+     1  he  Harav Kook- leNevuchai Hazeman 
+     1  he  Bilshon Atid, trans. by Tsur Ehrlich, Maggid Book, 2021
+     1  he  Gan Na'ul, Rishon Letzion, 2016
+     1  he  Makbili Edition, Mif'al Mishneh Torah, 2024
+     1  he  Emunot we-Deot; Leipzig, 1864.
+     1  he  Jerusalem, 1939-1945
+     1  he  Halacha and Aggadah, Shittim 2010
+     1  he  Jerusalem, 2009
+     1  he  Antwerp, 1933-1936
+     1  he  Vilna, 1895
+     1  he  Imrei Binah, Jerusalem 1908
+     1  he  Tel Aviv, 1936
+     1  he  Kol Dodi Dofek, Reconstructed Hebrew from the English The Original is Copyrighted
+     1  he  Sefer haKuzari - Project Ben-Yehuda
+     1  he  Merkaz Shapira, 2014
+     1  he  Igeret haSheluha meHakme veRabane haAskenazim, Amsterdam 1831
+     1  he  Maamar Hador -- Wikisource
+     1  he  Ma'amar al Yishmael
+     1  he  Warsaw, 1865
+     1  he  Shevet Yehudah, Hanover, 1855
+     1  he  Midbar Shur
+     1  he  Warsaw, 1901
+     1  he  Minhat Kenaot, Pressburg, 1838.
+     1  he  Musariut, trans. by Tsur Ehrlich, Maggid Books, 2023
+     1  he  Warsaw, 1894
+     1  he  Jerusalem, 1946
+     1  he  Vilna, 1874
+     1  he  Iggerot Tzfun, Vilna 1890
+     1  he  Warsaw, 1876
+     1  he  Lo beshem hael, trans. by Tsur Ehrlich, Maggid Book, 2016
+     1  he  Ohr Chadash, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2014
+     1  he  Vienna, 1859
+     1  he  Orot HaKodesh -- Wikitext
+     1  he  Orot HaTeshuvah -- Wikisource
+     1  he  Orot HaTorah -- Wikisource
+     1  he  Allon Shevut, 2008
+     1  he  Jerusalem, 2005
+     1  he  Otniel, 2014
+     1  he  Efrat, 2005
+     1  he  Jerusalem, Shalem Center, 2007
+     1  he  Jerusalem, 1948
+     1  he  Sefer Ha-'ikkarim
+     1  he  Jerusalem, 1949
+     1  he  Sefer Yesodei haTorah, Lemberg, 1880
+     1  he  Derashot El Ami, Jerusalem 1936
+     1  he  Jerusalem, 2000
+     1  he  Allon Shevut, 2015
+     1  he  Ten Paths to God, trans. by Rav Amnon Bazak, Maggid Books, 2024
+     1  he  Likhvod hashoni, trans. by Tsur Ehrlich, Maggid Book, 2018
+     1  he  HaShutafut HaGedolah, trans. by Tsur Ehrlich, Maggid Book, 2019
+     1  he  Trans. by Bruria Ben Baruch, Maggid Books, 2024
+     1  he  Tzurat Beit HaMikdash, by Rabbi Yom Tov Lippman Heller, Moznaim Pub Corp. 2016
+     1  he  Milhamot Hashem, Leipzig, 1866
+     1  he  Lerape olam shavur, trans. by Tsur Ehrlich, Maggid Book, 2010
+     1  he  Torat HaOlah, based on Prague, 1570 and Lemberg, 1858 editions 
+     1  he  Milot Higayon, Warsaw, 1928
+     1  he  Translated from the English by Avraham Berkovits, Jerusalem, 2013
+     1  he  Warsaw, 1886
+     1  he  Yesod Mora; Hokhmat Yisra'el, Jerusalem 1931
+     1  he  Alon Shevut, 2015
+     1  he  Efrat, 2007
+     1  en  New York Yeshiva University, 1962
+     1  en  YU Torah miTzion Beit Midrash
+     1  en  Arguments for the Sake of Heaven, Maggid Books, 2023
+     1  en  Oxford The East and West library, 1945
+     1  en  Maggid Books, 2017
+     1  en  Selected Paragraphs from Arfilei Tohar, comm. Pinchas Polonsky
+     1  en  Conversion According to Halakhah - What Is It Judaism 23 Fall 1974 467-78
+     1  en  Crisis and Covenant, Maggid Books, 2023
+     1  en  New York Sanhedrin Press, c1976
+     1  en  Derashot HaRan, by Rabbi Shraga Silverstein
+     1  en  The Cycles of the Renewal of the Moon. Trans. Eliyahu Touger, 2017
+     1  en  Duties of the Heart, translated by Edwin Collins, 1909
+     1  en  The Eight Chapters of Maimonides on Ethics, by Joseph I Gorfinkle
+     1  en  In the narrow places, Erica Brown. New Milford, CT. Maggid Books, 2011
+     1  en  Hoboken, N.J, Ktav Pub. House, 1990
+     1  en  New York Philosophical Library, 1956
+     1  en  Kol Dodi Dofek, Joseph B. Soloveitchik, translated by David Z. Gordon, 2006
+     1  en  Jerusalem. Maggid Books, 2013
+     1  en  Detroit Wayne State University Press, 1969
+     1  en  Mussar Avicha; On Morals, Ethics, and Character Development. Trans. Joshua Gerstein, 2023
+     1  en  Bernard Drachman translation, 1899
+     1  en  Return, daily inspiration for the Days of Awe, Erica Brown. Jerusalem, Maggid Books, 2012
+     1  en  Translated by R. Shraga Silverstein
+     1  en  Koren Publishers, Jerusalem, 2013
+     1  en  The Scientific and the Religious World View
+     1  en  The Third Beis HaMikdash, trans. by Rabbi Eliyahu Touger, Moznaim Pub Corp. 2016
+     1  en  Oxford East and West Library, 1943
+     1  en  Tradition in an Untraditional Age, Maggid Books, 2023
+     1  en  Jewish perspectives, Jewish communal Affairs Department, NY. 1986
+     1  en  Translated from German by Ruth Morris, Jerusalem, 2013
+     1  en  New York Sanhedrin Press, c1979
+     1  en  Divrei Shalom v'Emet, tanslated by M. Bohnen, 2020
+04:32:12 sin fallas: todo lo pedido quedó guardado
+04:32:12 listo en 8.0 s
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-cfa4b45b015e Creating 
+ Container torah-app-ingest-run-cfa4b45b015e Created 
+04:32:13 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:32:13 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:32:20 Chasidut: 96 libros × he+en = 192 cargas
+  he  Agra DeKala                              Agra DeKala, Brooklyn, N.Y., 1993  [única]
+  he  Arvei Nachal                             Arvei Nachal, Jerusalem, 1991  [única]
+  he  Avodat Yisrael                           Avodat Yisrael; Konigsberg, c. 1860.  [única]
+  he  Ba'al Shem Tov                           Sefer Baal Shem Tov. Lodz, 1938  [la más común]
+  he  Bat Ayin                                 Jerusalem, 2001  [única]
+  he  Be'er Mayim Chaim                        Be'er Mayim Chaim, Jerusalem 1991.  [única]
+  he  BePardes HaChasidut VeHakabbalah         Tel Aviv, 1997  [única]
+  he  Beit Aharon                              Beit Aharon, Brody, 1875.  [única]
+  he  Beit Yaakov on Torah                     Beit Yaakov al HaTorah, Sifrei Izhbitza Radzin, Bnei Brak, 2006  [única]
+  he  Beit Yisrael (Ruzhin)                    Piotrków, 1913  [única]
+  he  Ben Porat Yosef                          Eichen edition. Jerusalem, 2011  [la más común]
+  he  Bnei Machshava Tova                      Sefaria Vocalized Edition  [la más común]
+  he  Bnei Yissaschar                          Bnei Yisaschar, Piotrkow 1883  [única]
+  he  Chanah Ariel                             Berdychiv, 1912  [única]
+  he  Chayei Moharan                           OYW  [la más común]
+  he  Chayyim VaChesed                         Chayim VeChesed - Hamesorah publishers, c. 2005  [única]
+  he  Chiddushei HaRim on Torah                merged  [merged: 2 versiones parciales (la mayor es 63%)]
+  he  Darkhei Yesharim                         Darkhei Yesharim, Warsaw 1913.  [única]
+  he  Degel Machaneh Ephraim                   Degel Machaneh Ephraim, Korets, 1810  [única]
+  he  Derekh HaMelekh                          Tel Aviv-Yafo, 1976  [única]
+  he  Derekh Mitzvotekha                       Kehot Publication Society  [la más común]
+  he  Divrei Chalomot                          R' Zadok -- Divrei Chalomot  [única]
+  he  Divrei Emet                              Divrei Emet, Zalkowa 1801  [única]
+  he  Divrei Soferim                           R' Zadok -- Divrei Soferim  [única]
+  he  Dover Tzedek                             R' Zadok -- Dover Tzedek  [única]
+  he  Esh Kodesh                               Jerusalem, 1960  [única]
+  he  Et HaOchel                               R' Zadok -- Et HaOchel  [única]
+  he  Flames of Faith                          — sin versión en este idioma  [sin versión]
+  he  Hakhsharat HaAvrekhim                    Hakhsharat haAvrekhim, 16. Ring. 11-432  [única]
+  he  Imrei Shefer                             Lʹviv, 1884  [única]
+  he  Irin Kadishin                            Warsaw, 1889  [única]
+  he  Irin Kadishin Tinyana                    Bardejov, 1907  [única]
+  he  Irin Kadishin Tlita'a                    Mielec, 1914  [única]
+  he  Kedushat Levi                            Kedushat Levi - Munkatch 1939  [única]
+  he  Keter Shem Tov                           Keter Shem Tov, Zalkevo 1794-5  [única]
+  he  Ketonet Pasim                            Eichen edition. Jerusalem, 2011  [la más común]
+  he  Kometz HaMinchah                         R' Zadok -- Kometz HaMincha  [única]
+  he  Kuntres HaHitpa'alut                     The Neirot Foundation, 2024  [única]
+  he  Likkutei Etzot                           Likutei Etzot - rabenubook.com  [única]
+  he  Likkutei Maamarim                        R' Zadok -- Likutei Maamarim  [única]
+  he  Likkutei Torah                           Kehot Publication Society  [la más común]
+  he  Likutei Halakhot                         merged  [merged: 10 versiones parciales (la mayor es 23%)]
+  he  Likutei Moharan                          merged  [merged: 10 versiones parciales (la mayor es 72%)]
+  he  Likutei Tefilot                          Likutey Tefilos, Maleh Vigadish, 2021  [única]
+  he  Machshavot Charutz                       R' Zadok -- Machshavot Charutz  [empate: edición completa (100% de merged)]
+  he  Maggid Devarav leYaakov                  Maggid Devarav leYa'akov, Koretz, 1781  [única]
+  he  Maor VaShemesh                           Maor Vashemesh, Breslau, 1842  [única]
+  he  Mareh Yechezkel on Torah                 Mareh Yechezkel, Bene Brak, 2000  [única]
+  he  Me'or Einayim                            Me'or Einayim -- OYW  [única]
+  he  Mei HaShiloach                           Sefaria Vocalized Edition  [la más común]
+  he  Mekor Mayim Chayim on Baal Shem Tov      Sefer Baal Shem Tov. Lodz, 1938  [la más común]
+  he  Meshiv HaTa'anah                         Warsaw, 1929  [única]
+  he  Meshiv Tzedek                            Piotrkow, 1921  [única]
+  he  Mevo HaShearim                           Hakhsharat haAkhrakhim, 16. Ring. 11-432  [única]
+  he  Midrash Pinchas                          Biłgoraj, 1930  [única]
+  he  Noam Elimelekh                           Noam Elimelech, Lvov, 1788  [única]
+  he  Ohev Yisrael                             Ohev Yisrael, Zhitomir, 1863.  [única]
+  he  Ohr HaMeir                               Warsaw, 1883  [única]
+  he  Ohr LaShamayim                           Jerusalem, 2013  [única]
+  he  Ohr Zarua LaTzadik                       R' Zadok -- Ohr Zarua LaTzadik  [única]
+  he  Peri HaAretz                             merged  [merged: 2 versiones parciales (la mayor es 51%)]
+  he  Peri Tzadik                              Pri Tzaddik, Lublin, 1901  [única]
+  he  Poked Akarim                             R' Zadok -- Poked Akarim  [única]
+  he  Resisei Layla                            R' Zadok -- Resisei Layla  [única]
+  he  Sefat Emet                               Sefat emet, Piotrków, 1905-1908  [única]
+  he  Sefer HaMiddot                           Sefer HaMidot -- rabenubook  [empate: edición completa (98% de merged)]
+  he  Sha'ar HaEmunah VeYesod HaChasidut       Shaar HaEmunah Ve'Yesod HaChassidut, 1996.  [única]
+  he  Sha'arei Avodah                          Jerusalem, 1990  [la más común]
+  he  Sha'arei HaYichud VeEmunah               Jerusalem, 1990  [la más común]
+  he  Shem MiShmuel                            Sefer Shem Mishmuel, Piotrkow, 1927-1934  [única]
+  he  Shivchei HaBesht                         Shivchei HaBesht, Kopyst 1815  [única]
+  he  Shivchei HaRan                           rabenubook  [la más común]
+  he  Sichat Malakhei HaSharet                 R' Zadok -- Sichat Malachei HaSharet  [única]
+  he  Sichat Shedim                            R' Zadok -- Sichat Shedim  [única]
+  he  Sichot HaRan                             rabenubook  [la más común]
+  he  Sidduro Shel Shabbat                     Warsaw, 1872  [única]
+  he  Sippurei Maasiyot                        OYW  [la más común]
+  he  Sod Yesharim                             Sod Yesharim, Warsaw 1902-1908  [única]
+  he  Sources and References on Likkutei Torah Kehot Publication Society  [la más común]
+  he  Sources and References on Torah Ohr      Kehot Publication Society  [la más común]
+  he  Takanat HaShavin                         R' Zadok -- Takanat HaShavin  [única]
+  he  Tanya                                    Kehot Publication Society  [la más común]
+  he  The Gate of Unity                        Neirot, 2023  [única]
+  he  Tiferet Shlomo                           Tiferet Shlomo, Warsaw, 1867  [única]
+  he  Tiferet Yosef                            Tiferet Yosef, Publication of Izhbitza Radzin, Bnei Brak 1997  [única]
+  he  Toldot Yaakov Yosef                      Eichen edition. Jerusalem, 2011  [la más común]
+  he  Torah Ohr                                Kehot Publication Society  [la más común]
+  he  Tzav VeZeruz                             Ring. II 431  [única]
+  he  Tzava'at HaRivash                        Warsaw, 1913  [única]
+  he  Tzidkat HaTzadik                         Tzidkat HaTzadick, Lublin, 1913  [única]
+  he  Tzofnat Paneach                          Eichen edition. Jerusalem, 2011  [la más común]
+  he  Yakar MiPaz                              merged  [merged: 2 versiones parciales (la mayor es 79%)]
+  he  Yismach Moshe                            Yismach Moshe, Sighet, 1898  [única]
+  he  Yisrael Kedoshim                         R' Zadok -- Yisrael Kedoshim  [única]
+  he  Yosher Divrei Emet                       Monsey, New York, 1993  [única]
+  he  Zera Kodesh                              Lʹviv, 1868  [única]
+  en  Agra DeKala                              Sefaria Community Translation  [la más común]
+  en  Arvei Nachal                             Sefaria Community Translation  [la más común]
+  en  Avodat Yisrael                           Sefaria Community Translation  [la más común]
+  en  Ba'al Shem Tov                           Sefaria Community Translation  [la más común]
+  en  Bat Ayin                                 Sefaria Community Translation  [la más común]
+  en  Be'er Mayim Chaim                        Sefaria Community Translation  [la más común]
+  en  BePardes HaChasidut VeHakabbalah         Sefaria Community Translation  [la más común]
+  en  Beit Aharon                              Sefaria Community Translation  [la más común]
+  en  Beit Yaakov on Torah                     Sefaria Community Translation  [la más común]
+  en  Beit Yisrael (Ruzhin)                    — sin versión en este idioma  [sin versión]
+  en  Ben Porat Yosef                          Sefaria Community Translation  [la más común]
+  en  Bnei Machshava Tova                      Sefaria Community Translation  [la más común]
+  en  Bnei Yissaschar                          Sefaria Community Translation  [la más común]
+  en  Chanah Ariel                             — sin versión en este idioma  [sin versión]
+  en  Chayei Moharan                           Sefaria Community Translation  [la más común]
+  en  Chayyim VaChesed                         Sefaria Community Translation  [la más común]
+  en  Chiddushei HaRim on Torah                Sefaria Community Translation  [la más común]
+  en  Darkhei Yesharim                         — sin versión en este idioma  [sin versión]
+  en  Degel Machaneh Ephraim                   Sefaria Community Translation  [la más común]
+  en  Derekh HaMelekh                          Sefaria Community Translation  [la más común]
+  en  Derekh Mitzvotekha                       Sefaria Community Translation  [la más común]
+  en  Divrei Chalomot                          Sefaria Community Translation  [la más común]
+  en  Divrei Emet                              — sin versión en este idioma  [sin versión]
+  en  Divrei Soferim                           Sefaria Community Translation  [la más común]
+  en  Dover Tzedek                             — sin versión en este idioma  [sin versión]
+  en  Esh Kodesh                               Sefaria Community Translation  [la más común]
+  en  Et HaOchel                               Sefaria Community Translation  [la más común]
+  en  Flames of Faith                          Flames of Faith, New York Kodesh Press, 2014  [única]
+  en  Hakhsharat HaAvrekhim                    The preparation of the Avreichim, translated and Annotated by Betzalel Edwards, 2022  [única]
+  en  Imrei Shefer                             — sin versión en este idioma  [sin versión]
+  en  Irin Kadishin                            — sin versión en este idioma  [sin versión]
+  en  Irin Kadishin Tinyana                    — sin versión en este idioma  [sin versión]
+  en  Irin Kadishin Tlita'a                    — sin versión en este idioma  [sin versión]
+  en  Kedushat Levi                            Sefaria Community Translation  [la más común]
+  en  Keter Shem Tov                           Sefaria Community Translation  [la más común]
+  en  Ketonet Pasim                            Sefaria Community Translation  [la más común]
+  en  Kometz HaMinchah                         Sefaria Community Translation  [la más común]
+  en  Kuntres HaHitpa'alut                     Translated by Rabbi Amiram Markel, the Neirot Foundation, 2024  [única]
+  en  Likkutei Etzot                           Sefaria Community Translation  [la más común]
+  en  Likkutei Maamarim                        — sin versión en este idioma  [sin versión]
+  en  Likkutei Torah                           Sefaria Community Translation  [la más común]
+  en  Likutei Halakhot                         Sefaria Community Translation  [la más común]
+  en  Likutei Moharan                          Sefaria Community Translation  [la más común]
+  en  Likutei Tefilot                          Sefaria Community Translation  [la más común]
+  en  Machshavot Charutz                       — sin versión en este idioma  [sin versión]
+  en  Maggid Devarav leYaakov                  Sefaria Community Translation  [la más común]
+  en  Maor VaShemesh                           Sefaria Community Translation  [la más común]
+  en  Mareh Yechezkel on Torah                 Sefaria Community Translation  [la más común]
+  en  Me'or Einayim                            Sefaria Community Translation  [la más común]
+  en  Mei HaShiloach                           Sefaria Community Translation  [la más común]
+  en  Mekor Mayim Chayim on Baal Shem Tov      Sefaria Community Translation  [la más común]
+  en  Meshiv HaTa'anah                         — sin versión en este idioma  [sin versión]
+  en  Meshiv Tzedek                            — sin versión en este idioma  [sin versión]
+  en  Mevo HaShearim                           Entrance to the gates, trans. and annot. by Jon Kelsen, 2019  [única]
+  en  Midrash Pinchas                          — sin versión en este idioma  [sin versión]
+  en  Noam Elimelekh                           Sefaria Community Translation  [la más común]
+  en  Ohev Yisrael                             Sefaria Community Translation  [la más común]
+  en  Ohr HaMeir                               Sefaria Community Translation  [la más común]
+  en  Ohr LaShamayim                           — sin versión en este idioma  [sin versión]
+  en  Ohr Zarua LaTzadik                       Sefaria Community Translation  [la más común]
+  en  Peri HaAretz                             Sefaria Community Translation  [la más común]
+  en  Peri Tzadik                              Sefaria Community Translation  [la más común]
+  en  Poked Akarim                             — sin versión en este idioma  [sin versión]
+  en  Resisei Layla                            Sefaria Community Translation  [la más común]
+  en  Sefat Emet                               Sefaria Community Translation  [la más común]
+  en  Sefer HaMiddot                           The Book of Character, trans. Simcha H.  [empate: edición completa (120% de merged)]
+  en  Sha'ar HaEmunah VeYesod HaChasidut       The Introduction to the Beit Yaakov, Translated and Annotated by Betzalel Edwards  [única]
+  en  Sha'arei Avodah                          — sin versión en este idioma  [sin versión]
+  en  Sha'arei HaYichud VeEmunah               — sin versión en este idioma  [sin versión]
+  en  Shem MiShmuel                            Sefaria Community Translation  [la más común]
+  en  Shivchei HaBesht                         Sefaria Community Translation  [la más común]
+  en  Shivchei HaRan                           Sefaria Community Translation  [la más común]
+  en  Sichat Malakhei HaSharet                 — sin versión en este idioma  [sin versión]
+  en  Sichat Shedim                            — sin versión en este idioma  [sin versión]
+  en  Sichot HaRan                             Sefaria Community Translation  [la más común]
+  en  Sidduro Shel Shabbat                     — sin versión en este idioma  [sin versión]
+  en  Sippurei Maasiyot                        Sefaria Community Translation  [la más común]
+  en  Sod Yesharim                             Sefaria Community Translation  [la más común]
+  en  Sources and References on Likkutei Torah — sin versión en este idioma  [sin versión]
+  en  Sources and References on Torah Ohr      — sin versión en este idioma  [sin versión]
+  en  Takanat HaShavin                         Sefaria Community Translation  [la más común]
+  en  Tanya                                    Sefaria Community Translation  [la más común]
+  en  The Gate of Unity                        Translated by Rabbi Amiram Markel, 2023  [única]
+  en  Tiferet Shlomo                           Sefaria Community Translation  [la más común]
+  en  Tiferet Yosef                            Sefaria Community Translation  [la más común]
+  en  Toldot Yaakov Yosef                      Sefaria Community Translation  [la más común]
+  en  Torah Ohr                                Sefaria Community Translation  [la más común]
+  en  Tzav VeZeruz                             Sefaria Community Translation  [la más común]
+  en  Tzava'at HaRivash                        Sefaria Community Translation  [la más común]
+  en  Tzidkat HaTzadik                         Sefaria Community Translation  [la más común]
+  en  Tzofnat Paneach                          Sefaria Community Translation  [la más común]
+  en  Yakar MiPaz                              — sin versión en este idioma  [sin versión]
+  en  Yismach Moshe                            Sefaria Community Translation  [la más común]
+  en  Yisrael Kedoshim                         — sin versión en este idioma  [sin versión]
+  en  Yosher Divrei Emet                       Sefaria Community Translation  [la más común]
+  en  Zera Kodesh                              Sefaria Community Translation  [la más común]
+
+Resumen de versiones elegidas:
+    64  en  Sefaria Community Translation
+    25  en  (ninguna)
+     6  he  Kehot Publication Society
+     5  he  merged
+     4  he  Eichen edition. Jerusalem, 2011
+     2  he  Sefer Baal Shem Tov. Lodz, 1938
+     2  he  Sefaria Vocalized Edition
+     2  he  OYW
+     2  he  Jerusalem, 1990
+     2  he  rabenubook
+     1  he  Agra DeKala, Brooklyn, N.Y., 1993
+     1  he  Arvei Nachal, Jerusalem, 1991
+     1  he  Avodat Yisrael; Konigsberg, c. 1860.
+     1  he  Jerusalem, 2001
+     1  he  Be'er Mayim Chaim, Jerusalem 1991.
+     1  he  Tel Aviv, 1997
+     1  he  Beit Aharon, Brody, 1875.
+     1  he  Beit Yaakov al HaTorah, Sifrei Izhbitza Radzin, Bnei Brak, 2006
+     1  he  Piotrków, 1913
+     1  he  Bnei Yisaschar, Piotrkow 1883
+     1  he  Berdychiv, 1912
+     1  he  Chayim VeChesed - Hamesorah publishers, c. 2005
+     1  he  Darkhei Yesharim, Warsaw 1913.
+     1  he  Degel Machaneh Ephraim, Korets, 1810
+     1  he  Tel Aviv-Yafo, 1976
+     1  he  R' Zadok -- Divrei Chalomot
+     1  he  Divrei Emet, Zalkowa 1801
+     1  he  R' Zadok -- Divrei Soferim
+     1  he  R' Zadok -- Dover Tzedek
+     1  he  Jerusalem, 1960
+     1  he  R' Zadok -- Et HaOchel
+     1  he  (ninguna)
+     1  he  Hakhsharat haAvrekhim, 16. Ring. 11-432
+     1  he  Lʹviv, 1884
+     1  he  Warsaw, 1889
+     1  he  Bardejov, 1907
+     1  he  Mielec, 1914
+     1  he  Kedushat Levi - Munkatch 1939
+     1  he  Keter Shem Tov, Zalkevo 1794-5
+     1  he  R' Zadok -- Kometz HaMincha
+     1  he  The Neirot Foundation, 2024
+     1  he  Likutei Etzot - rabenubook.com
+     1  he  R' Zadok -- Likutei Maamarim
+     1  he  Likutey Tefilos, Maleh Vigadish, 2021
+     1  he  R' Zadok -- Machshavot Charutz
+     1  he  Maggid Devarav leYa'akov, Koretz, 1781
+     1  he  Maor Vashemesh, Breslau, 1842
+     1  he  Mareh Yechezkel, Bene Brak, 2000
+     1  he  Me'or Einayim -- OYW
+     1  he  Warsaw, 1929
+     1  he  Piotrkow, 1921
+     1  he  Hakhsharat haAkhrakhim, 16. Ring. 11-432
+     1  he  Biłgoraj, 1930
+     1  he  Noam Elimelech, Lvov, 1788
+     1  he  Ohev Yisrael, Zhitomir, 1863.
+     1  he  Warsaw, 1883
+     1  he  Jerusalem, 2013
+     1  he  R' Zadok -- Ohr Zarua LaTzadik
+     1  he  Pri Tzaddik, Lublin, 1901
+     1  he  R' Zadok -- Poked Akarim
+     1  he  R' Zadok -- Resisei Layla
+     1  he  Sefat emet, Piotrków, 1905-1908
+     1  he  Sefer HaMidot -- rabenubook
+     1  he  Shaar HaEmunah Ve'Yesod HaChassidut, 1996.
+     1  he  Sefer Shem Mishmuel, Piotrkow, 1927-1934
+     1  he  Shivchei HaBesht, Kopyst 1815
+     1  he  R' Zadok -- Sichat Malachei HaSharet
+     1  he  R' Zadok -- Sichat Shedim
+     1  he  Warsaw, 1872
+     1  he  Sod Yesharim, Warsaw 1902-1908
+     1  he  R' Zadok -- Takanat HaShavin
+     1  he  Neirot, 2023
+     1  he  Tiferet Shlomo, Warsaw, 1867
+     1  he  Tiferet Yosef, Publication of Izhbitza Radzin, Bnei Brak 1997
+     1  he  Ring. II 431
+     1  he  Warsaw, 1913
+     1  he  Tzidkat HaTzadick, Lublin, 1913
+     1  he  Yismach Moshe, Sighet, 1898
+     1  he  R' Zadok -- Yisrael Kedoshim
+     1  he  Monsey, New York, 1993
+     1  he  Lʹviv, 1868
+     1  en  Flames of Faith, New York Kodesh Press, 2014
+     1  en  The preparation of the Avreichim, translated and Annotated by Betzalel Edwards, 2022
+     1  en  Translated by Rabbi Amiram Markel, the Neirot Foundation, 2024
+     1  en  Entrance to the gates, trans. and annot. by Jon Kelsen, 2019
+     1  en  The Book of Character, trans. Simcha H.
+     1  en  The Introduction to the Beit Yaakov, Translated and Annotated by Betzalel Edwards
+     1  en  Translated by Rabbi Amiram Markel, 2023
+04:32:20 sin fallas: todo lo pedido quedó guardado
+04:32:20 listo en 7.5 s
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-689b8bdf1e2e Creating 
+ Container torah-app-ingest-run-689b8bdf1e2e Created 
+04:32:21 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:32:22 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:32:29 Kabbalah: 65 libros × he+en = 130 cargas
+  he  Asarah Perakim LeRamchal                 Assarah Perakim -- Torat Emet  [única]
+  he  Avodat HaKodesh (Ibn Gabbai)             Wikisource  [la más común]
+  he  Baal HaSulam's Introduction to Zohar     Baal HaSulam's Introduction to Zohar, ed. Zohar HaSulam, 2019  [única]
+  he  Baal HaSulam's Preface to Zohar          Zohar with Sulam commentary, Jerusalem 1945  [la más común]
+  he  Beur Eser Sefirot                        Be'ur Eser S'firot - grimoar  [única]
+  he  Beur HaGra on Sifra DeTzniuta            Wikisource  [la más común]
+  he  Chesed LeAvraham                         Chesed le-Avraham -- grimoar  [única]
+  he  Da'at Tevunot                            ספר דעת תבונות  [única]
+  he  Derech Etz Chayim (Ramchal)              Derech Etz Chayim - Wikisource  [única]
+  he  Gan Naul (Abulafia)                      Gan Naul Abulafia  [única]
+  he  Get HaShemot                             Get HaShemot  [única]
+  he  Giving; The Essential Teaching of the Kabbalah Sefer Matan Torah, ed. Zohar HaSulam, 2019  [la más común]
+  he  Heikhalot Rabbati                        Wertheimer edition  [única]
+  he  Idra Zuta                                Zohar Menukad  [empate: edición completa (100% de merged)]
+  he  Introduction to Sulam Commentary         Zohar with Sulam commentary, Jerusalem 1945  [la más común]
+  he  Kalach Pitchei Chokhmah                  Kalach Pitchei Chokhmah -- grimoar  [única]
+  he  Ketem Paz on Zohar                       Livorno, 1795  [única]
+  he  Kuntres Mattan Torah                     Sefer Matan Torah, ed. Zohar HaSulam, 2019  [la más común]
+  he  Ma'amar Zohar HaRakia                    Tel Aviv, 1951  [única]
+  he  Ma'arekhet HaElokut                      Sefer Maarechet ha-Elohut  [única]
+  he  Maaseh Rokeach on Mishnah                Maaseh Rokeach, Amsterdam 1740  [única]
+  he  Maggid Meisharim                         Maggid Meisharim - Torat Emet  [única]
+  he  Megalleh Amukkot on Parashat VaEtchanan  Megaleh Amukot, based on Krakow, 1637 edition  [única]
+  he  Mikdash Melekh on Zohar                  Zholkva, 1864  [la más común]
+  he  Mikdash Melekh, RaMaZ Commentary on Zohar Zholkva, 1864  [la más común]
+  he  Mitpachat Sefarim                        merged  [merged: 2 versiones parciales (la mayor es 72%)]
+  he  Nefesh David on Zohar                    Nefesh David  [única]
+  he  Ohr HaChammah on Zohar                   Ohr Hachama, Peremyshl, 1896-1898  [única]
+  he  Ohr HaSekhel                             Ohr HaSekhel  [única]
+  he  Ohr Ne'erav                              Or Neerav -- grimoar  [empate: edición completa (93% de merged)]
+  he  Ohr Penimi on Talmud Eser HaSefirot      Jerusalem, 1956-1966  [la más común]
+  he  Pardes Rimmonim                          Pardes Rimonim  [empate: edición completa (99% de merged)]
+  he  Peri Etz Hadar                           Pri Etz Hadar, Venice 1762  [única]
+  he  Petichah LeChokhmat HaKabbalah           Zohar with Sulam commentary, Jerusalem 1945  [la más común]
+  he  Pri Etz Chaim                            Pri Etz Chaim  [única]
+  he  Recanati on the Torah                    Recanati on the Torah  [única]
+  he  Reshit Chokhmah                          Hamesorah Publishers, Jerusalem 2005  [única]
+  he  Sefer Etz Chaim                          Sefer Etz Chaim  [única]
+  he  Sefer HaBahir                            Torat Emet Sefer HaBahir  [empate: edición completa (100% de merged)]
+  he  Sefer HaCheshek                          Sefer HaCheshek  [única]
+  he  Sefer HaKanah                            Sefer HaKana  [única]
+  he  Sefer Yetzirah                           Sefer Yetzirah, Warsaw 1884  [la más común]
+  he  Sefer Yetzirah Gra Version               Sefer Yetzirah, Warsaw 1884  [la más común]
+  he  Sha'ar HaGilgulim                        Shaar HaGilgulim  [única]
+  he  Sha'ar HaHakdamot                        Jerusalem, 1909  [única]
+  he  Sha'ar HaKavanot                         Shaar HaKavanot  [única]
+  he  Sha'ar HaMitzvot                         Jerusalem, 1872  [única]
+  he  Sha'ar HaPesukim                         Shaar HaPesukim  [única]
+  he  Sha'ar Ma'amarei Rashbi                  Shaar Maamarei Rashbi  [única]
+  he  Sha'ar Ma'amarei Razal                   Shaar Maamarei Razal  [única]
+  he  Sha'ar Ruach HaKodesh                    Jerusalem, 1863  [única]
+  he  Sha'arei Kedusha                         Shaarei Kedusha  [única]
+  he  Sha'arei Orah                            Shaarei Orah, grimoar  [única]
+  he  Sha'arei Tzedek                          Shaarei Tzedek  [única]
+  he  Shomer Emunim                            Vilna, 1875  [única]
+  he  Shuvi Shuvi HaShulamit                   Jerusalem, 1911  [única]
+  he  Sulam on Zohar                           Zohar with Sulam commentary, Jerusalem 1945  [la más común]
+  he  Talmud Eser HaSefirot                    Jerusalem, 1956-1966  [la más común]
+  he  The Beginning of Wisdom                  Klalei Hatchalat HaChochmah, Jerusalem 2018  [única]
+  he  The Wars of God                          ויקיטקסט  [única]
+  he  Tikkunei Zohar                           Tikkunei Zohar - Vocalized  [empate: edición completa (113% de merged)]
+  he  VeZot LiYehuda                           Vezot LiYehudah  [única]
+  he  Yahel Ohr on Zohar                       Vilna 1882  [única]
+  he  Zohar                                    Vocalized Zohar, Israel 2013  [empate: edición completa (100% de merged)]
+  he  Zohar Chadash                            Zohar Chadash  [única]
+  en  Asarah Perakim LeRamchal                 Sefaria Community Translation  [la más común]
+  en  Avodat HaKodesh (Ibn Gabbai)             Sefaria Community Translation  [la más común]
+  en  Baal HaSulam's Introduction to Zohar     The True Wisdom, translated by Dr. Yoel Finkelman, 2024  [empate: edición completa (100% de merged)]
+  en  Baal HaSulam's Preface to Zohar          The Sefaria Sulam, 2023  [la más común]
+  en  Beur Eser Sefirot                        Sefaria Community Translation  [la más común]
+  en  Beur HaGra on Sifra DeTzniuta            Sefaria Community Translation  [la más común]
+  en  Chesed LeAvraham                         Sefaria Community Translation  [la más común]
+  en  Da'at Tevunot                            Sefaria Community Translation  [la más común]
+  en  Derech Etz Chayim (Ramchal)              Sefaria Community Translation  [la más común]
+  en  Gan Naul (Abulafia)                      Sefaria Community Translation  [la más común]
+  en  Get HaShemot                             — sin versión en este idioma  [sin versión]
+  en  Giving; The Essential Teaching of the Kabbalah — sin versión en este idioma  [sin versión]
+  en  Heikhalot Rabbati                        Sefaria Community Translation  [la más común]
+  en  Idra Zuta                                Sefaria Community Translation  [la más común]
+  en  Introduction to Sulam Commentary         The Sefaria Sulam, 2023  [la más común]
+  en  Kalach Pitchei Chokhmah                  138 Openings of Wisdom, translated by Rabbi Avraham Greenbaum. The Azamra Institute, 2005  [única]
+  en  Ketem Paz on Zohar                       Sefaria Community Translation  [la más común]
+  en  Kuntres Mattan Torah                     Sefaria Community Translation  [la más común]
+  en  Ma'amar Zohar HaRakia                    Sefaria Community Translation  [la más común]
+  en  Ma'arekhet HaElokut                      Sefaria Community Translation  [la más común]
+  en  Maaseh Rokeach on Mishnah                Sefaria Community Translation  [la más común]
+  en  Maggid Meisharim                         Sefaria Community Translation  [la más común]
+  en  Megalleh Amukkot on Parashat VaEtchanan  — sin versión en este idioma  [sin versión]
+  en  Mikdash Melekh on Zohar                  Sefaria Community Translation  [la más común]
+  en  Mikdash Melekh, RaMaZ Commentary on Zohar — sin versión en este idioma  [sin versión]
+  en  Mitpachat Sefarim                        Sefaria Community Translation  [la más común]
+  en  Nefesh David on Zohar                    — sin versión en este idioma  [sin versión]
+  en  Ohr HaChammah on Zohar                   Sefaria Community Translation  [la más común]
+  en  Ohr HaSekhel                             Sefaria Community Translation  [la más común]
+  en  Ohr Ne'erav                              Sefaria Community Translation  [la más común]
+  en  Ohr Penimi on Talmud Eser HaSefirot      Sefaria Community Translation  [la más común]
+  en  Pardes Rimmonim                          Sefaria Community Translation  [la más común]
+  en  Peri Etz Hadar                           Pri Etz Hadar, Aharon N. Varady transcription and Miles Krassen  [empate: edición completa (101% de merged)]
+  en  Petichah LeChokhmat HaKabbalah           The Sefaria Sulam, 2023  [la más común]
+  en  Pri Etz Chaim                            Sefaria Community Translation  [la más común]
+  en  Recanati on the Torah                    Sefaria Community Translation  [la más común]
+  en  Reshit Chokhmah                          Sefaria Community Translation  [la más común]
+  en  Sefer Etz Chaim                          Sefaria Community Translation  [la más común]
+  en  Sefer HaBahir                            Sefaria Community Translation  [la más común]
+  en  Sefer HaCheshek                          Sefaria Community Translation  [la más común]
+  en  Sefer HaKanah                            Sefaria Community Translation  [la más común]
+  en  Sefer Yetzirah                           Sefaria Community Translation  [la más común]
+  en  Sefer Yetzirah Gra Version               Rabbi Dr. David Mevorach Seidenberg, from Kabbalah and Ecology  [la más común]
+  en  Sha'ar HaGilgulim                        Sefaria Community Translation  [la más común]
+  en  Sha'ar HaHakdamot                        — sin versión en este idioma  [sin versión]
+  en  Sha'ar HaKavanot                         Sefaria Community Translation  [la más común]
+  en  Sha'ar HaMitzvot                         — sin versión en este idioma  [sin versión]
+  en  Sha'ar HaPesukim                         Sefaria Community Translation  [la más común]
+  en  Sha'ar Ma'amarei Rashbi                  — sin versión en este idioma  [sin versión]
+  en  Sha'ar Ma'amarei Razal                   — sin versión en este idioma  [sin versión]
+  en  Sha'ar Ruach HaKodesh                    Sefaria Community Translation  [la más común]
+  en  Sha'arei Kedusha                         Sefaria Community Translation  [la más común]
+  en  Sha'arei Orah                            Sefaria Community Translation  [la más común]
+  en  Sha'arei Tzedek                          Sefaria Community Translation  [la más común]
+  en  Shomer Emunim                            — sin versión en este idioma  [sin versión]
+  en  Shuvi Shuvi HaShulamit                   — sin versión en este idioma  [sin versión]
+  en  Sulam on Zohar                           Sefaria Community Translation  [la más común]
+  en  Talmud Eser HaSefirot                    Sefaria Community Translation  [la más común]
+  en  The Beginning of Wisdom                  Sefaria Community Translation  [la más común]
+  en  The Wars of God                          Sefaria Community Translation  [la más común]
+  en  Tikkunei Zohar                           Sefaria Community Translation  [la más común]
+  en  VeZot LiYehuda                           Sefaria Community Translation  [la más común]
+  en  Yahel Ohr on Zohar                       — sin versión en este idioma  [sin versión]
+  en  Zohar                                    Sefaria Community Translation  [la más común]
+  en  Zohar Chadash                            Sefaria Community Translation  [la más común]
+
+Resumen de versiones elegidas:
+    46  en  Sefaria Community Translation
+    12  en  (ninguna)
+     4  he  Zohar with Sulam commentary, Jerusalem 1945
+     3  en  The Sefaria Sulam, 2023
+     2  he  Wikisource
+     2  he  Sefer Matan Torah, ed. Zohar HaSulam, 2019
+     2  he  Zholkva, 1864
+     2  he  Jerusalem, 1956-1966
+     2  he  Sefer Yetzirah, Warsaw 1884
+     1  he  Assarah Perakim -- Torat Emet
+     1  he  Baal HaSulam's Introduction to Zohar, ed. Zohar HaSulam, 2019
+     1  he  Be'ur Eser S'firot - grimoar
+     1  he  Chesed le-Avraham -- grimoar
+     1  he  ספר דעת תבונות
+     1  he  Derech Etz Chayim - Wikisource
+     1  he  Gan Naul Abulafia
+     1  he  Get HaShemot
+     1  he  Wertheimer edition
+     1  he  Zohar Menukad
+     1  he  Kalach Pitchei Chokhmah -- grimoar
+     1  he  Livorno, 1795
+     1  he  Tel Aviv, 1951
+     1  he  Sefer Maarechet ha-Elohut
+     1  he  Maaseh Rokeach, Amsterdam 1740
+     1  he  Maggid Meisharim - Torat Emet
+     1  he  Megaleh Amukot, based on Krakow, 1637 edition
+     1  he  merged
+     1  he  Nefesh David
+     1  he  Ohr Hachama, Peremyshl, 1896-1898
+     1  he  Ohr HaSekhel
+     1  he  Or Neerav -- grimoar
+     1  he  Pardes Rimonim
+     1  he  Pri Etz Hadar, Venice 1762
+     1  he  Pri Etz Chaim
+     1  he  Recanati on the Torah
+     1  he  Hamesorah Publishers, Jerusalem 2005
+     1  he  Sefer Etz Chaim
+     1  he  Torat Emet Sefer HaBahir
+     1  he  Sefer HaCheshek
+     1  he  Sefer HaKana
+     1  he  Shaar HaGilgulim
+     1  he  Jerusalem, 1909
+     1  he  Shaar HaKavanot
+     1  he  Jerusalem, 1872
+     1  he  Shaar HaPesukim
+     1  he  Shaar Maamarei Rashbi
+     1  he  Shaar Maamarei Razal
+     1  he  Jerusalem, 1863
+     1  he  Shaarei Kedusha
+     1  he  Shaarei Orah, grimoar
+     1  he  Shaarei Tzedek
+     1  he  Vilna, 1875
+     1  he  Jerusalem, 1911
+     1  he  Klalei Hatchalat HaChochmah, Jerusalem 2018
+     1  he  ויקיטקסט
+     1  he  Tikkunei Zohar - Vocalized
+     1  he  Vezot LiYehudah
+     1  he  Vilna 1882
+     1  he  Vocalized Zohar, Israel 2013
+     1  he  Zohar Chadash
+     1  en  The True Wisdom, translated by Dr. Yoel Finkelman, 2024
+     1  en  138 Openings of Wisdom, translated by Rabbi Avraham Greenbaum. The Azamra Institute, 2005
+     1  en  Pri Etz Hadar, Aharon N. Varady transcription and Miles Krassen
+     1  en  Rabbi Dr. David Mevorach Seidenberg, from Kabbalah and Ecology
+04:32:29 sin fallas: todo lo pedido quedó guardado
+04:32:29 listo en 8.3 s
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-3e352ecc8298 Creating 
+ Container torah-app-ingest-run-3e352ecc8298 Created 
+04:32:30 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:32:31 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:32:40 Responsa: 101 libros × he+en = 202 cargas
+  he  Admat Kodesh                             Saloniki, 1756  [única]
+  he  Avkat Rokhel                             Leipzig, 1859  [única]
+  he  B'Mareh HaBazak Volume I                 B'Mareh HaBazak Machon Eretz Hemdah -- Vol. 1  [única]
+  he  B'Mareh HaBazak Volume II                Machon Eretz Hemdah -- Vol. 2  [única]
+  he  B'Mareh HaBazak Volume III               B'Mareh HaBazak Machon Eretz Hemdah -- Part 3  [única]
+  he  B'Mareh HaBazak Volume IV                B'Mareh HaBazak Machon Eretz Hemdah -- Vol. 4  [única]
+  he  B'Mareh HaBazak Volume IX                 B'Mareh HaBazak Machon Eretz Hemdah  [única]
+  he  B'Mareh HaBazak Volume V                 B'Mareh HaBazak Machon Eretz Hemdah -- Vol. 5  [única]
+  he  B'Mareh HaBazak Volume VI                B'Mareh HaBazak Machon Eretz Hemdah  [la más común]
+  he  B'Mareh HaBazak Volume VII               B'Mareh HaBazak Machon Eretz Hemdah  [la más común]
+  he  B'Mareh HaBazak Volume VIII              B'Mareh HaBazak Machon Eretz Hemdah -- Vol. 8  [única]
+  he  B'Mareh HaBazak Volume X                 Machon Eretz Hemdah -- Vol. 10  [única]
+  he  Badei HaAron; Sheviit                    Responsa Badei HaAron, Otniel, 2015  [única]
+  he  Be'er Sheva                              Warsaw, 1890  [única]
+  he  Be'er Yitzchak                           Königsberg, 1858  [única]
+  he  Binyan Olam                              Warsaw, 1851  [única]
+  he  Binyan Tziyon                            Binyan Tziyon, Altona, 1868  [única]
+  he  Chakham Tzvi                             Debrecen, 1942  [empate: edición completa (100% de merged)]
+  he  Chazeh Hatenufa                          Chaim Shaal, Lemberg, 1886  [única]
+  he  Chiddushei HaRim Responsa                Warsaw, 1882  [la más común]
+  he  Collected Responsa in Wartime            — sin versión en este idioma  [sin versión]
+  he  Collected Responsa to Chaplains          — sin versión en este idioma  [sin versión]
+  he  Divrei Rivot                             Sudilkov, 1833  [única]
+  he  Epistle of Rav Sherira Gaon              Seder HaChachamim. Oxford, 1888  [única]
+  he  Footnotes on Teshuvot haRashba Meyuchas LehaRamban Warsaw 1883  [la más común]
+  he  HaElef Lekha Shlomo                      HaElef Lekha Shlomo, Biłgoraj, 1933  [única]
+  he  Halakhot Ketanot                         Krakow, 1897  [única]
+  he  Havot Yair                               Chavot Yair, Lemberg, 1896  [empate: edición completa (100% de merged)]
+  he  Iggerot HaRambam                         Kobetz Teshuvot HaRambam, 1859  [única]
+  he  Kerakh shel Romi                         Livorno, 1876  [única]
+  he  LaKelal VeLaPerat                        LaKelal VeLaPerat, Halakhot Ketzuvot, Jerusalem, 2017-2019  [única]
+  he  Maharach Or Zarua Responsa               Maharach Or Zarua Responsa, Leipzig, 1860  [única]
+  he  Mahari Bruna                             Mahari Bruna, Jerusalem, 1960  [única]
+  he  Mahari Weil                              Mahari Weil, Jerusalem, 1959  [única]
+  he  Mateh Levi                               Mateh Levi, Frankfurt, 1891  [única]
+  he  Melammed Lehoil Part I                   Frankfurt am Main, 1926-1932  [la más común]
+  he  Melammed Lehoil Part II                  Frankfurt am Main, 1926-1932  [la más común]
+  he  Melammed Lehoil Part III                 Frankfurt am Main, 1926-1932  [la más común]
+  he  Mishpetei Uziel                          Mishpetei Uziel, Jerusalem, 1995-2005  [única]
+  he  Musafia Teshuvot HaGeonim                — sin versión en este idioma  [sin versión]
+  he  Nishmat HaBayit                          Maggid. Jerusalem, 2017  [única]
+  he  Noda BiYehudah I                         Noda BeYehuda Warsaw 1880  [única]
+  he  Noda BiYehudah II                        Noda Bi-Yehudah Part II; Warsaw, 1880  [única]
+  he  Pe'er HaDor Teshuvot HaRambam            Teshuvot haRambam Vol 2  [la más común]
+  he  Responsa Benei Banim                     Responsa Benei Banim, Jerusalem 1981-2005  [empate: edición completa (100% de merged)]
+  he  Responsa Chatam Sofer                    Pressburg, 1855-1864  [empate: edición completa (100% de merged)]
+  he  Responsa Maharam of Padua                Krakow, 1882  [única]
+  he  Responsa Maharashdam                     She'elot uTeshuvot Maharashdam, Lemberg, 1862  [única]
+  he  Responsa Rav Pealim                      Rav Pealim, Jerusalem 1901-1912  [única]
+  he  Responsa of Rema                         Sheelot uTeshuvut Remah, Warsaw, 1883  [única]
+  he  Sefer HaTashbetz                         Sefer ha-tashbetz, Lemberg, 1891  [empate: edición completa (100% de merged)]
+  he  Sha'agat Aryeh HaChadashot               Vilna, 1873  [única]
+  he  Sheilat Yaavetz                          Sheilat Yaavetz, Altona, 1738-1759  [única]
+  he  Shoel uMeshiv Mahadura I                 Lemberg, 1865-1890  [la más común]
+  he  Shoel uMeshiv Mahadura II                Lemberg, 1865-1890  [la más común]
+  he  Shoel uMeshiv Mahadura III               Lemberg, 1865-1890  [la más común]
+  he  Shoel uMeshiv Mahadura IV                Lemberg, 1865-1890  [la más común]
+  he  Shoel uMeshiv Mahadura V                 Lemberg, 1865-1890  [la más común]
+  he  Shoel uMeshiv Mahadura VI                Lemberg, 1865-1890  [la más común]
+  he  Terumat HaDeshen                         Warsaw 1882  [única]
+  he  Teshuva MeAhava Part I                   Teshuva Me-Ahava, Part I, Prague, 1809  [única]
+  he  Teshuvot Bayit Chadash                   merged  [merged: 3 versiones parciales (la mayor es 58%)]
+  he  Teshuvot HaGeonim                        Teshuvot HaGeonim, Nathan Coronel, 1871  [única]
+  he  Teshuvot HaGeonim (Harkavy)              Berlin, 1887  [única]
+  he  Teshuvot HaGeonim (Shaarei Teshuva)      Leipzig, 1858  [única]
+  he  Teshuvot HaRadbaz Volume 1               Teshuvot HaRadbaz, Warsaw 1882  [la más común]
+  he  Teshuvot HaRadbaz Volume 2               Teshuvot HaRadbaz, Warsaw 1882  [la más común]
+  he  Teshuvot HaRadbaz Volume 3               Teshuvot HaRadbaz, Warsaw 1882  [la más común]
+  he  Teshuvot HaRadbaz Volume 4               Teshuvot HaRadbaz, Warsaw 1882  [la más común]
+  he  Teshuvot HaRadbaz Volume 5               Teshuvot HaRadbaz, Warsaw 1882  [la más común]
+  he  Teshuvot HaRadbaz Volume 6               Teshuvot HaRadbaz, Warsaw 1882  [la más común]
+  he  Teshuvot HaRambam                        Teshuvot haRambam Vol 2  [la más común]
+  he  Teshuvot HaRan                           Warsaw, 1882  [la más común]
+  he  Teshuvot HaRashbash                      Teshuvot HaRashbash, Livorno, 1742  [única]
+  he  Teshuvot HaRi Migash                     R. Yosef Ibn Migash Responsa, Warsaw, 1870  [única]
+  he  Teshuvot HaRitva                         — sin versión en este idioma  [sin versión]
+  he  Teshuvot HaRivash                        Rivash Responsa, Vilna, 1879  [única]
+  he  Teshuvot HaRosh                          She'elot u'Teshuvot haRosh, Vilna, 1881  [empate: edición completa (100% de merged)]
+  he  Teshuvot Maharam                         merged  [merged: 4 versiones parciales (la mayor es 41%)]
+  he  Teshuvot Maharik                         Responsa Maharik, Warsaw 1884  [única]
+  he  Teshuvot Maharil                         She'elot uTeshuvot Maharil. Krakow, 1881  [única]
+  he  Teshuvot Maharit                         Teshuvot Maharit, Lemberg 1861  [única]
+  he  Teshuvot Maharshal                       Teshuvot Maharshal, Lublin, 1574  [empate: edición completa (100% de merged)]
+  he  Teshuvot Maharsham Volume I              Warsaw, 1902  [única]
+  he  Teshuvot Maharsham Volume II             Piotrkow, 1904  [única]
+  he  Teshuvot Maharsham Volume III            Satmar, 1910  [única]
+  he  Teshuvot Meshiv Davar                    Warsaw, 1894  [única]
+  he  Teshuvot Min HaShamayim                  Sheʾelot u-teshuvot Min ha-shamayim, Königsberg, 1858.  [única]
+  he  Teshuvot Rabbi Akiva Eiger               Warsaw, 1901  [única]
+  he  Teshuvot Rabbi Akiva Eiger HaChadashot   Budapest, 1938  [única]
+  he  Teshuvot Rabbi Akiva Eiger Tinyana       Vienna, 1889  [única]
+  he  Teshuvot Rashi                           Teshuvot Rashi vol. I, New York, 1943  [única]
+  he  Teshuvot haRashba Meyuchas LehaRamban    Warsaw 1883  [la más común]
+  he  Teshuvot haRashba part I                 merged  [merged: 3 versiones parciales (la mayor es 64%)]
+  he  Teshuvot haRashba part IV                St.Petersburg, 1883  [única]
+  he  Teshuvot haRashba part V                 Vilna, 1885  [única]
+  he  Teshuvot haRashba part VI                Warsaw, 1868  [la más común]
+  he  Teshuvot haRashba part VII               Warsaw, 1868  [la más común]
+  he  Torat Netanel                            Torat Netanel, Modiin Illit, 2009  [única]
+  he  Toratan shel Rishonim                    Toratan shel Rishonim, Frankfurt am Main, 1881  [única]
+  he  Yein HaTov                               Jerusalem, 2006  [única]
+  en  Admat Kodesh                             — sin versión en este idioma  [sin versión]
+  en  Avkat Rokhel                             Sefaria Community Translation  [la más común]
+  en  B'Mareh HaBazak Volume I                 Sefaria Community Translation  [la más común]
+  en  B'Mareh HaBazak Volume II                — sin versión en este idioma  [sin versión]
+  en  B'Mareh HaBazak Volume III               Sefaria Community Translation  [la más común]
+  en  B'Mareh HaBazak Volume IV                Sefaria Community Translation  [la más común]
+  en  B'Mareh HaBazak Volume IX                — sin versión en este idioma  [sin versión]
+  en  B'Mareh HaBazak Volume V                 — sin versión en este idioma  [sin versión]
+  en  B'Mareh HaBazak Volume VI                — sin versión en este idioma  [sin versión]
+  en  B'Mareh HaBazak Volume VII               Sefaria Community Translation  [la más común]
+  en  B'Mareh HaBazak Volume VIII              — sin versión en este idioma  [sin versión]
+  en  B'Mareh HaBazak Volume X                 — sin versión en este idioma  [sin versión]
+  en  Badei HaAron; Sheviit                    — sin versión en este idioma  [sin versión]
+  en  Be'er Sheva                              Sefaria Community Translation  [la más común]
+  en  Be'er Yitzchak                           — sin versión en este idioma  [sin versión]
+  en  Binyan Olam                              — sin versión en este idioma  [sin versión]
+  en  Binyan Tziyon                            Sefaria Community Translation  [la más común]
+  en  Chakham Tzvi                             Sefaria Community Translation  [la más común]
+  en  Chazeh Hatenufa                          — sin versión en este idioma  [sin versión]
+  en  Chiddushei HaRim Responsa                — sin versión en este idioma  [sin versión]
+  en  Collected Responsa in Wartime            Responsa in Wartime  [única]
+  en  Collected Responsa to Chaplains          Responsa to Chaplains  [única]
+  en  Divrei Rivot                             — sin versión en este idioma  [sin versión]
+  en  Epistle of Rav Sherira Gaon              Sefaria Community Translation  [la más común]
+  en  Footnotes on Teshuvot haRashba Meyuchas LehaRamban — sin versión en este idioma  [sin versión]
+  en  HaElef Lekha Shlomo                      Sefaria Responsa Anthology  [la más común]
+  en  Halakhot Ketanot                         Sefaria Community Translation  [la más común]
+  en  Havot Yair                               Sefaria Community Translation  [la más común]
+  en  Iggerot HaRambam                         Sefaria Community Translation  [la más común]
+  en  Kerakh shel Romi                         Sefaria Community Translation  [la más común]
+  en  LaKelal VeLaPerat                        Sefaria Community Translation  [la más común]
+  en  Maharach Or Zarua Responsa               Maharach Or Zarua Responsa digest, trans. by Noah Goldstein, Yeshiva University, 1959  [única]
+  en  Mahari Bruna                             Sefaria Responsa Anthology  [la más común]
+  en  Mahari Weil                              Sefaria Responsa Anthology  [la más común]
+  en  Mateh Levi                               Sefaria Responsa Anthology  [la más común]
+  en  Melammed Lehoil Part I                   Sefaria Community Translation  [la más común]
+  en  Melammed Lehoil Part II                  Sefaria Community Translation  [la más común]
+  en  Melammed Lehoil Part III                 Sefaria Community Translation  [la más común]
+  en  Mishpetei Uziel                          Sefaria Community Translation  [la más común]
+  en  Musafia Teshuvot HaGeonim                Sefaria Responsa Anthology  [la más común]
+  en  Nishmat HaBayit                          Sefaria Community Translation  [la más común]
+  en  Noda BiYehudah I                         YU Torah miTzion Beit Midrash  [la más común]
+  en  Noda BiYehudah II                        Sefaria Community Translation  [la más común]
+  en  Pe'er HaDor Teshuvot HaRambam            Sefaria Responsa Anthology  [la más común]
+  en  Responsa Benei Banim                     Sefaria Community Translation  [la más común]
+  en  Responsa Chatam Sofer                    Sefaria Community Translation  [la más común]
+  en  Responsa Maharam of Padua                — sin versión en este idioma  [sin versión]
+  en  Responsa Maharashdam                     — sin versión en este idioma  [sin versión]
+  en  Responsa Rav Pealim                      Sefaria Community Translation  [la más común]
+  en  Responsa of Rema                         — sin versión en este idioma  [sin versión]
+  en  Sefer HaTashbetz                         Sefaria Community Translation  [la más común]
+  en  Sha'agat Aryeh HaChadashot               — sin versión en este idioma  [sin versión]
+  en  Sheilat Yaavetz                          Sefaria Community Translation  [la más común]
+  en  Shoel uMeshiv Mahadura I                 Sefaria Responsa Anthology  [la más común]
+  en  Shoel uMeshiv Mahadura II                — sin versión en este idioma  [sin versión]
+  en  Shoel uMeshiv Mahadura III               — sin versión en este idioma  [sin versión]
+  en  Shoel uMeshiv Mahadura IV                — sin versión en este idioma  [sin versión]
+  en  Shoel uMeshiv Mahadura V                 — sin versión en este idioma  [sin versión]
+  en  Shoel uMeshiv Mahadura VI                — sin versión en este idioma  [sin versión]
+  en  Terumat HaDeshen                         Sefaria Community Translation  [la más común]
+  en  Teshuva MeAhava Part I                   Responsa Responsa Anthology  [única]
+  en  Teshuvot Bayit Chadash                   Responsum of surrender, trans. Elijah Judah Schochet, 2006  [única]
+  en  Teshuvot HaGeonim                        Sefaria Community Translation  [la más común]
+  en  Teshuvot HaGeonim (Harkavy)              Sefaria Community Translation  [la más común]
+  en  Teshuvot HaGeonim (Shaarei Teshuva)      Sefaria Community Translation  [la más común]
+  en  Teshuvot HaRadbaz Volume 1               Sefaria Community Translation  [la más común]
+  en  Teshuvot HaRadbaz Volume 2               Sefaria Community Translation  [la más común]
+  en  Teshuvot HaRadbaz Volume 3               Sefaria Community Translation  [la más común]
+  en  Teshuvot HaRadbaz Volume 4               Sefaria Community Translation  [la más común]
+  en  Teshuvot HaRadbaz Volume 5               — sin versión en este idioma  [sin versión]
+  en  Teshuvot HaRadbaz Volume 6               — sin versión en este idioma  [sin versión]
+  en  Teshuvot HaRambam                        Sefaria Community Translation  [la más común]
+  en  Teshuvot HaRan                           — sin versión en este idioma  [sin versión]
+  en  Teshuvot HaRashbash                      Sefaria Responsa Anthology  [la más común]
+  en  Teshuvot HaRi Migash                     Sefaria Responsa Anthology  [la más común]
+  en  Teshuvot HaRitva                         Sefaria Responsa Anthology  [la más común]
+  en  Teshuvot HaRivash                        Sefaria Community Translation  [la más común]
+  en  Teshuvot HaRosh                          Sefaria Community Translation  [la más común]
+  en  Teshuvot Maharam                         Sefaria Community Translation  [la más común]
+  en  Teshuvot Maharik                         — sin versión en este idioma  [sin versión]
+  en  Teshuvot Maharil                         — sin versión en este idioma  [sin versión]
+  en  Teshuvot Maharit                         — sin versión en este idioma  [sin versión]
+  en  Teshuvot Maharshal                       Sefaria Community Translation  [la más común]
+  en  Teshuvot Maharsham Volume I              — sin versión en este idioma  [sin versión]
+  en  Teshuvot Maharsham Volume II             — sin versión en este idioma  [sin versión]
+  en  Teshuvot Maharsham Volume III            — sin versión en este idioma  [sin versión]
+  en  Teshuvot Meshiv Davar                    — sin versión en este idioma  [sin versión]
+  en  Teshuvot Min HaShamayim                  Sefaria Community Translation  [la más común]
+  en  Teshuvot Rabbi Akiva Eiger               — sin versión en este idioma  [sin versión]
+  en  Teshuvot Rabbi Akiva Eiger HaChadashot   — sin versión en este idioma  [sin versión]
+  en  Teshuvot Rabbi Akiva Eiger Tinyana       — sin versión en este idioma  [sin versión]
+  en  Teshuvot Rashi                           Sefaria Community Translation  [la más común]
+  en  Teshuvot haRashba Meyuchas LehaRamban    Sefaria Community Translation  [la más común]
+  en  Teshuvot haRashba part I                 Sefaria Community Translation  [la más común]
+  en  Teshuvot haRashba part IV                Sefaria Community Translation  [la más común]
+  en  Teshuvot haRashba part V                 Sefaria Community Translation  [la más común]
+  en  Teshuvot haRashba part VI                Sefaria Community Translation  [la más común]
+  en  Teshuvot haRashba part VII               Sefaria Community Translation  [la más común]
+  en  Torat Netanel                            — sin versión en este idioma  [sin versión]
+  en  Toratan shel Rishonim                    Sefaria Community Translation  [la más común]
+  en  Yein HaTov                               Sefaria Community Translation  [la más común]
+
+Resumen de versiones elegidas:
+    48  en  Sefaria Community Translation
+    37  en  (ninguna)
+    10  en  Sefaria Responsa Anthology
+     6  he  Lemberg, 1865-1890
+     6  he  Teshuvot HaRadbaz, Warsaw 1882
+     4  he  (ninguna)
+     3  he  Frankfurt am Main, 1926-1932
+     3  he  merged
+     2  he  B'Mareh HaBazak Machon Eretz Hemdah
+     2  he  Warsaw, 1882
+     2  he  Warsaw 1883
+     2  he  Teshuvot haRambam Vol 2
+     2  he  Warsaw, 1868
+     1  he  Saloniki, 1756
+     1  he  Leipzig, 1859
+     1  he  B'Mareh HaBazak Machon Eretz Hemdah -- Vol. 1
+     1  he  Machon Eretz Hemdah -- Vol. 2
+     1  he  B'Mareh HaBazak Machon Eretz Hemdah -- Part 3
+     1  he  B'Mareh HaBazak Machon Eretz Hemdah -- Vol. 4
+     1  he   B'Mareh HaBazak Machon Eretz Hemdah
+     1  he  B'Mareh HaBazak Machon Eretz Hemdah -- Vol. 5
+     1  he  B'Mareh HaBazak Machon Eretz Hemdah -- Vol. 8
+     1  he  Machon Eretz Hemdah -- Vol. 10
+     1  he  Responsa Badei HaAron, Otniel, 2015
+     1  he  Warsaw, 1890
+     1  he  Königsberg, 1858
+     1  he  Warsaw, 1851
+     1  he  Binyan Tziyon, Altona, 1868
+     1  he  Debrecen, 1942
+     1  he  Chaim Shaal, Lemberg, 1886
+     1  he  Sudilkov, 1833
+     1  he  Seder HaChachamim. Oxford, 1888
+     1  he  HaElef Lekha Shlomo, Biłgoraj, 1933
+     1  he  Krakow, 1897
+     1  he  Chavot Yair, Lemberg, 1896
+     1  he  Kobetz Teshuvot HaRambam, 1859
+     1  he  Livorno, 1876
+     1  he  LaKelal VeLaPerat, Halakhot Ketzuvot, Jerusalem, 2017-2019
+     1  he  Maharach Or Zarua Responsa, Leipzig, 1860
+     1  he  Mahari Bruna, Jerusalem, 1960
+     1  he  Mahari Weil, Jerusalem, 1959
+     1  he  Mateh Levi, Frankfurt, 1891
+     1  he  Mishpetei Uziel, Jerusalem, 1995-2005
+     1  he  Maggid. Jerusalem, 2017
+     1  he  Noda BeYehuda Warsaw 1880
+     1  he  Noda Bi-Yehudah Part II; Warsaw, 1880
+     1  he  Responsa Benei Banim, Jerusalem 1981-2005
+     1  he  Pressburg, 1855-1864
+     1  he  Krakow, 1882
+     1  he  She'elot uTeshuvot Maharashdam, Lemberg, 1862
+     1  he  Rav Pealim, Jerusalem 1901-1912
+     1  he  Sheelot uTeshuvut Remah, Warsaw, 1883
+     1  he  Sefer ha-tashbetz, Lemberg, 1891
+     1  he  Vilna, 1873
+     1  he  Sheilat Yaavetz, Altona, 1738-1759
+     1  he  Warsaw 1882
+     1  he  Teshuva Me-Ahava, Part I, Prague, 1809
+     1  he  Teshuvot HaGeonim, Nathan Coronel, 1871
+     1  he  Berlin, 1887
+     1  he  Leipzig, 1858
+     1  he  Teshuvot HaRashbash, Livorno, 1742
+     1  he  R. Yosef Ibn Migash Responsa, Warsaw, 1870
+     1  he  Rivash Responsa, Vilna, 1879
+     1  he  She'elot u'Teshuvot haRosh, Vilna, 1881
+     1  he  Responsa Maharik, Warsaw 1884
+     1  he  She'elot uTeshuvot Maharil. Krakow, 1881
+     1  he  Teshuvot Maharit, Lemberg 1861
+     1  he  Teshuvot Maharshal, Lublin, 1574
+     1  he  Warsaw, 1902
+     1  he  Piotrkow, 1904
+     1  he  Satmar, 1910
+     1  he  Warsaw, 1894
+     1  he  Sheʾelot u-teshuvot Min ha-shamayim, Königsberg, 1858.
+     1  he  Warsaw, 1901
+     1  he  Budapest, 1938
+     1  he  Vienna, 1889
+     1  he  Teshuvot Rashi vol. I, New York, 1943
+     1  he  St.Petersburg, 1883
+     1  he  Vilna, 1885
+     1  he  Torat Netanel, Modiin Illit, 2009
+     1  he  Toratan shel Rishonim, Frankfurt am Main, 1881
+     1  he  Jerusalem, 2006
+     1  en  Responsa in Wartime
+     1  en  Responsa to Chaplains
+     1  en  Maharach Or Zarua Responsa digest, trans. by Noah Goldstein, Yeshiva University, 1959
+     1  en  YU Torah miTzion Beit Midrash
+     1  en  Responsa Responsa Anthology
+     1  en  Responsum of surrender, trans. Elijah Judah Schochet, 2006
+04:32:40 sin fallas: todo lo pedido quedó guardado
+04:32:40 listo en 9.1 s
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-95709003a257 Creating 
+ Container torah-app-ingest-run-95709003a257 Created 
+04:32:41 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:32:41 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:32:45 Second Temple: 52 libros × he+en = 104 cargas
+  he  Against Apion                            Kadmut haYehudim -- ed. Simhoni, Berlin 1928 -- Wikisource  [única]
+  he  Against Flaccus                          Tel Aviv, 1936  [la más común]
+  he  Allegorical Interpretation of Genesis    — sin versión en este idioma  [sin versión]
+  he  Ben Sira                                 Ben Sira, David Kahana ed. -- Wikisource   [empate: edición completa (100% de merged)]
+  he  Book of Jubilees                         Wikisource 2019  [única]
+  he  Book of Judith                           Ketuvim Achronim, Seckel Isaac Frankel. Warsaw, 1885  [empate: edición completa (104% de merged)]
+  he  Book of Tobit                            The Book of Tobit, Hebrew translation, by A. Neubauer, 1878  [única]
+  he  Concerning Noah's Work as a Planter      — sin versión en este idioma  [sin versión]
+  he  Every Good Man is Free                   Tel Aviv, 1936  [la más común]
+  he  Hypothetica                              Tel Aviv, 1936  [la más común]
+  he  Letter of Aristeas                       The Letter of Aristeas -- wikisource  [única]
+  he  Megillat Antiochus                       the Open Siddur Project  [empate: edición completa (117% de merged)]
+  he  Megillat Ta'anit                         Warsaw, 1874  [única]
+  he  On Abraham                               — sin versión en este idioma  [sin versión]
+  he  On Dreams                                — sin versión en este idioma  [sin versión]
+  he  On Drunkenness                           — sin versión en este idioma  [sin versión]
+  he  On Flight and Finding                    — sin versión en este idioma  [sin versión]
+  he  On Husbandry                             — sin versión en este idioma  [sin versión]
+  he  On Joseph                                — sin versión en este idioma  [sin versión]
+  he  On Mating with the Preliminary Studies   — sin versión en este idioma  [sin versión]
+  he  On Providence                            — sin versión en este idioma  [sin versión]
+  he  On Rewards and Punishments               — sin versión en este idioma  [sin versión]
+  he  On the Account of the World's Creation   — sin versión en este idioma  [sin versión]
+  he  On the Birth of Abel and the Sacrifices Offered by him and by his Brother Cain — sin versión en este idioma  [sin versión]
+  he  On the Change of Names                   — sin versión en este idioma  [sin versión]
+  he  On the Cherubim                          — sin versión en este idioma  [sin versión]
+  he  On the Confusion of Tongues              — sin versión en este idioma  [sin versión]
+  he  On the Contemplative Life or Suppliants  — sin versión en este idioma  [sin versión]
+  he  On the Decalogue                         — sin versión en este idioma  [sin versión]
+  he  On the Eternity of the World             — sin versión en este idioma  [sin versión]
+  he  On the Giants                            — sin versión en este idioma  [sin versión]
+  he  On the Life of Moses                     — sin versión en este idioma  [sin versión]
+  he  On the Migration of Abraham              — sin versión en este idioma  [sin versión]
+  he  On the Posterity of Cain and his Exile   — sin versión en este idioma  [sin versión]
+  he  On the Prayers and Curses Uttered by Noah when he Became Sober — sin versión en este idioma  [sin versión]
+  he  On the Special Laws                      — sin versión en este idioma  [sin versión]
+  he  On the Unchangeableness of God           — sin versión en este idioma  [sin versión]
+  he  On the Virtues                           — sin versión en este idioma  [sin versión]
+  he  Prayer of Manasseh                       Avraham Kahana 1937 - with ta'am added  [la más común]
+  he  Psalm 151                                Avraham Kahana 1937 - with ta'am added  [la más común]
+  he  Psalm 154                                Qumran composition of Ps. 154; recon. by Hanan and Esther Eshel; vocalized by Isaac Mayer   [única]
+  he  That the Worse is wont to Attack the Better — sin versión en este idioma  [sin versión]
+  he  The Antiquities of the Jews              merged  [merged: 5 versiones parciales (la mayor es 55%)]
+  he  The Book of Maccabees I                  כתובים אחרונים - יצחק זעקיל פרענקיל  [la más común]
+  he  The Book of Maccabees I (Kahana Translation) ספר המקבים  [única]
+  he  The Book of Maccabees II                 כתובים אחרונים - יצחק זעקיל פרענקיל  [la más común]
+  he  The Book of Susanna                      Leipzig, 1830, Wikisource  [única]
+  he  The Midrash of Philo                     The Midrash of Philo, by Samuel Belkin, 1989  [única]
+  he  The Testaments of the Twelve Patriarchs  Tsavaat HaShevatim -- Wikisource  [única]
+  he  The War of the Jews                      The Jewish Wars, trans. Y.N. Simhoni, Warsaw, 1923  [única]
+  he  The Wisdom of Solomon                    Chokhmat Shlomo, Warsaw 1885  [única]
+  he  Who is the Heir of Divine Things         — sin versión en este idioma  [sin versión]
+  en  Against Apion                            Against Apion, translated by William Whiston  [única]
+  en  Against Flaccus                          Loeb Classical Library, Harvard University Press, 1941  [la más común]
+  en  Allegorical Interpretation of Genesis    Loeb Classical Library, Harvard University Press, 1929  [la más común]
+  en  Ben Sira                                 Sefaria Community Translation  [la más común]
+  en  Book of Jubilees                         Sefaria Community Translation  [la más común]
+  en  Book of Judith                           Sefaria Community Translation  [la más común]
+  en  Book of Tobit                            Sefaria Community Translation  [la más común]
+  en  Concerning Noah's Work as a Planter      Loeb Classical Library, Harvard University Press, 1930  [la más común]
+  en  Every Good Man is Free                   Loeb Classical Library, Harvard University Press, 1941  [la más común]
+  en  Hypothetica                              Loeb Classical Library, Harvard University Press, 1941  [la más común]
+  en  Letter of Aristeas                       The Letter of Aristeas, The Clarendon Press, 1913  [única]
+  en  Megillat Antiochus                       Rabbi Mike Feuer, Jerusalem Anthology  [la más común]
+  en  Megillat Ta'anit                         Sefaria Community Translation  [la más común]
+  en  On Abraham                               Loeb Classical Library, Harvard University Press, 1935  [la más común]
+  en  On Dreams                                Loeb Classical Library, Harvard University Press, 1934  [la más común]
+  en  On Drunkenness                           Loeb Classical Library, Harvard University Press, 1930  [la más común]
+  en  On Flight and Finding                    Loeb Classical Library, Harvard University Press, 1934  [la más común]
+  en  On Husbandry                             Loeb Classical Library, Harvard University Press, 1930  [la más común]
+  en  On Joseph                                Loeb Classical Library, Harvard University Press, 1935  [la más común]
+  en  On Mating with the Preliminary Studies   Loeb Classical Library, Harvard University Press, 1932  [la más común]
+  en  On Providence                            Loeb Classical Library, Harvard University Press, 1941  [la más común]
+  en  On Rewards and Punishments               Loeb Classical Library, Harvard University Press, 1939  [la más común]
+  en  On the Account of the World's Creation   Loeb Classical Library, Harvard University Press, 1929  [la más común]
+  en  On the Birth of Abel and the Sacrifices Offered by him and by his Brother Cain Loeb Classical Library, Harvard University Press, 1929  [la más común]
+  en  On the Change of Names                   Loeb Classical Library, Harvard University Press, 1934  [la más común]
+  en  On the Cherubim                          Loeb Classical Library, Harvard University Press, 1929  [la más común]
+  en  On the Confusion of Tongues              Loeb Classical Library, Harvard University Press, 1932  [la más común]
+  en  On the Contemplative Life or Suppliants  Loeb Classical Library, Harvard University Press, 1941  [la más común]
+  en  On the Decalogue                         Loeb Classical Library, Harvard University Press, 1937  [la más común]
+  en  On the Eternity of the World             Loeb Classical Library, Harvard University Press, 1941  [la más común]
+  en  On the Giants                            Loeb Classical Library, Harvard University Press, 1929  [la más común]
+  en  On the Life of Moses                     Loeb Classical Library, Harvard University Press, 1935  [la más común]
+  en  On the Migration of Abraham              Loeb Classical Library, Harvard University Press, 1932  [la más común]
+  en  On the Posterity of Cain and his Exile   Loeb Classical Library, Harvard University Press, 1929  [la más común]
+  en  On the Prayers and Curses Uttered by Noah when he Became Sober Loeb Classical Library, Harvard University Press, 1930  [la más común]
+  en  On the Special Laws                      Loeb Classical Library, Harvard University Press, 1937  [la más común]
+  en  On the Unchangeableness of God           Loeb Classical Library, Harvard University Press, 1930  [la más común]
+  en  On the Virtues                           Loeb Classical Library, Harvard University Press, 1939  [la más común]
+  en  Prayer of Manasseh                       Sefaria Community Translation  [la más común]
+  en  Psalm 151                                Sefaria Community Translation  [la más común]
+  en  Psalm 154                                Translated by Hanan and Esther Eshel  [única]
+  en  That the Worse is wont to Attack the Better Loeb Classical Library, Harvard University Press, 1929  [la más común]
+  en  The Antiquities of the Jews              Sefaria Community Translation  [la más común]
+  en  The Book of Maccabees I                  Sefaria Community Translation  [la más común]
+  en  The Book of Maccabees I (Kahana Translation) Sefaria Community Translation  [la más común]
+  en  The Book of Maccabees II                 Sefaria Community Translation  [la más común]
+  en  The Book of Susanna                      Sefaria Community Translation  [la más común]
+  en  The Midrash of Philo                     Sefaria Community Translation  [la más común]
+  en  The Testaments of the Twelve Patriarchs  Testaments of the Twelve Patriarchs, R. H. Charles,1908  [única]
+  en  The War of the Jews                      The War of the Jews, translated by William Whiston  [única]
+  en  The Wisdom of Solomon                    Sefaria Community Translation  [la más común]
+  en  Who is the Heir of Divine Things         Loeb Classical Library, Harvard University Press, 1932  [la más común]
+
+Resumen de versiones elegidas:
+    29  he  (ninguna)
+    14  en  Sefaria Community Translation
+     7  en  Loeb Classical Library, Harvard University Press, 1929
+     6  en  Loeb Classical Library, Harvard University Press, 1941
+     5  en  Loeb Classical Library, Harvard University Press, 1930
+     4  en  Loeb Classical Library, Harvard University Press, 1932
+     3  he  Tel Aviv, 1936
+     3  en  Loeb Classical Library, Harvard University Press, 1935
+     3  en  Loeb Classical Library, Harvard University Press, 1934
+     2  he  Avraham Kahana 1937 - with ta'am added
+     2  he  כתובים אחרונים - יצחק זעקיל פרענקיל
+     2  en  Loeb Classical Library, Harvard University Press, 1939
+     2  en  Loeb Classical Library, Harvard University Press, 1937
+     1  he  Kadmut haYehudim -- ed. Simhoni, Berlin 1928 -- Wikisource
+     1  he  Ben Sira, David Kahana ed. -- Wikisource 
+     1  he  Wikisource 2019
+     1  he  Ketuvim Achronim, Seckel Isaac Frankel. Warsaw, 1885
+     1  he  The Book of Tobit, Hebrew translation, by A. Neubauer, 1878
+     1  he  The Letter of Aristeas -- wikisource
+     1  he  the Open Siddur Project
+     1  he  Warsaw, 1874
+     1  he  Qumran composition of Ps. 154; recon. by Hanan and Esther Eshel; vocalized by Isaac Mayer 
+     1  he  merged
+     1  he  ספר המקבים
+     1  he  Leipzig, 1830, Wikisource
+     1  he  The Midrash of Philo, by Samuel Belkin, 1989
+     1  he  Tsavaat HaShevatim -- Wikisource
+     1  he  The Jewish Wars, trans. Y.N. Simhoni, Warsaw, 1923
+     1  he  Chokhmat Shlomo, Warsaw 1885
+     1  en  Against Apion, translated by William Whiston
+     1  en  The Letter of Aristeas, The Clarendon Press, 1913
+     1  en  Rabbi Mike Feuer, Jerusalem Anthology
+     1  en  Translated by Hanan and Esther Eshel
+     1  en  Testaments of the Twelve Patriarchs, R. H. Charles,1908
+     1  en  The War of the Jews, translated by William Whiston
+04:32:45 sin fallas: todo lo pedido quedó guardado
+04:32:45 listo en 4.0 s
+ Container torah-db Running 
+ Container torah-db Waiting 
+ Container torah-db Healthy 
+ Container torah-app-ingest-run-f97402c10fd8 Creating 
+ Container torah-app-ingest-run-f97402c10fd8 Created 
+04:32:46 leyendo índice https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json
+04:32:46 índice del 2026-12-02T06:04:40Z: 19875 archivos
+04:32:47 Reference: 15 libros × he+en = 30 cargas
+  he  Ayin Zokher                              Yair Ozen, Livorno 1792  [única]
+  he  Devash LeFi                              Livorno, 1801  [única]
+  he  Hafla'ah ShebaArakhin on Sefer HeArukh   Sefer HeArukh, Lublin 1883  [la más común]
+  he  Hagahot Menachem Tzion                   Podgorze, 1905 Wikisource edition  [la más común]
+  he  Hagahot She'erit Tzion                   Podgorze, 1905 Wikisource edition  [la más común]
+  he  Kuntres Peleitat Sefarim                 Podgorze, 1905 Wikisource edition  [la más común]
+  he  Machberet Menachem                       Mahberet Menahem, London, 1854.  [única]
+  he  Midbar Kedemot                           Livorno 1792  [única]
+  he  Otzar La'azei Rashi                      Otzar Laazei Rashi, Jerusalem, 1988  [única]
+  he  Seder HaDorot                            Warsaw, 1878-1882  [única]
+  he  Sefat Yeter                              Sefer Sefat Yeter, Warsaw 1895  [única]
+  he  Sefer HaBachur                           Sefer haBahur, Isny 1542-Mantua, 1556.  [empate: edición completa (100% de merged)]
+  he  Sefer HeArukh                            Sefer HeArukh, Lublin 1883  [la más común]
+  he  Shem HaGedolim, Maarekhet Sefarim        Podgorze, 1905 Wikisource edition  [la más común]
+  he  The Jewish Spiritual Heroes              — sin versión en este idioma  [sin versión]
+  en  Ayin Zokher                              — sin versión en este idioma  [sin versión]
+  en  Devash LeFi                              Sefaria Community Translation  [la más común]
+  en  Hafla'ah ShebaArakhin on Sefer HeArukh   — sin versión en este idioma  [sin versión]
+  en  Hagahot Menachem Tzion                   — sin versión en este idioma  [sin versión]
+  en  Hagahot She'erit Tzion                   — sin versión en este idioma  [sin versión]
+  en  Kuntres Peleitat Sefarim                 — sin versión en este idioma  [sin versión]
+  en  Machberet Menachem                       Sefaria Community Translation  [la más común]
+  en  Midbar Kedemot                           Sefaria Community Translation  [la más común]
+  en  Otzar La'azei Rashi                      — sin versión en este idioma  [sin versión]
+  en  Seder HaDorot                            Sefaria Community Translation  [la más común]
+  en  Sefat Yeter                              — sin versión en este idioma  [sin versión]
+  en  Sefer HaBachur                           Sefaria Community Translation  [la más común]
+  en  Sefer HeArukh                            Sefaria Community Translation  [la más común]
+  en  Shem HaGedolim, Maarekhet Sefarim        — sin versión en este idioma  [sin versión]
+  en  The Jewish Spiritual Heroes              The Jewish spiritual heroes, by Gershom Bader. New York, N.Y. 1940  [única]
+
+Resumen de versiones elegidas:
+     8  en  (ninguna)
+     6  en  Sefaria Community Translation
+     4  he  Podgorze, 1905 Wikisource edition
+     2  he  Sefer HeArukh, Lublin 1883
+     1  he  Yair Ozen, Livorno 1792
+     1  he  Livorno, 1801
+     1  he  Mahberet Menahem, London, 1854.
+     1  he  Livorno 1792
+     1  he  Otzar Laazei Rashi, Jerusalem, 1988
+     1  he  Warsaw, 1878-1882
+     1  he  Sefer Sefat Yeter, Warsaw 1895
+     1  he  Sefer haBahur, Isny 1542-Mantua, 1556.
+     1  he  (ninguna)
+     1  en  The Jewish spiritual heroes, by Gershom Bader. New York, N.Y. 1940
+04:32:47 sin fallas: todo lo pedido quedó guardado
+04:32:47 listo en 1.2 s
