@@ -1,0 +1,91 @@
+diff -ruN a/README.md b/README.md
+--- a/README.md	2026-12-19 10:36:51.818683450 -0300
++++ b/README.md	2026-12-19 10:36:51.000000000 -0300
+@@ -71,6 +71,8 @@
+ - Cada libro se guarda completo o no se guarda (una transacción por libro).
+ - `sefaria_import` registra cada libro e idioma (`done`, `failed`, `missing`). Repetir el comando salta lo cargado
+   y reintenta lo que falló. `--force` recarga todo; `--only "Título;Título"` carga solo esos libros.
++- `--with-commentary --match "regex"` carga comentarios elegidos por título, p.ej.
++  `sefaria:bulk Mishnah --with-commentary --match "^Bartenura on "`.
+ - En el Talmud, `address[1]` es la cara de la hoja: 3 = 2a, 4 = 2b; `ref` ya viene como `Berakhot 2a:1`.
+ - En textos con secciones con nombre (Introducción…), la sección va en la columna `node`.
+ - Consultas 14 a 17 de `db/queries.sql`: avance, fallas y ejemplos de Mishná y Talmud.
+diff -ruN a/src/cli.ts b/src/cli.ts
+--- a/src/cli.ts	2026-12-19 10:36:51.818653466 -0300
++++ b/src/cli.ts	2026-12-19 10:36:16.000000000 -0300
+@@ -14,7 +14,7 @@
+  *
+  * Carga por sección desde la exportación oficial de Sefaria (recomendado para volúmenes grandes):
+  *   sefaria:sections                       Lista las secciones y cuántos libros tiene cada una
+- *   sefaria:bulk <sección> [--dry-run] [--force] [--with-commentary] [--only "Título"]
++ *   sefaria:bulk <sección> [--dry-run] [--force] [--with-commentary] [--only "Título;Título"] [--match "regex"]
+  *                                          p.ej.  sefaria:bulk Mishnah   ·   sefaria:bulk "Talmud/Bavli"
+  *
+  * Fechas en formato YYYY-MM-DD. Si no se indican: desde hoy hasta 365 días después.
+@@ -95,6 +95,7 @@
+         force: 'force' in opt,
+         withCommentary: 'with-commentary' in opt,
+         only: opt.only ? opt.only.split(';').map((s) => s.trim()) : undefined,
++        match: opt.match || undefined,
+       });
+       break;
+     case 'parashot':
+diff -ruN a/src/config.ts b/src/config.ts
+--- a/src/config.ts	2026-12-19 10:36:51.818643788 -0300
++++ b/src/config.ts	2026-12-19 10:36:16.000000000 -0300
+@@ -52,6 +52,12 @@
+     languages: env('SEFARIA_EXPORT_LANGS', 'he,en')!.split(',').map((s) => s.trim()).filter((s): s is 'he' | 'en' => s === 'he' || s === 'en'),
+     /** Versiones preferidas, en orden; separadas por ';'. Si un libro no tiene ninguna, se usa la más común de la sección. */
+     prefer: splitVersions(env('SEFARIA_EXPORT_PREFER', [
++      // Comentarios sobre la Torá (inglés): Chavel (Ramban), Strickman (Ibn Ezra), Metsudah (Rashí),
++      // Munk (Or HaJaim y Sforno). El orden importa: Chavel/Strickman antes que Munk.
++      'Commentary on the Torah by Ramban Nachmanides. Translated and annotated by Charles B. Chavel. New York, Shilo Pub. House, 1971-1976',
++      "Ibn Ezra's commentary on the Pentateuch, tran. and annot. by H. Norman Strickman and Arthur M. Silver. Menorah Pub., 1988-2004",
++      'Rashi Chumash, Metsudah Publications, 2009',
++      'Or Hachayim, trans. Eliyahu Munk', 'Eliyahu Munk, HaChut Hameshulash',
+       // Tanaj: las mismas versiones que la Torá ya cargada (texto masorético con te'amim + JPS)
+       'Miqra according to the Masorah', 'THE JPS TANAKH Gender-Sensitive Edition',
+       // Kitzur Shulján Aruj (antes que Torat Emet 357, que también lo tiene)
+@@ -72,6 +78,8 @@
+       'Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007',
+       // Kitzur Shulján Aruj: traducción Metsudah
+       'Kitzur Shulchan Aruch, trans. Rabbi Avrohom Davis, Metsudah Pub., 1996',
++      // Ediciones vocalizadas de Sefaria (Ramban, Sforno, Or HaJaim y otras obras)
++      'Sefaria Vocalized Edition',
+     ].join(';'))!),
+   },
+   location: {
+diff -ruN a/src/sefaria/bulk.ts b/src/sefaria/bulk.ts
+--- a/src/sefaria/bulk.ts	2026-12-19 10:36:51.818600495 -0300
++++ b/src/sefaria/bulk.ts	2026-12-19 10:36:16.000000000 -0300
+@@ -150,14 +150,19 @@
+   alternatives: BookEntry[];
+ };
+ 
+-export async function planSection(section: string, opts: { withCommentary?: boolean; only?: string[] } = {}): Promise<Plan[]> {
++export async function planSection(
++  section: string,
++  opts: { withCommentary?: boolean; only?: string[]; match?: string } = {},
++): Promise<Plan[]> {
+   const index = await loadIndex();
+   const prefix = section.split('/').map((s) => s.trim()).filter(Boolean);
++  const titleFilter = opts.match ? new RegExp(opts.match) : undefined;
+   const inSection = index.books.filter(
+     (b) =>
+       prefix.every((p, i) => b.categories[i] === p) &&
+       (opts.withCommentary || !b.categories.slice(prefix.length).some((c) => COMMENTARY.test(c))) &&
+-      (!opts.only?.length || opts.only.includes(b.title)),
++      (!opts.only?.length || opts.only.includes(b.title)) &&
++      (!titleFilter || titleFilter.test(b.title)),
+   );
+   if (!inSection.length) throw new Error(`La sección "${section}" no tiene libros. Usa sefaria:sections para ver los nombres.`);
+ 
+@@ -275,7 +280,7 @@
+ 
+ export async function ingestSection(
+   section: string,
+-  opts: { dryRun?: boolean; force?: boolean; withCommentary?: boolean; only?: string[] } = {},
++  opts: { dryRun?: boolean; force?: boolean; withCommentary?: boolean; only?: string[]; match?: string } = {},
+ ) {
+   const plans = await planSection(section, opts);
+   const titles = new Set(plans.map((p) => p.title)).size;

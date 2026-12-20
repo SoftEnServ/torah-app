@@ -14,8 +14,11 @@
  *
  * Carga por sección desde la exportación oficial de Sefaria (recomendado para volúmenes grandes):
  *   sefaria:sections                       Lista las secciones y cuántos libros tiene cada una
- *   sefaria:bulk <sección> [--dry-run] [--force] [--with-commentary] [--only "Título"]
+ *   sefaria:bulk <sección> [--dry-run] [--force] [--with-commentary] [--only "Título;Título"] [--match "regex"]
  *                                          p.ej.  sefaria:bulk Mishnah   ·   sefaria:bulk "Talmud/Bavli"
+ *   sefaria:connections [--all] [--force]  Conexiones entre textos (por defecto, solo entre libros cargados)
+ *   sefaria:structure [--force]            Estructura de los libros cargados (parashot, perakim, nombres)
+ *   sefaria:update [--dry-run]             Actualización mensual: recarga solo los archivos que cambiaron
  *
  * Fechas en formato YYYY-MM-DD. Si no se indican: desde hoy hasta 365 días después.
  */
@@ -25,11 +28,14 @@ import { ingestSefariaIndex } from './sefaria/index.js';
 import { ingestBooks, ingestLinks, TORAH_BOOKS } from './sefaria/texts.js';
 import { ingestSefariaCalendar } from './sefaria/calendar.js';
 import { ingestSection, listSections } from './sefaria/bulk.js';
+import { ingestConnections } from './sefaria/connections.js';
+import { ingestStructure } from './sefaria/structure.js';
+import { updateFromExport } from './sefaria/update.js';
 import { ingestHebcalEvents, ingestHebrewDates, ingestZmanim, ingestLeyning, seedParashot } from './hebcal/index.js';
 import { isoDate } from './util/dates.js';
 import { recordFailure, reportFailures } from './failures.js';
 
-const FLAGS = new Set(['dry-run', 'force', 'with-commentary']);
+const FLAGS = new Set(['dry-run', 'force', 'with-commentary', 'all']);
 
 function parseArgs(argv: string[]) {
   const pos: string[] = [];
@@ -95,7 +101,17 @@ async function main() {
         force: 'force' in opt,
         withCommentary: 'with-commentary' in opt,
         only: opt.only ? opt.only.split(';').map((s) => s.trim()) : undefined,
+        match: opt.match || undefined,
       });
+      break;
+    case 'sefaria:connections':
+      await ingestConnections({ all: 'all' in opt, force: 'force' in opt });
+      break;
+    case 'sefaria:structure':
+      await ingestStructure({ force: 'force' in opt });
+      break;
+    case 'sefaria:update':
+      await updateFromExport({ dryRun: 'dry-run' in opt });
       break;
     case 'parashot':
       await seedParashot();
@@ -112,7 +128,7 @@ async function main() {
     case 'help':
     case '--help':
       console.log(
-        'Uso: docker compose run --rm ingest <sefaria:index | sefaria:texts | sefaria:links | sefaria:calendar | sefaria:sections | sefaria:bulk | hebcal | parashot | all> [opciones]',
+        'Uso: docker compose run --rm ingest <sefaria:index | sefaria:texts | sefaria:links | sefaria:calendar | sefaria:sections | sefaria:bulk | sefaria:connections | sefaria:structure | sefaria:update | hebcal | parashot | all> [opciones]',
       );
       return;
     default:

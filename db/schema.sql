@@ -49,7 +49,9 @@ CREATE TABLE sefaria_book (
     lengths           integer[],                 -- de schema.lengths / shape
     authors           jsonb,                     -- [{en,he,slug}]
     comp_date         jsonb,
-    raw_index         jsonb,                     -- RawIndexJSON completo
+    raw_index         jsonb,                     -- RawIndexJSON / schema completo
+    he_section_names  text[],                    -- ['פרק','פסוק']
+    schema_loaded_at  timestamptz,               -- cuándo se cargó la estructura (sefaria:structure)
     updated_at        timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX sefaria_book_categories ON sefaria_book USING gin (categories);
@@ -173,6 +175,71 @@ CREATE TABLE sefaria_lexicon_entry (
     UNIQUE (parent_lexicon, headword, strong_number)
 );
 
+-- ---------------------------------------------------------------------
+-- Conexiones y estructura (comandos sefaria:connections y sefaria:structure)
+-- ---------------------------------------------------------------------
+-- 8a. Conexiones de la exportación (links/linksN.csv): una fila por vínculo entre dos referencias.
+--    start/end son posiciones comparables con sefaria_segment.address (2a = 3 en el Talmud);
+--    NULL = el vínculo apunta al libro o sección completos, o la referencia no se pudo interpretar.
+CREATE TABLE text_link (
+    id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    source_file text   NOT NULL,                 -- 'links/links3.csv'
+    link_type   text,                            -- commentary, quotation, reference, midrash, targum…
+    ref1        text   NOT NULL,
+    book1       text   NOT NULL,
+    node1       text   NOT NULL DEFAULT '',
+    start1      integer[],
+    end1        integer[],
+    category1   text,
+    ref2        text   NOT NULL,
+    book2       text   NOT NULL,
+    node2       text   NOT NULL DEFAULT '',
+    start2      integer[],
+    end2        integer[],
+    category2   text
+);
+CREATE INDEX text_link_side1 ON text_link (book1, node1, start1);
+CREATE INDEX text_link_side2 ON text_link (book2, node2, start2);
+CREATE INDEX text_link_file  ON text_link (source_file);
+
+-- 8b. Control de la carga de conexiones: un registro por archivo CSV.
+CREATE TABLE text_link_import (
+    source_file  text PRIMARY KEY,
+    status       text NOT NULL CHECK (status IN ('done','failed')),
+    rows_read    integer,
+    rows_kept    integer,                        -- según el filtro (por defecto: ambos libros cargados)
+    rows_unparsed integer,                       -- referencias que no se pudieron convertir en posiciones
+    only_loaded  boolean NOT NULL DEFAULT true,
+    error        text,
+    updated_at   timestamptz NOT NULL DEFAULT now()
+);
+
+-- 8c. Divisiones alternativas: parashot de la Torá, perakim del Talmud, etc.
+CREATE TABLE sefaria_alt_section (
+    book_title   text     NOT NULL,
+    struct_name  text     NOT NULL,              -- 'Parasha', 'Chapters', …
+    seq          integer  NOT NULL,              -- orden dentro de la estructura
+    title_en     text,
+    title_he     text,
+    whole_ref    text,
+    node         text     NOT NULL DEFAULT '',
+    start_addr   integer[],
+    end_addr     integer[],
+    sub_refs     text[],                         -- p.ej. las aliyot de cada parashá
+    raw          jsonb,
+    PRIMARY KEY (book_title, struct_name, seq)
+);
+CREATE INDEX sefaria_alt_section_lookup ON sefaria_alt_section (book_title, node, start_addr);
+
+-- 8d. ¿Está la posición addr dentro del rango [s, e]? Compara por prefijo, así un rango a nivel de
+--    versículo ({1,1}) incluye sus comentarios ({1,1,1}, {1,1,2}…) y un capítulo ({1}) incluye sus
+--    versículos. s NULL = el libro o sección completos.
+CREATE OR REPLACE FUNCTION addr_in(addr integer[], s integer[], e integer[]) RETURNS boolean
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+  SELECT s IS NULL
+      OR (addr[1:cardinality(s)] >= s AND addr[1:cardinality(e)] <= e)
+$$;
+
 -- =====================================================================
 -- HEBCAL
 -- =====================================================================
@@ -293,3 +360,60 @@ CREATE VIEW v_hoy AS
 SELECT e.geonameid, e.event_date, e.event_time, e.category, e.title, e.hebrew, e.hdate
 FROM hebcal_event e
 WHERE e.event_date = current_date;
+
+-- =====================================================================
+-- Búsqueda sin niqud ni te'amim (igual que la migración 005)
+-- =====================================================================
+SET search_path TO torah, public;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
+-- Texto normalizado para buscar:
+--   - quita niqud y te'amim (U+0591–U+05C7), geresh/gershayim y apóstrofos (ר״ת → רת);
+--   - maqaf, paseq, sof pasuq, marcas {פ}/{ס} y puntuación → espacio;
+--   - minúsculas (para el inglés) y espacios simples.
+-- Sirve igual para el texto guardado y para lo que escribe el usuario.
+CREATE OR REPLACE FUNCTION he_plain(t text) RETURNS text
+LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+  SELECT btrim(regexp_replace(
+           regexp_replace(
+             regexp_replace(
+               regexp_replace(
+                 regexp_replace(lower(t), '[\u0591-\u05BD\u05BF-\u05C7]', '', 'g'),  -- niqud y te'amim (no el maqaf)
+               '[\u05F3\u05F4''"’‘“”]', '', 'g'),                                     -- geresh, gershayim, comillas
+             '\{[^}]*\}', ' ', 'g'),                                                  -- {פ} {ס}
+           '[^0-9a-z\u00C0-\u024F\u05D0-\u05EA]+', ' ', 'g'),                          -- maqaf, paseq, puntuación → espacio
+         '\s+', ' ', 'g'))
+$$;
+
+ALTER TABLE sefaria_segment
+  ADD COLUMN IF NOT EXISTS content_plain text GENERATED ALWAYS AS (torah.he_plain(content)) STORED;
+
+CREATE INDEX IF NOT EXISTS sefaria_segment_plain_trgm ON sefaria_segment USING gin (content_plain gin_trgm_ops);
+
+-- Búsqueda lista para usar:
+--   SELECT * FROM torah.search('בראשית ברא');                       -- en todo
+--   SELECT * FROM torah.search('אור', lang => 'he', whole_word => true);
+--   SELECT * FROM torah.search('light', book => 'Genesis');
+CREATE OR REPLACE FUNCTION search(q text, lang text DEFAULT NULL, book text DEFAULT NULL,
+                                  whole_word boolean DEFAULT false, lim integer DEFAULT 50)
+RETURNS TABLE (ref text, language text, book_title text, content text)
+LANGUAGE sql STABLE AS $$
+  SELECT s.ref, v.language, v.book_title, s.content
+  FROM torah.sefaria_segment s
+  JOIN torah.sefaria_version v ON v.id = s.version_id
+  -- Primero el filtro que usa el índice (subcadena); la palabra completa se verifica después.
+  WHERE torah.he_plain(q) <> ''
+    AND s.content_plain LIKE '%' || replace(replace(torah.he_plain(q), '%', ''), '_', '') || '%'
+    AND (NOT whole_word OR ' ' || s.content_plain || ' ' LIKE '% ' || replace(replace(torah.he_plain(q), '%', ''), '_', '') || ' %')
+    AND (lang IS NULL OR v.language = lang)
+    AND (book IS NULL OR v.book_title = book)
+  ORDER BY v.book_title, s.node, s.address, v.language DESC
+  LIMIT lim
+$$;
+
+-- =====================================================================
+-- Huellas para la actualización mensual (igual que la migración 006)
+-- =====================================================================
+ALTER TABLE sefaria_import   ADD COLUMN IF NOT EXISTS remote_etag text;
+ALTER TABLE text_link_import ADD COLUMN IF NOT EXISTS remote_etag text;
+ALTER TABLE sefaria_book     ADD COLUMN IF NOT EXISTS schema_etag text;

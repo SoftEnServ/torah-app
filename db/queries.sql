@@ -135,3 +135,65 @@ SELECT s.ref, v.language, s.content
 FROM sefaria_segment s JOIN sefaria_version v ON v.id = s.version_id
 WHERE v.book_title = 'Mishnah Berakhot' AND s.address[1] = 1
 ORDER BY s.address, v.language DESC;
+
+-- 18. Conexiones de un versículo (en ambos sentidos), agrupadas por tipo y libro
+--     torah.addr_in compara por prefijo: incluye conexiones a todo el capítulo o a un rango.
+WITH v(libro, pos) AS (VALUES ('Genesis', '{1,1}'::int[]))
+SELECT l.link_type, otro_libro, count(*) AS conexiones
+FROM v, LATERAL (
+  SELECT link_type, book2 AS otro_libro FROM text_link
+   WHERE book1 = v.libro AND node1 = '' AND addr_in(v.pos, start1, end1)
+  UNION ALL
+  SELECT link_type, book1 FROM text_link
+   WHERE book2 = v.libro AND node2 = '' AND addr_in(v.pos, start2, end2)
+) l
+GROUP BY 1, 2 ORDER BY 3 DESC;
+
+-- 19. Comentarios de un versículo con su texto (p.ej. Rashí, Ramban… sobre Génesis 1:1)
+WITH v(libro, pos) AS (VALUES ('Genesis', '{1,1}'::int[])),
+c AS (
+  SELECT book2 AS libro, node2 AS node, start2 AS s, end2 AS e FROM text_link, v
+   WHERE link_type = 'commentary' AND book1 = v.libro AND node1 = '' AND addr_in(v.pos, start1, end1)
+  UNION
+  SELECT book1, node1, start1, end1 FROM text_link, v
+   WHERE link_type = 'commentary' AND book2 = v.libro AND node2 = '' AND addr_in(v.pos, start2, end2)
+)
+SELECT ref, language, texto FROM (
+  -- DISTINCT: un mismo comentario puede estar enlazado varias veces (al versículo y al capítulo)
+  SELECT DISTINCT c.libro, s.address, s.ref, sv.language, left(s.content, 120) AS texto
+  FROM c
+  JOIN sefaria_version sv ON sv.book_title = c.libro
+  JOIN sefaria_segment s ON s.version_id = sv.id AND s.node = c.node AND addr_in(s.address, c.s, c.e)
+) t
+ORDER BY libro, address, language DESC;
+
+-- 20. Parashot de un libro con sus aliyot
+SELECT seq, title_en, title_he, whole_ref, sub_refs AS aliyot
+FROM sefaria_alt_section WHERE book_title = 'Genesis' AND struct_name = 'Parasha' ORDER BY seq;
+
+-- 21. ¿En qué parashá / perek está una posición?
+SELECT book_title, struct_name, title_en, title_he, whole_ref
+FROM sefaria_alt_section
+WHERE (book_title, node) = ('Berakhot', '') AND addr_in('{10,5}', start_addr, end_addr);   -- 10 = 5b
+
+-- 22. Avance de la carga de conexiones y de estructura
+SELECT source_file, status, rows_read, rows_kept, rows_unparsed, left(error, 60) AS error
+FROM text_link_import ORDER BY length(source_file), source_file;
+SELECT count(*) FILTER (WHERE schema_loaded_at IS NOT NULL) AS con_estructura,
+       count(*) FILTER (WHERE schema_loaded_at IS NULL)     AS sin_estructura
+FROM sefaria_book b WHERE EXISTS (SELECT 1 FROM sefaria_version v WHERE v.book_title = b.title);
+
+-- 23. Búsqueda sin niqud ni te'amim (migración 005)
+--     La consulta puede escribirse con o sin vocales; el maqaf cuenta como espacio.
+SELECT * FROM search('בראשית ברא');                               -- en todo
+SELECT * FROM search('אור', lang => 'he', whole_word => true);    -- palabra completa (no trae לאור)
+SELECT * FROM search('light', book => 'Genesis', lim => 10);      -- en un libro, en inglés
+SELECT he_plain('וַֽיְהִי־עֶ֥רֶב');                                -- ver cómo queda un texto normalizado
+
+-- 24. Estado de las huellas para la actualización mensual (migración 006)
+SELECT 'textos' AS que, count(*) FILTER (WHERE remote_etag IS NOT NULL) AS con_huella, count(*) AS total
+FROM sefaria_import WHERE status = 'done'
+UNION ALL
+SELECT 'estructura', count(*) FILTER (WHERE schema_etag IS NOT NULL), count(*) FROM sefaria_book WHERE schema_loaded_at IS NOT NULL
+UNION ALL
+SELECT 'conexiones', count(*) FILTER (WHERE remote_etag IS NOT NULL), count(*) FROM text_link_import WHERE status = 'done';

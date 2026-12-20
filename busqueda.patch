@@ -1,0 +1,149 @@
+diff -ruN a/README.md b/README.md
+--- a/README.md	2026-12-20 11:57:01.732209077 -0300
++++ b/README.md	2026-12-20 11:56:49.000000000 -0300
+@@ -90,6 +90,13 @@
+ - `torah.addr_in(posición, inicio, fin)` dice si una posición cae dentro de un rango (por prefijo:
+   un rango de versículo incluye sus comentarios). Ver consultas 18 a 22 de `db/queries.sql`.
+ 
++### Búsqueda sin niqud
++
++`torah.search(q, lang, book, whole_word, lim)` busca en todos los textos ignorando niqud, te'amim, maqaf y
++puntuación; la consulta puede escribirse con o sin vocales. Usa un índice de trigramas (`pg_trgm`), así que es
++rápida en millones de segmentos; búsquedas de 1 o 2 letras no aprovechan el índice y son más lentas.
++`torah.he_plain(texto)` muestra cómo queda un texto normalizado. Ver consulta 23 de `db/queries.sql`.
++
+ **Base existente:** aplica una sola vez cada migración que no tengas, en orden:
+ `docker compose exec -T db psql -U torah -d torah < db/migrations/00N_….sql` (002, 003, 004…).
+ 
+diff -ruN a/db/migrations/005_busqueda.sql b/db/migrations/005_busqueda.sql
+--- a/db/migrations/005_busqueda.sql	1969-12-31 21:00:00.000000000 -0300
++++ b/db/migrations/005_busqueda.sql	2026-12-20 11:56:21.000000000 -0300
+@@ -0,0 +1,57 @@
++-- =====================================================================
++-- Migración 005 · Búsqueda sin niqud ni te'amim
++-- Aplicar UNA vez sobre una base existente (tarda varios minutos: recalcula ~2 millones de segmentos
++-- y construye el índice; mientras corre, sefaria_segment queda bloqueada para escritura):
++--   docker compose exec -T db psql -U torah -d torah < db/migrations/005_busqueda.sql
++-- (Una base nueva ya la trae incluida en db/schema.sql.)
++-- =====================================================================
++BEGIN;
++SET search_path TO torah, public;
++
++CREATE EXTENSION IF NOT EXISTS pg_trgm;
++
++-- Texto normalizado para buscar:
++--   - quita niqud y te'amim (U+0591–U+05C7), geresh/gershayim y apóstrofos (ר״ת → רת);
++--   - maqaf, paseq, sof pasuq, marcas {פ}/{ס} y puntuación → espacio;
++--   - minúsculas (para el inglés) y espacios simples.
++-- Sirve igual para el texto guardado y para lo que escribe el usuario.
++CREATE OR REPLACE FUNCTION he_plain(t text) RETURNS text
++LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
++  SELECT btrim(regexp_replace(
++           regexp_replace(
++             regexp_replace(
++               regexp_replace(
++                 regexp_replace(lower(t), '[\u0591-\u05BD\u05BF-\u05C7]', '', 'g'),  -- niqud y te'amim (no el maqaf)
++               '[\u05F3\u05F4''"’‘“”]', '', 'g'),                                     -- geresh, gershayim, comillas
++             '\{[^}]*\}', ' ', 'g'),                                                  -- {פ} {ס}
++           '[^0-9a-z\u00C0-\u024F\u05D0-\u05EA]+', ' ', 'g'),                          -- maqaf, paseq, puntuación → espacio
++         '\s+', ' ', 'g'))
++$$;
++
++ALTER TABLE sefaria_segment
++  ADD COLUMN IF NOT EXISTS content_plain text GENERATED ALWAYS AS (torah.he_plain(content)) STORED;
++
++CREATE INDEX IF NOT EXISTS sefaria_segment_plain_trgm ON sefaria_segment USING gin (content_plain gin_trgm_ops);
++
++-- Búsqueda lista para usar:
++--   SELECT * FROM torah.search('בראשית ברא');                       -- en todo
++--   SELECT * FROM torah.search('אור', lang => 'he', whole_word => true);
++--   SELECT * FROM torah.search('light', book => 'Genesis');
++CREATE OR REPLACE FUNCTION search(q text, lang text DEFAULT NULL, book text DEFAULT NULL,
++                                  whole_word boolean DEFAULT false, lim integer DEFAULT 50)
++RETURNS TABLE (ref text, language text, book_title text, content text)
++LANGUAGE sql STABLE AS $$
++  SELECT s.ref, v.language, v.book_title, s.content
++  FROM torah.sefaria_segment s
++  JOIN torah.sefaria_version v ON v.id = s.version_id
++  -- Primero el filtro que usa el índice (subcadena); la palabra completa se verifica después.
++  WHERE torah.he_plain(q) <> ''
++    AND s.content_plain LIKE '%' || replace(replace(torah.he_plain(q), '%', ''), '_', '') || '%'
++    AND (NOT whole_word OR ' ' || s.content_plain || ' ' LIKE '% ' || replace(replace(torah.he_plain(q), '%', ''), '_', '') || ' %')
++    AND (lang IS NULL OR v.language = lang)
++    AND (book IS NULL OR v.book_title = book)
++  ORDER BY v.book_title, s.node, s.address, v.language DESC
++  LIMIT lim
++$$;
++
++COMMIT;
+diff -ruN a/db/queries.sql b/db/queries.sql
+--- a/db/queries.sql	2026-12-20 11:57:01.731915216 -0300
++++ b/db/queries.sql	2026-12-20 11:56:49.000000000 -0300
+@@ -182,3 +182,10 @@
+ SELECT count(*) FILTER (WHERE schema_loaded_at IS NOT NULL) AS con_estructura,
+        count(*) FILTER (WHERE schema_loaded_at IS NULL)     AS sin_estructura
+ FROM sefaria_book b WHERE EXISTS (SELECT 1 FROM sefaria_version v WHERE v.book_title = b.title);
++
++-- 23. Búsqueda sin niqud ni te'amim (migración 005)
++--     La consulta puede escribirse con o sin vocales; el maqaf cuenta como espacio.
++SELECT * FROM search('בראשית ברא');                               -- en todo
++SELECT * FROM search('אור', lang => 'he', whole_word => true);    -- palabra completa (no trae לאור)
++SELECT * FROM search('light', book => 'Genesis', lim => 10);      -- en un libro, en inglés
++SELECT he_plain('וַֽיְהִי־עֶ֥רֶב');                                -- ver cómo queda un texto normalizado
+diff -ruN a/db/schema.sql b/db/schema.sql
+--- a/db/schema.sql	2026-12-20 11:57:01.731841442 -0300
++++ b/db/schema.sql	2026-12-20 11:56:21.000000000 -0300
+@@ -360,3 +360,53 @@
+ SELECT e.geonameid, e.event_date, e.event_time, e.category, e.title, e.hebrew, e.hdate
+ FROM hebcal_event e
+ WHERE e.event_date = current_date;
++
++-- =====================================================================
++-- Búsqueda sin niqud ni te'amim (igual que la migración 005)
++-- =====================================================================
++SET search_path TO torah, public;
++CREATE EXTENSION IF NOT EXISTS pg_trgm;
++
++-- Texto normalizado para buscar:
++--   - quita niqud y te'amim (U+0591–U+05C7), geresh/gershayim y apóstrofos (ר״ת → רת);
++--   - maqaf, paseq, sof pasuq, marcas {פ}/{ס} y puntuación → espacio;
++--   - minúsculas (para el inglés) y espacios simples.
++-- Sirve igual para el texto guardado y para lo que escribe el usuario.
++CREATE OR REPLACE FUNCTION he_plain(t text) RETURNS text
++LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
++  SELECT btrim(regexp_replace(
++           regexp_replace(
++             regexp_replace(
++               regexp_replace(
++                 regexp_replace(lower(t), '[\u0591-\u05BD\u05BF-\u05C7]', '', 'g'),  -- niqud y te'amim (no el maqaf)
++               '[\u05F3\u05F4''"’‘“”]', '', 'g'),                                     -- geresh, gershayim, comillas
++             '\{[^}]*\}', ' ', 'g'),                                                  -- {פ} {ס}
++           '[^0-9a-z\u00C0-\u024F\u05D0-\u05EA]+', ' ', 'g'),                          -- maqaf, paseq, puntuación → espacio
++         '\s+', ' ', 'g'))
++$$;
++
++ALTER TABLE sefaria_segment
++  ADD COLUMN IF NOT EXISTS content_plain text GENERATED ALWAYS AS (torah.he_plain(content)) STORED;
++
++CREATE INDEX IF NOT EXISTS sefaria_segment_plain_trgm ON sefaria_segment USING gin (content_plain gin_trgm_ops);
++
++-- Búsqueda lista para usar:
++--   SELECT * FROM torah.search('בראשית ברא');                       -- en todo
++--   SELECT * FROM torah.search('אור', lang => 'he', whole_word => true);
++--   SELECT * FROM torah.search('light', book => 'Genesis');
++CREATE OR REPLACE FUNCTION search(q text, lang text DEFAULT NULL, book text DEFAULT NULL,
++                                  whole_word boolean DEFAULT false, lim integer DEFAULT 50)
++RETURNS TABLE (ref text, language text, book_title text, content text)
++LANGUAGE sql STABLE AS $$
++  SELECT s.ref, v.language, v.book_title, s.content
++  FROM torah.sefaria_segment s
++  JOIN torah.sefaria_version v ON v.id = s.version_id
++  -- Primero el filtro que usa el índice (subcadena); la palabra completa se verifica después.
++  WHERE torah.he_plain(q) <> ''
++    AND s.content_plain LIKE '%' || replace(replace(torah.he_plain(q), '%', ''), '_', '') || '%'
++    AND (NOT whole_word OR ' ' || s.content_plain || ' ' LIKE '% ' || replace(replace(torah.he_plain(q), '%', ''), '_', '') || ' %')
++    AND (lang IS NULL OR v.language = lang)
++    AND (book IS NULL OR v.book_title = book)
++  ORDER BY v.book_title, s.node, s.address, v.language DESC
++  LIMIT lim
++$$;

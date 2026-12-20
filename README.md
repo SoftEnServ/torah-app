@@ -71,12 +71,52 @@ Orden sugerido: `Mishnah`, `Talmud/Bavli`, `Talmud/Yerushalmi`, `Tosefta`, `Midr
 - Cada libro se guarda completo o no se guarda (una transacción por libro).
 - `sefaria_import` registra cada libro e idioma (`done`, `failed`, `missing`). Repetir el comando salta lo cargado
   y reintenta lo que falló. `--force` recarga todo; `--only "Título;Título"` carga solo esos libros.
+- `--with-commentary --match "regex"` carga comentarios elegidos por título, p.ej.
+  `sefaria:bulk Mishnah --with-commentary --match "^Bartenura on "`.
 - En el Talmud, `address[1]` es la cara de la hoja: 3 = 2a, 4 = 2b; `ref` ya viene como `Berakhot 2a:1`.
 - En textos con secciones con nombre (Introducción…), la sección va en la columna `node`.
 - Consultas 14 a 17 de `db/queries.sql`: avance, fallas y ejemplos de Mishná y Talmud.
 
-**Base existente:** antes de la primera carga por sección, aplica la migración una sola vez:
-`docker compose exec -T db psql -U torah -d torah < db/migrations/002_carga_por_seccion.sql`
+### Conexiones entre textos y estructura de los libros
+
+```bash
+docker compose run --rm ingest sefaria:structure          # parashot, perakim, nombres en hebreo… de los libros cargados
+docker compose run -d --name torah-links ingest sefaria:connections   # ~700 MB de CSV; en segundo plano
+```
+
+- `sefaria:connections` guarda solo las conexiones cuyos dos libros están cargados (lo que la app puede mostrar).
+  `--all` las guarda todas. Si después cargas más libros, repite con `--force`.
+- `sefaria:structure` procesa los libros con texto que aún no tienen estructura; `--force` los rehace.
+- `torah.addr_in(posición, inicio, fin)` dice si una posición cae dentro de un rango (por prefijo:
+  un rango de versículo incluye sus comentarios). Ver consultas 18 a 22 de `db/queries.sql`.
+
+### Actualización mensual
+
+Sefaria regenera su exportación el día 2 de cada mes. `sefaria:update` compara la huella (ETag) de cada
+archivo ya cargado con la actual, sin descargarlo, y vuelve a cargar solo lo que cambió: textos, estructura y
+conexiones (incluidos archivos de conexiones nuevos o eliminados).
+
+```bash
+docker compose run --rm ingest sefaria:update --dry-run   # qué cambiaría, sin tocar nada
+docker compose run --rm ingest sefaria:update
+```
+
+- **Primera vez:** lo cargado antes de la migración 006 no tiene huella; la primera ejecución solo la registra
+  (línea base). Hazlo antes del día 2 del mes siguiente a tu carga, para que la línea base corresponda a la
+  misma exportación de la que cargaste.
+- Si un archivo nuevo viene vacío o ya no existe, se conserva lo cargado y se informa.
+- Libros que Sefaria agregue después no se incorporan solos: repite `sefaria:bulk` de esa sección
+  (salta lo ya cargado). Si cargas libros nuevos, repite `sefaria:connections --force` para sus conexiones.
+
+### Búsqueda sin niqud
+
+`torah.search(q, lang, book, whole_word, lim)` busca en todos los textos ignorando niqud, te'amim, maqaf y
+puntuación; la consulta puede escribirse con o sin vocales. Usa un índice de trigramas (`pg_trgm`), así que es
+rápida en millones de segmentos; búsquedas de 1 o 2 letras no aprovechan el índice y son más lentas.
+`torah.he_plain(texto)` muestra cómo queda un texto normalizado. Ver consulta 23 de `db/queries.sql`.
+
+**Base existente:** aplica una sola vez cada migración que no tengas, en orden:
+`docker compose exec -T db psql -U torah -d torah < db/migrations/00N_….sql` (002, 003, 004…).
 
 ### Atajos con npm (opcional)
 

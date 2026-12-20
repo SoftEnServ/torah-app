@@ -52,6 +52,12 @@ export const config = {
     languages: env('SEFARIA_EXPORT_LANGS', 'he,en')!.split(',').map((s) => s.trim()).filter((s): s is 'he' | 'en' => s === 'he' || s === 'en'),
     /** Versiones preferidas, en orden; separadas por ';'. Si un libro no tiene ninguna, se usa la más común de la sección. */
     prefer: splitVersions(env('SEFARIA_EXPORT_PREFER', [
+      // Comentarios sobre la Torá (inglés): Chavel (Ramban), Strickman (Ibn Ezra), Metsudah (Rashí),
+      // Munk (Or HaJaim y Sforno). El orden importa: Chavel/Strickman antes que Munk.
+      'Commentary on the Torah by Ramban Nachmanides. Translated and annotated by Charles B. Chavel. New York, Shilo Pub. House, 1971-1976',
+      "Ibn Ezra's commentary on the Pentateuch, tran. and annot. by H. Norman Strickman and Arthur M. Silver. Menorah Pub., 1988-2004",
+      'Rashi Chumash, Metsudah Publications, 2009',
+      'Or Hachayim, trans. Eliyahu Munk', 'Eliyahu Munk, HaChut Hameshulash',
       // Tanaj: las mismas versiones que la Torá ya cargada (texto masorético con te'amim + JPS)
       'Miqra according to the Masorah', 'THE JPS TANAKH Gender-Sensitive Edition',
       // Kitzur Shulján Aruj (antes que Torat Emet 357, que también lo tiene)
@@ -72,6 +78,8 @@ export const config = {
       'Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007',
       // Kitzur Shulján Aruj: traducción Metsudah
       'Kitzur Shulchan Aruch, trans. Rabbi Avrohom Davis, Metsudah Pub., 1996',
+      // Ediciones vocalizadas de Sefaria (Ramban, Sforno, Or HaJaim y otras obras)
+      'Sefaria Vocalized Edition',
     ].join(';'))!),
   },
   location: {

@@ -17,9 +17,10 @@ import { log } from '../log.js';
 import { recordFailure } from '../failures.js';
 import { cleanText } from '../util/html.js';
 
-type BookEntry = { title: string; language: 'Hebrew' | 'English'; versionTitle: string; categories: string[]; json_url: string };
-type BooksIndex = { generated_at: string; base_url: string; books: BookEntry[] };
-type ExportFile = {
+export type BookEntry = { title: string; language: 'Hebrew' | 'English'; versionTitle: string; categories: string[]; json_url: string };
+export type SpecialFile = { path: string; url: string; size: number };
+export type BooksIndex = { generated_at: string; base_url: string; books: BookEntry[]; special_files?: SpecialFile[] };
+export type ExportFile = {
   title: string;
   heTitle?: string;
   language?: string;
@@ -46,11 +47,12 @@ const OTHER_LANG_SUFFIX = /\[([A-Za-z-]{2,4})\]\s*$/;
 const COMMENTARY = /\bon\b|Commentary|Guides/;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchWithRetry(url: string, timeoutMs = 300_000): Promise<string> {
+/** Descarga un archivo con reintentos. Devuelve el texto y su huella (ETag), que cambia si cambia el contenido. */
+export async function fetchFile(url: string, timeoutMs = 300_000): Promise<{ text: string; etag: string | null }> {
   for (let attempt = 1; ; attempt++) {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
-      if (res.ok) return await res.text();
+      if (res.ok) return { text: await res.text(), etag: res.headers.get('etag') };
       if (res.status === 404) throw Object.assign(new Error(`HTTP 404 ${url}`), { notFound: true });
       if ((res.status === 429 || res.status >= 500) && attempt < 5) throw new Error(`HTTP ${res.status}`);
       throw Object.assign(new Error(`HTTP ${res.status} ${url}`), { fatal: true });
@@ -62,8 +64,30 @@ async function fetchWithRetry(url: string, timeoutMs = 300_000): Promise<string>
   }
 }
 
+export async function fetchWithRetry(url: string, timeoutMs = 300_000): Promise<string> {
+  return (await fetchFile(url, timeoutMs)).text;
+}
+
+/**
+ * Huella (ETag) actual de un archivo del bucket, sin descargarlo.
+ * Devuelve 'missing' si el archivo ya no existe, o null si no se pudo consultar.
+ */
+export async function remoteEtag(index: BooksIndex, url: string): Promise<string | 'missing' | null> {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(downloadUrl(index, url), { method: 'HEAD', signal: AbortSignal.timeout(30_000) });
+      if (res.status === 404) return 'missing';
+      if (res.ok) return res.headers.get('etag');
+    } catch {
+      /* se reintenta */
+    }
+    await sleep(500 * attempt);
+  }
+  return null;
+}
+
 let cachedIndex: BooksIndex | undefined;
-async function loadIndex(): Promise<BooksIndex> {
+export async function loadIndex(): Promise<BooksIndex> {
   if (cachedIndex) return cachedIndex;
   log.info(`leyendo índice ${config.export.indexUrl}`);
   cachedIndex = JSON.parse(await fetchWithRetry(config.export.indexUrl)) as BooksIndex;
@@ -72,7 +96,7 @@ async function loadIndex(): Promise<BooksIndex> {
 }
 
 /** URL real de descarga; SEFARIA_EXPORT_BASE_URL permite usar un espejo o un servidor de prueba. */
-function downloadUrl(index: BooksIndex, url: string) {
+export function downloadUrl(index: BooksIndex, url: string) {
   return config.export.baseUrl && url.startsWith(index.base_url) ? config.export.baseUrl + url.slice(index.base_url.length) : url;
 }
 
@@ -144,20 +168,25 @@ async function remoteSize(index: BooksIndex, url: string): Promise<number> {
   }
 }
 
-type Plan = {
+export type Plan = {
   title: string; categories: string[]; lang: 'he' | 'en'; entry?: BookEntry; reason: string; error?: string;
   /** Otras versiones del mismo libro e idioma, por si la elegida viene vacía. */
   alternatives: BookEntry[];
 };
 
-export async function planSection(section: string, opts: { withCommentary?: boolean; only?: string[] } = {}): Promise<Plan[]> {
+export async function planSection(
+  section: string,
+  opts: { withCommentary?: boolean; only?: string[]; match?: string } = {},
+): Promise<Plan[]> {
   const index = await loadIndex();
   const prefix = section.split('/').map((s) => s.trim()).filter(Boolean);
+  const titleFilter = opts.match ? new RegExp(opts.match) : undefined;
   const inSection = index.books.filter(
     (b) =>
       prefix.every((p, i) => b.categories[i] === p) &&
       (opts.withCommentary || !b.categories.slice(prefix.length).some((c) => COMMENTARY.test(c))) &&
-      (!opts.only?.length || opts.only.includes(b.title)),
+      (!opts.only?.length || opts.only.includes(b.title)) &&
+      (!titleFilter || titleFilter.test(b.title)),
   );
   if (!inSection.length) throw new Error(`La sección "${section}" no tiene libros. Usa sefaria:sections para ver los nombres.`);
 
@@ -180,7 +209,7 @@ export async function planSection(section: string, opts: { withCommentary?: bool
 }
 
 /** Recorre el texto (arreglos anidados o, en textos complejos, objetos por sección) → segmentos. */
-function* walk(text: unknown, node: string[], address: number[]): Generator<[string, number[], string]> {
+export function* walk(text: unknown, node: string[], address: number[]): Generator<[string, number[], string]> {
   if (typeof text === 'string') {
     if (text.trim()) yield [node.join(', '), address, text];
   } else if (Array.isArray(text)) {
@@ -200,7 +229,7 @@ function refLabel(title: string, node: string, address: number[], sectionNames?:
   return `${title}${node ? `, ${node}` : ''} ${parts.join(':')}`;
 }
 
-async function loadBook(c: pg.PoolClient, p: Plan, entry: BookEntry, file: ExportFile): Promise<number> {
+export async function loadBook(c: pg.PoolClient, p: Plan, entry: BookEntry, file: ExportFile): Promise<number> {
   await c.query(
     `INSERT INTO torah.sefaria_book (title, he_title, categories, primary_category, section_names, updated_at)
      VALUES ($1,$2,$3,$4,$5, now())
@@ -259,23 +288,25 @@ async function loadBook(c: pg.PoolClient, p: Plan, entry: BookEntry, file: Expor
 
 async function setStatus(p: Plan, section: string, fields: Record<string, unknown>) {
   await pool.query(
-    `INSERT INTO torah.sefaria_import (title, language, section, categories, planned_version, version_title, json_url, status, segments, bytes, attempts, error, updated_at)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12, now())
+    `INSERT INTO torah.sefaria_import (title, language, section, categories, planned_version, version_title, json_url, status, segments, bytes, attempts, error, remote_etag, updated_at)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13, now())
      ON CONFLICT (title, language) DO UPDATE SET
        section = EXCLUDED.section, categories = EXCLUDED.categories, planned_version = EXCLUDED.planned_version,
        version_title = EXCLUDED.version_title, json_url = EXCLUDED.json_url, status = EXCLUDED.status,
        segments = EXCLUDED.segments, bytes = EXCLUDED.bytes,
-       attempts = torah.sefaria_import.attempts + EXCLUDED.attempts, error = EXCLUDED.error, updated_at = now()`,
+       attempts = torah.sefaria_import.attempts + EXCLUDED.attempts, error = EXCLUDED.error,
+       remote_etag = COALESCE(EXCLUDED.remote_etag, torah.sefaria_import.remote_etag), updated_at = now()`,
     [p.title, p.lang, section, p.categories, p.entry?.versionTitle ?? null,
      (fields.used as BookEntry | undefined)?.versionTitle ?? p.entry?.versionTitle ?? null,
      (fields.used as BookEntry | undefined)?.json_url ?? p.entry?.json_url ?? null,
-     fields.status, fields.segments ?? null, fields.bytes ?? null, fields.attempts ?? 0, fields.error ?? null],
+     fields.status, fields.segments ?? null, fields.bytes ?? null, fields.attempts ?? 0, fields.error ?? null,
+     (fields.etag as string | null | undefined) ?? null],
   );
 }
 
 export async function ingestSection(
   section: string,
-  opts: { dryRun?: boolean; force?: boolean; withCommentary?: boolean; only?: string[] } = {},
+  opts: { dryRun?: boolean; force?: boolean; withCommentary?: boolean; only?: string[]; match?: string } = {},
 ) {
   const plans = await planSection(section, opts);
   const titles = new Set(plans.map((p) => p.title)).size;
@@ -318,9 +349,9 @@ export async function ingestSection(
       continue;
     }
     try {
-      let result: { used: BookEntry; n: number; bytes: number } | undefined;
+      let result: { used: BookEntry; n: number; bytes: number; etag: string | null } | undefined;
       for (const entry of [p.entry, ...p.alternatives]) {
-        const body = await fetchWithRetry(downloadUrl(index, entry.json_url));
+        const { text: body, etag } = await fetchFile(downloadUrl(index, entry.json_url));
         const file = JSON.parse(body) as ExportFile;
         if (file.text === undefined) throw new Error(`el archivo de "${entry.versionTitle}" no trae el campo "text"`);
         let count = 0;
@@ -330,7 +361,7 @@ export async function ingestSection(
           continue;
         }
         const n = await tx((c) => loadBook(c, p, entry, file));
-        result = { used: entry, n, bytes: body.length };
+        result = { used: entry, n, bytes: body.length, etag };
         break;
       }
       if (!result) {
@@ -339,7 +370,7 @@ export async function ingestSection(
         missing++;
         continue;
       }
-      await setStatus(p, section, { status: 'done', used: result.used, segments: result.n, bytes: result.bytes, attempts: 1 });
+      await setStatus(p, section, { status: 'done', used: result.used, segments: result.n, bytes: result.bytes, attempts: 1, etag: result.etag });
       const alt = result.used === p.entry ? '' : `, en lugar de "${p.entry.versionTitle}" que venía vacía`;
       log.info(`${tag}: ${result.n} segmentos (${result.used.versionTitle}${alt})`);
       loaded++;
