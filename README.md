@@ -110,9 +110,11 @@ docker compose run --rm ingest sefaria:update
 
 ### Búsqueda sin niqud
 
-`torah.search(q, lang, book, whole_word, lim)` busca en todos los textos ignorando niqud, te'amim, maqaf y
+`torah.search(q, lang, book, whole_word, lim, category, skip)` busca en todos los textos ignorando niqud, te'amim, maqaf y
 puntuación; la consulta puede escribirse con o sin vocales. Usa un índice de trigramas (`pg_trgm`), así que es
 rápida en millones de segmentos; búsquedas de 1 o 2 letras no aprovechan el índice y son más lentas.
+Los resultados siguen el orden de la biblioteca (Tanaj, Mishná, Talmud…; textos antes que comentarios);
+`category` filtra por sección y `skip` sirve para paginar.
 `torah.he_plain(texto)` muestra cómo queda un texto normalizado. Ver consulta 23 de `db/queries.sql`.
 
 **Base existente:** aplica una sola vez cada migración que no tengas, en orden:

@@ -188,6 +188,8 @@ FROM sefaria_book b WHERE EXISTS (SELECT 1 FROM sefaria_version v WHERE v.book_t
 SELECT * FROM search('בראשית ברא');                               -- en todo
 SELECT * FROM search('אור', lang => 'he', whole_word => true);    -- palabra completa (no trae לאור)
 SELECT * FROM search('light', book => 'Genesis', lim => 10);      -- en un libro, en inglés
+SELECT * FROM search('שמע ישראל', category => 'Tanakh');          -- solo en una sección
+SELECT * FROM search('שמע ישראל', lim => 20, skip => 20);         -- segunda página de 20
 SELECT he_plain('וַֽיְהִי־עֶ֥רֶב');                                -- ver cómo queda un texto normalizado
 
 -- 24. Estado de las huellas para la actualización mensual (migración 006)
