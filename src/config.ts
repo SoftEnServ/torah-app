@@ -58,6 +58,8 @@ export const config = {
       "Ibn Ezra's commentary on the Pentateuch, tran. and annot. by H. Norman Strickman and Arthur M. Silver. Menorah Pub., 1988-2004",
       'Rashi Chumash, Metsudah Publications, 2009',
       'Or Hachayim, trans. Eliyahu Munk', 'Eliyahu Munk, HaChut Hameshulash',
+      // Rashí sobre Profetas y Escritos (inglés): traducción completa de Judaica Press (28 libros)
+      'The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg',
       // Tanaj: las mismas versiones que la Torá ya cargada (texto masorético con te'amim + JPS)
       'Miqra according to the Masorah', 'THE JPS TANAKH Gender-Sensitive Edition',
       // Kitzur Shulján Aruj (antes que Torat Emet 357, que también lo tiene)
@@ -81,6 +83,12 @@ export const config = {
       // Ediciones vocalizadas de Sefaria (Ramban, Sforno, Or HaJaim y otras obras)
       'Sefaria Vocalized Edition',
     ].join(';'))!),
+  },
+  /** Volcado de la base de Sefaria (comando sefaria:dump): temas y diccionarios. */
+  dump: {
+    url: env('SEFARIA_DUMP_URL', 'https://storage.googleapis.com/sefaria-mongo-backup/dump_small.tar.gz')!,
+    /** Carpeta de descarga. En Docker es /app/cache, montada desde DUMP_CACHE_DIR del equipo. */
+    dir: env('SEFARIA_DUMP_DIR', 'cache')!,
   },
   location: {
     geonameid: Number(env('LOCATION_GEONAMEID', '3871336')),

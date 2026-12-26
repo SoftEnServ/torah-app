@@ -199,3 +199,39 @@ UNION ALL
 SELECT 'estructura', count(*) FILTER (WHERE schema_etag IS NOT NULL), count(*) FROM sefaria_book WHERE schema_loaded_at IS NOT NULL
 UNION ALL
 SELECT 'conexiones', count(*) FILTER (WHERE remote_etag IS NOT NULL), count(*) FROM text_link_import WHERE status = 'done';
+
+-- 25. Temas de un versículo (p.ej. Génesis 2:2 → Shabbat)
+SELECT t.slug, t.title_en, t.title_he, s.ref, s.title_en AS titulo_curado
+FROM topic_source s JOIN topic t ON t.slug = s.topic
+WHERE s.book = 'Genesis' AND s.node = '' AND addr_in('{2,2}', s.start_addr, s.end_addr)
+ORDER BY t.num_sources DESC NULLS LAST;
+
+-- 26. Textos de un tema, primero los curados por Sefaria, con su texto en hebreo e inglés
+SELECT s.ref, s.title_en, s.prompt_en, v.language, left(seg.content, 100) AS texto
+FROM topic_source s
+JOIN sefaria_version v ON v.book_title = s.book
+JOIN sefaria_segment seg ON seg.version_id = v.id AND seg.node = s.node AND addr_in(seg.address, s.start_addr, s.end_addr)
+WHERE s.topic = 'shabbat'
+ORDER BY coalesce((s.ord -> 'curatedPrimacy' ->> 'en')::numeric, 0) DESC, (s.ord ->> 'pr')::numeric DESC NULLS LAST,
+         s.id, seg.address, v.language DESC
+LIMIT 40;
+
+-- 27. Temas principales (índice de temas) y sus subtemas
+SELECT p.title_en AS categoria, c.title_en AS tema, c.num_sources
+FROM topic p
+JOIN topic_relation r ON r.to_topic = p.slug AND r.link_type = 'displays-under'
+JOIN topic c ON c.slug = r.from_topic
+WHERE p.is_top_level
+ORDER BY p.display_order, c.num_sources DESC NULLS LAST
+LIMIT 50;
+
+-- 28. Diccionario: una palabra tal como aparece en el texto, con o sin niqud
+SELECT lexicon, headword, via, jsonb_pretty(content) FROM lookup_word('וַיֹּאמֶר');
+
+-- 29. Diccionarios cargados, con su atribución (mostrarla en la app) y cantidad de entradas
+SELECT l.name, l.attribution, l.source_url, count(e.*) AS entradas
+FROM lexicon l LEFT JOIN lexicon_entry e ON e.lexicon = l.name
+GROUP BY l.name ORDER BY entradas DESC;
+
+-- 30. Estado de la carga del volcado
+SELECT collection, status, rows_loaded, loaded_at, left(error, 60) AS error FROM dump_import ORDER BY collection;

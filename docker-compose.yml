@@ -41,6 +41,9 @@ services:
       POSTGRES_DB: torah
       DATABASE_URL: ""
       TZ: America/Santiago
+    volumes:
+      # Descarga temporal del volcado de Sefaria (sefaria:dump, ~3 GB). Se borra al terminar bien.
+      - ${DUMP_CACHE_DIR:-./cache}:/app/cache
     depends_on:
       db:
         condition: service_healthy

@@ -15,11 +15,14 @@
     "@hebcal/core": "^6.17.1",
     "@hebcal/leyning": "^10.1.1",
     "@hebcal/rest-api": "^7.3.4",
-    "pg": "^8.23.1"
+    "bson": "^7.4.0",
+    "pg": "^8.23.1",
+    "tar-stream": "^3.3.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
+    "@types/tar-stream": "^3.1.5",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   },

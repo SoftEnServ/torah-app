@@ -1,0 +1,43 @@
+diff -ruN a/scripts/cargar-comentarios-2.sh b/scripts/cargar-comentarios-2.sh
+--- a/scripts/cargar-comentarios-2.sh	1969-12-31 21:00:00.000000000 -0300
++++ b/scripts/cargar-comentarios-2.sh	2026-12-22 12:18:05.174515223 -0300
+@@ -0,0 +1,27 @@
++#!/bin/sh
++# Segunda tanda de comentarios (elegidos el 22-12-2026). Uso, desde la carpeta del proyecto:
++#   nohup sh scripts/cargar-comentarios-2.sh > carga-comentarios-2.log 2>&1 &
++# Se puede repetir: salta lo ya cargado y reintenta solo lo que falló.
++run() { docker compose run --rm -T ingest sefaria:bulk "$1" --with-commentary --match "$2"; }
++
++NACH="Joshua|Judges|I Samuel|II Samuel|I Kings|II Kings|Isaiah|Jeremiah|Ezekiel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Psalms|Proverbs|Job|Song of Songs|Ruth|Lamentations|Ecclesiastes|Esther|Daniel|Ezra|Nehemiah|I Chronicles|II Chronicles"
++
++# Torá: Rashbam, Kli Yakar, Malbim, Jizkuni
++run Tanakh "^((Rashbam|Kli Yakar|Malbim) on (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)|Chizkuni)\$"
++# Profetas y Escritos: Rashí, Radak, Metzudat David y Tzión, Malbim, Ralbag
++run Tanakh "^(Rashi|Radak|Metzudat David|Metzudat Zion|Malbim|Ralbag) on ($NACH)\$"
++# Talmud Bavli: Rif, Rosh, Steinsaltz, Ritva, Rashba
++run Talmud/Bavli "^(Rif |Rosh on |Steinsaltz on |Ritva on |Rashba on )"
++# Talmud Yerushalmi: Penei Moshe
++run Talmud/Yerushalmi "^Penei Moshe on Jerusalem Talmud "
++# Mishná: Rambam, Tosafot Yom Tov, Yajin y Boaz (Tiferet Israel)
++run Mishnah "^(Rambam|Tosafot Yom Tov|Yachin|Boaz) on Mishnah "
++# Mishné Torá: Raavad, Lejem Mishné, Mishné LaMelej
++run Halakhah "^(Hasagot HaRa'avad|Lechem Mishneh|Mishneh LaMelech) on Mishneh Torah, "
++# Shulján Aruj: Maguen Avraham, Taz (Oraj Jaim), Biur Halajá, Shaj
++run Halakhah "^(Magen Avraham|Biur Halacha|Turei Zahav on Shulchan Arukh, Orach Chayim|Siftei Kohen on Shulchan Arukh, .*)\$"
++
++# Conexiones de los libros nuevos (recarga los archivos de conexiones con el filtro actualizado)
++docker compose run --rm -T ingest sefaria:connections --force
++# Estructura de los libros nuevos (solo los que aún no la tienen)
++docker compose run --rm -T ingest sefaria:structure
+diff -ruN a/src/config.ts b/src/config.ts
+--- a/src/config.ts	2026-12-22 12:18:05.170896112 -0300
++++ b/src/config.ts	2026-12-22 12:18:05.172747465 -0300
+@@ -58,6 +58,8 @@
+       "Ibn Ezra's commentary on the Pentateuch, tran. and annot. by H. Norman Strickman and Arthur M. Silver. Menorah Pub., 1988-2004",
+       'Rashi Chumash, Metsudah Publications, 2009',
+       'Or Hachayim, trans. Eliyahu Munk', 'Eliyahu Munk, HaChut Hameshulash',
++      // Rashí sobre Profetas y Escritos (inglés): traducción completa de Judaica Press (28 libros)
++      'The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg',
+       // Tanaj: las mismas versiones que la Torá ya cargada (texto masorético con te'amim + JPS)
+       'Miqra according to the Masorah', 'THE JPS TANAKH Gender-Sensitive Edition',
+       // Kitzur Shulján Aruj (antes que Torat Emet 357, que también lo tiene)

@@ -19,6 +19,7 @@
  *   sefaria:connections [--all] [--force]  Conexiones entre textos (por defecto, solo entre libros cargados)
  *   sefaria:structure [--force]            Estructura de los libros cargados (parashot, perakim, nombres)
  *   sefaria:update [--dry-run]             Actualización mensual: recarga solo los archivos que cambiaron
+ *   sefaria:dump [--force] [--keep]        Temas y diccionarios desde el volcado de la base de Sefaria (~3 GB)
  *
  * Fechas en formato YYYY-MM-DD. Si no se indican: desde hoy hasta 365 días después.
  */
@@ -31,11 +32,12 @@ import { ingestSection, listSections } from './sefaria/bulk.js';
 import { ingestConnections } from './sefaria/connections.js';
 import { ingestStructure } from './sefaria/structure.js';
 import { updateFromExport } from './sefaria/update.js';
+import { ingestDump } from './sefaria/dump.js';
 import { ingestHebcalEvents, ingestHebrewDates, ingestZmanim, ingestLeyning, seedParashot } from './hebcal/index.js';
 import { isoDate } from './util/dates.js';
 import { recordFailure, reportFailures } from './failures.js';
 
-const FLAGS = new Set(['dry-run', 'force', 'with-commentary', 'all']);
+const FLAGS = new Set(['dry-run', 'force', 'with-commentary', 'all', 'keep']);
 
 function parseArgs(argv: string[]) {
   const pos: string[] = [];
@@ -113,6 +115,9 @@ async function main() {
     case 'sefaria:update':
       await updateFromExport({ dryRun: 'dry-run' in opt });
       break;
+    case 'sefaria:dump':
+      await ingestDump({ force: 'force' in opt, keep: 'keep' in opt });
+      break;
     case 'parashot':
       await seedParashot();
       break;
@@ -128,7 +133,7 @@ async function main() {
     case 'help':
     case '--help':
       console.log(
-        'Uso: docker compose run --rm ingest <sefaria:index | sefaria:texts | sefaria:links | sefaria:calendar | sefaria:sections | sefaria:bulk | sefaria:connections | sefaria:structure | sefaria:update | hebcal | parashot | all> [opciones]',
+        'Uso: docker compose run --rm ingest <sefaria:index | sefaria:texts | sefaria:links | sefaria:calendar | sefaria:sections | sefaria:bulk | sefaria:connections | sefaria:structure | sefaria:update | sefaria:dump | hebcal | parashot | all> [opciones]',
       );
       return;
     default:

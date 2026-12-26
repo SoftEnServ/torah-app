@@ -108,6 +108,26 @@ docker compose run --rm ingest sefaria:update
 - Libros que Sefaria agregue después no se incorporan solos: repite `sefaria:bulk` de esa sección
   (salta lo ya cargado). Si cargas libros nuevos, repite `sefaria:connections --force` para sus conexiones.
 
+### Temas y diccionarios (volcado de la base de Sefaria)
+
+Los temas (Shabbat, Teshuvá, Abraham…) con sus textos, y los diccionarios (Jastrow, BDB, Klein…) con las formas
+flexionadas de cada palabra, no están en la exportación y por la API serían decenas de miles de llamadas.
+Vienen del volcado de la base que Sefaria publica para desarrolladores (`dump_small.tar.gz`, ~3 GB). No hace
+falta MongoDB: el comando lee los archivos del volcado directamente.
+
+```bash
+mkdir -p cache                                                 # carpeta de descarga (o DUMP_CACHE_DIR en .env)
+nohup docker compose run --rm -T ingest sefaria:dump > carga-volcado.log 2>&1 &
+```
+
+- Descarga el volcado (si se corta, continúa donde quedó), extrae solo temas y diccionarios, carga cada
+  colección en una transacción y al terminar bien borra el archivo (`--keep` para conservarlo).
+- Si el volcado no cambió desde la última carga, no hace nada; `--force` recarga.
+- Se omiten los vínculos de temas a hojas de estudio de usuarios.
+- `torah.lookup_word('וַיֹּאמֶר')` devuelve las entradas de diccionario de una palabra tal como aparece.
+- **Licencias:** cada diccionario tiene su atribución en `torah.lexicon`; revísala antes de publicar.
+- Consultas 25 a 30 de `db/queries.sql`.
+
 ### Búsqueda sin niqud
 
 `torah.search(q, lang, book, whole_word, lim, category, skip)` busca en todos los textos ignorando niqud, te'amim, maqaf y
