@@ -90,6 +90,26 @@ docker compose run -d --name torah-links ingest sefaria:connections   # ~700 MB 
 - `torah.addr_in(posición, inicio, fin)` dice si una posición cae dentro de un rango (por prefijo:
   un rango de versículo incluye sus comentarios). Ver consultas 18 a 22 de `db/queries.sql`.
 
+### Mantención mensual automática
+
+`scripts/mensual.sh` hace todo lo que hay que repetir cada mes, en orden: `sefaria:update`, `sefaria:dump`
+(no hace nada si el volcado no cambió), Hebcal para los próximos 12 meses, el calendario de Sefaria solo para
+los días nuevos, y un respaldo con `pg_dump` en `backups/` (conserva los últimos 3; `BACKUP_KEEP=N` para otro
+número). Si un paso falla, los demás siguen y al final hay un resumen. Dos ejecuciones no se cruzan.
+
+```bash
+sh scripts/mensual.sh                    # a mano
+sh scripts/mensual.sh --sin-respaldo     # sin pg_dump
+```
+
+En cron (`crontab -e`), el día 3 de cada mes a las 04:17, con la ruta completa del proyecto:
+
+```
+17 4 3 * * sh /ruta/a/torah-app/scripts/mensual.sh >> /ruta/a/torah-app/logs/mensual.log 2>&1
+```
+
+Los respaldos se restauran con `pg_restore`; cópialos también fuera del equipo.
+
 ### Actualización mensual
 
 Sefaria regenera su exportación el día 2 de cada mes. `sefaria:update` compara la huella (ETag) de cada

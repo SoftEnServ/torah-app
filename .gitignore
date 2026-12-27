@@ -9,6 +9,7 @@ data/
 *.dump
 *.backup
 *.sql.gz
+backups/
 
 # --- Caché de respuestas de APIs descargadas localmente ---
 cache/
