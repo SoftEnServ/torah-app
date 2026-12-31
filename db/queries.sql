@@ -235,3 +235,19 @@ GROUP BY l.name ORDER BY entradas DESC;
 
 -- 30. Estado de la carga del volcado
 SELECT collection, status, rows_loaded, loaded_at, left(error, 60) AS error FROM dump_import ORDER BY collection;
+
+-- 31. Ventana emergente de cada palabra de un versículo (OSHB + TAHOT):
+--     pronunciación sefaradí (en/es), prefijos, significado aquí (in_context), forma de diccionario,
+--     acepción general, gramática; la columna sefaria trae la entrada de BDB
+SELECT position, word, translit_en, translit_es, prefixes, in_context, headword, sense, grammar, strong
+FROM torah.word_tooltip('Genesis', 1, 1);
+
+-- 32. La traducción del mismo versículo (la línea que acompaña a la ventana)
+SELECT * FROM torah.verse_text('Genesis', 1, 1);
+
+-- 33. Al revés: palabra en inglés → hebreo vocalizado; glossed_as = cuántas veces el texto la traduce así
+SELECT headword, translit_en, translit_es, match, glossed_as, occurrences, example_ref, example_word, example_gloss
+FROM torah.en_to_he('evening');
+
+-- 34. Estado de la carga del etiquetado OSHB
+SELECT source, rows_loaded, loaded_at FROM torah.oshb_import ORDER BY source;

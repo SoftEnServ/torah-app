@@ -90,6 +90,13 @@ export const config = {
     /** Carpeta de descarga. En Docker es /app/cache, montada desde DUMP_CACHE_DIR del equipo. */
     dir: env('SEFARIA_DUMP_DIR', 'cache')!,
   },
+  /** Etiquetado palabra por palabra del Tanaj (comando oshb): Open Scriptures Hebrew Bible, CC BY 4.0. */
+  oshb: {
+    textUrl: env('OSHB_TEXT_URL', 'https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc')!,
+    lexiconUrl: env('OSHB_LEXICON_URL', 'https://raw.githubusercontent.com/openscriptures/HebrewLexicon/master')!,
+    /** Glosas en contexto: STEPBible TAHOT, CC BY 4.0 (Tyndale House, Cambridge / STEPBible.org) */
+    tahotUrl: env('TAHOT_URL', 'https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Translators%20Amalgamated%20OT%2BNT')!,
+  },
   location: {
     geonameid: Number(env('LOCATION_GEONAMEID', '3871336')),
     city: env('LOCATION_CITY', 'Santiago')!,

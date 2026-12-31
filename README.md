@@ -160,6 +160,34 @@ Los resultados siguen el orden de la biblioteca (Tanaj, Mishná, Talmud…; text
 **Base existente:** aplica una sola vez cada migración que no tengas, en orden:
 `docker compose exec -T db psql -U torah -d torah < db/migrations/00N_….sql` (002, 003, 004…).
 
+### Etiquetado palabra por palabra del Tanaj (OSHB)
+
+```bash
+docker compose run --rm ingest oshb                       # los 39 libros (~305.000 palabras, unos minutos)
+docker compose run --rm ingest oshb --only "Genesis"      # solo algunos (nombre de Sefaria o código OSHB: Gen;Ps)
+```
+
+Carga el [Open Scriptures Hebrew Bible](https://hb.openscriptures.org/): cada palabra del Tanaj con su lema
+(número de Strong aumentado), su gramática y la acepción breve de ese lema, más el diccionario de Strong.
+Después agrega, de [STEPBible TAHOT](https://STEPBible.github.io/STEPBible-Data), la glosa de cada palabra
+**en su contexto** (`gloss_context`: אֱלֹהִים = "God" en Génesis 1:1, no "gods"). TAHOT numera las palabras a su
+manera, así que se emparejan con OSHB versículo por versículo comparando las consonantes; el registro avisa si
+un libro queda con menos del 95% de sus palabras glosadas.
+Cada palabra lleva también su transliteración sefaradí generada desde el niqud, en dos variantes:
+`translit_en` (ח = ch, כ = kh) y `translit_es` (ח = j, כ = j). Álef y áyin van con apóstrofo solo entre dos
+vocales (ve'et, yisra'el). El Nombre se translitera como se lee (Adonai).
+Los libros que no cambiaron se saltan (salvo `--force`).
+
+- `torah.word_tooltip('Genesis', 1, 1)`: la ventana emergente de cada palabra del versículo. `in_context` es lo que
+  significa ahí; `sense`, la acepción general. Si cargaste el volcado, la columna `sefaria` trae además la entrada
+  de *BDB Augmented Strong* con el mismo número.
+- `torah.verse_text('Genesis', 1, 1)`: la traducción del versículo, para mostrarla junto a la ventana.
+- `torah.en_to_he('light')`: de una palabra en inglés al hebreo vocalizado. Primero lo que el texto traduce así
+  (`glossed_as` = cuántas veces), con un ejemplo; después las coincidencias en los diccionarios.
+
+Ver consultas 31 a 34 de `db/queries.sql`. **Base existente:** aplica antes las migraciones
+`009_etiquetado_oshb.sql` y `010_glosas_en_contexto.sql` que no tengas.
+
 ### Atajos con npm (opcional)
 
 Si tienes Node instalado, `package.json` trae atajos para lo mismo: `npm run db:up`, `npm run ingest:build`,
@@ -196,5 +224,10 @@ src/hebcal/          Cálculos locales de Hebcal
 ## Licencias de los datos
 
 - **Hebcal**: CC BY 4.0. Hay que dar crédito visible a Hebcal.com.
+- **Open Scriptures Hebrew Bible** (tabla `oshb_*`): CC BY 4.0. Hay que dar crédito visible al
+  "Open Scriptures Hebrew Bible Project". El texto del Códice de Leningrado (WLC) es de dominio público.
+- **STEPBible TAHOT** (`oshb_word.gloss_context`, `gloss_full`, `dstrong`, tabla `oshb_gloss`): CC BY 4.0. Hay que
+  dar crédito a "Tyndale House, Cambridge / STEPBible.org" con enlace a https://STEPBible.github.io/STEPBible-Data.
+  Piden no publicar copias del archivo original (cargarlo en tu base y mostrarlo en la app está permitido).
 - **Sefaria**: cada versión de texto tiene su licencia en `sefaria_version.license`. Algunas traducciones no
   permiten uso comercial; revisa antes de publicar.

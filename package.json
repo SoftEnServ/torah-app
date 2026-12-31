@@ -16,6 +16,7 @@
     "@hebcal/leyning": "^10.1.1",
     "@hebcal/rest-api": "^7.3.4",
     "bson": "^7.4.0",
+    "hebrew-transliteration": "^2.11.0",
     "pg": "^8.23.1",
     "tar-stream": "^3.3.0"
   },

@@ -20,6 +20,7 @@
  *   sefaria:structure [--force]            Estructura de los libros cargados (parashot, perakim, nombres)
  *   sefaria:update [--dry-run]             Actualización mensual: recarga solo los archivos que cambiaron
  *   sefaria:dump [--force] [--keep]        Temas y diccionarios desde el volcado de la base de Sefaria (~3 GB)
+ *   oshb [--only "Gen;Exod"] [--force]     Etiquetado palabra por palabra del Tanaj (lema, gramática, significado)
  *
  * Fechas en formato YYYY-MM-DD. Si no se indican: desde hoy hasta 365 días después.
  */
@@ -33,6 +34,7 @@ import { ingestConnections } from './sefaria/connections.js';
 import { ingestStructure } from './sefaria/structure.js';
 import { updateFromExport } from './sefaria/update.js';
 import { ingestDump } from './sefaria/dump.js';
+import { ingestOshb } from './oshb/load.js';
 import { ingestHebcalEvents, ingestHebrewDates, ingestZmanim, ingestLeyning, seedParashot } from './hebcal/index.js';
 import { isoDate } from './util/dates.js';
 import { recordFailure, reportFailures } from './failures.js';
@@ -118,6 +120,12 @@ async function main() {
     case 'sefaria:dump':
       await ingestDump({ force: 'force' in opt, keep: 'keep' in opt });
       break;
+    case 'oshb':
+      await ingestOshb({
+        force: 'force' in opt,
+        only: opt.only ? opt.only.split(';').map((s) => s.trim()).filter(Boolean) : undefined,
+      });
+      break;
     case 'parashot':
       await seedParashot();
       break;
@@ -133,7 +141,7 @@ async function main() {
     case 'help':
     case '--help':
       console.log(
-        'Uso: docker compose run --rm ingest <sefaria:index | sefaria:texts | sefaria:links | sefaria:calendar | sefaria:sections | sefaria:bulk | sefaria:connections | sefaria:structure | sefaria:update | sefaria:dump | hebcal | parashot | all> [opciones]',
+        'Uso: docker compose run --rm ingest <sefaria:index | sefaria:texts | sefaria:links | sefaria:calendar | sefaria:sections | sefaria:bulk | sefaria:connections | sefaria:structure | sefaria:update | sefaria:dump | oshb | hebcal | parashot | all> [opciones]',
       );
       return;
     default:
